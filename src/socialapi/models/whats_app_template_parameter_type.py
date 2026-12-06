@@ -2,7 +2,10 @@ from enum import StrEnum
 
 
 class WhatsAppTemplateParameterType(StrEnum):
+    WHATS_APP_TEMPLATE_PARAMETER_TYPE_DOCUMENT = "document"
+    WHATS_APP_TEMPLATE_PARAMETER_TYPE_IMAGE = "image"
     WHATS_APP_TEMPLATE_PARAMETER_TYPE_TEXT = "text"
+    WHATS_APP_TEMPLATE_PARAMETER_TYPE_VIDEO = "video"
 
     def __str__(self) -> str:
         return str(self.value)

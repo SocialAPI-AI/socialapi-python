@@ -399,6 +399,7 @@ from .whats_app_template_format import WhatsAppTemplateFormat
 from .whats_app_template_info import WhatsAppTemplateInfo
 from .whats_app_template_list_paging import WhatsAppTemplateListPaging
 from .whats_app_template_list_response import WhatsAppTemplateListResponse
+from .whats_app_template_media import WhatsAppTemplateMedia
 from .whats_app_template_parameter import WhatsAppTemplateParameter
 from .whats_app_template_parameter_type import WhatsAppTemplateParameterType
 from .whats_app_template_validation_issue import WhatsAppTemplateValidationIssue
@@ -808,6 +809,7 @@ __all__ = (
     "WhatsAppTemplateInfo",
     "WhatsAppTemplateListPaging",
     "WhatsAppTemplateListResponse",
+    "WhatsAppTemplateMedia",
     "WhatsAppTemplateParameter",
     "WhatsAppTemplateParameterType",
     "WhatsAppTemplateValidationIssue",

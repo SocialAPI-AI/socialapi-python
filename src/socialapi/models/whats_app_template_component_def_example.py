@@ -11,10 +11,12 @@ T = TypeVar("T", bound="WhatsAppTemplateComponentDefExample")
 
 @_attrs_define
 class WhatsAppTemplateComponentDefExample:
-    """Example carries WhatsApp's sample values, forwarded verbatim. For a TEXT
-    BODY/HEADER it is {"body_text":[["v1","v2"]]} / {"header_text":["v1"]}; for
-    a media HEADER it is {"header_handle":["<url-or-handle>"]}. Required for
-    approval when the component contains variables.
+    """Example carries WhatsApp's sample values. For a TEXT BODY/HEADER it is
+    {"body_text":[["v1","v2"]]} / {"header_text":["v1"]}. For an IMAGE, VIDEO or
+    DOCUMENT HEADER it is {"header_handle":["<value>"]}, where the value is a
+    public HTTPS URL, a media_id from POST /v1/media/upload, or a WhatsApp
+    upload handle. Required for approval when the component contains variables
+    and for every media HEADER.
 
     """
 

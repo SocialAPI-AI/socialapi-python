@@ -100,8 +100,10 @@ def sync_detailed(
      Sends an approved WhatsApp template message to a recipient phone number. Template messages can be
     sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA,
     and the language code must match an approved variant. Component parameter order must match the
-    template's placeholders. The response includes message_id, the SocialAPI message ID for the send,
-    which matches the id field on the dm.status.* webhooks for this message.
+    template's placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component
+    with one parameter of that type, carrying a link or a media_id. The response includes message_id,
+    the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for
+    this message.
 
     Args:
         account_id (str):
@@ -138,8 +140,10 @@ def sync(
      Sends an approved WhatsApp template message to a recipient phone number. Template messages can be
     sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA,
     and the language code must match an approved variant. Component parameter order must match the
-    template's placeholders. The response includes message_id, the SocialAPI message ID for the send,
-    which matches the id field on the dm.status.* webhooks for this message.
+    template's placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component
+    with one parameter of that type, carrying a link or a media_id. The response includes message_id,
+    the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for
+    this message.
 
     Args:
         account_id (str):
@@ -171,8 +175,10 @@ async def asyncio_detailed(
      Sends an approved WhatsApp template message to a recipient phone number. Template messages can be
     sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA,
     and the language code must match an approved variant. Component parameter order must match the
-    template's placeholders. The response includes message_id, the SocialAPI message ID for the send,
-    which matches the id field on the dm.status.* webhooks for this message.
+    template's placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component
+    with one parameter of that type, carrying a link or a media_id. The response includes message_id,
+    the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for
+    this message.
 
     Args:
         account_id (str):
@@ -207,8 +213,10 @@ async def asyncio(
      Sends an approved WhatsApp template message to a recipient phone number. Template messages can be
     sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA,
     and the language code must match an approved variant. Component parameter order must match the
-    template's placeholders. The response includes message_id, the SocialAPI message ID for the send,
-    which matches the id field on the dm.status.* webhooks for this message.
+    template's placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component
+    with one parameter of that type, carrying a link or a media_id. The response includes message_id,
+    the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for
+    this message.
 
     Args:
         account_id (str):

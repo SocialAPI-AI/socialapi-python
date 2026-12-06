@@ -25,11 +25,13 @@ class WhatsAppTemplateComponentDef:
         type_ (WhatsAppTemplateComponentType):
         buttons (list[WhatsAppTemplateButtonDef] | Unset): Buttons populate a BUTTONS component (one of QUICK_REPLY,
             URL, PHONE_NUMBER, COPY_CODE).
-        example (WhatsAppTemplateComponentDefExample | Unset): Example carries WhatsApp's sample values, forwarded
-            verbatim. For a TEXT
-            BODY/HEADER it is {"body_text":[["v1","v2"]]} / {"header_text":["v1"]}; for
-            a media HEADER it is {"header_handle":["<url-or-handle>"]}. Required for
-            approval when the component contains variables.
+        example (WhatsAppTemplateComponentDefExample | Unset): Example carries WhatsApp's sample values. For a TEXT
+            BODY/HEADER it is
+            {"body_text":[["v1","v2"]]} / {"header_text":["v1"]}. For an IMAGE, VIDEO or
+            DOCUMENT HEADER it is {"header_handle":["<value>"]}, where the value is a
+            public HTTPS URL, a media_id from POST /v1/media/upload, or a WhatsApp
+            upload handle. Required for approval when the component contains variables
+            and for every media HEADER.
         format_ (WhatsAppTemplateFormat | Unset):
         text (str | Unset): Text is the literal text for HEADER (when Format is TEXT), BODY, or FOOTER components.
             May contain 1-indexed placeholders such as {{1}}, {{2}}. Example: Hello {{1}}, your order {{2}} is confirmed..

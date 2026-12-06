@@ -86,7 +86,8 @@ def sync_detailed(
      Updates the components of an existing message template by its WhatsApp template ID. Only APPROVED,
     REJECTED or PAUSED templates can be edited. Meta reviews the edit again: an edited APPROVED or
     PAUSED template returns to APPROVED unless it fails review. Meta allows an approved template 1 edit
-    per 24 hours and 10 per 30 days.
+    per 24 hours and 10 per 30 days. A media header takes example.header_handle the same way as on
+    create.
 
     Args:
         template_id (str):
@@ -123,7 +124,8 @@ def sync(
      Updates the components of an existing message template by its WhatsApp template ID. Only APPROVED,
     REJECTED or PAUSED templates can be edited. Meta reviews the edit again: an edited APPROVED or
     PAUSED template returns to APPROVED unless it fails review. Meta allows an approved template 1 edit
-    per 24 hours and 10 per 30 days.
+    per 24 hours and 10 per 30 days. A media header takes example.header_handle the same way as on
+    create.
 
     Args:
         template_id (str):
@@ -155,7 +157,8 @@ async def asyncio_detailed(
      Updates the components of an existing message template by its WhatsApp template ID. Only APPROVED,
     REJECTED or PAUSED templates can be edited. Meta reviews the edit again: an edited APPROVED or
     PAUSED template returns to APPROVED unless it fails review. Meta allows an approved template 1 edit
-    per 24 hours and 10 per 30 days.
+    per 24 hours and 10 per 30 days. A media header takes example.header_handle the same way as on
+    create.
 
     Args:
         template_id (str):
@@ -190,7 +193,8 @@ async def asyncio(
      Updates the components of an existing message template by its WhatsApp template ID. Only APPROVED,
     REJECTED or PAUSED templates can be edited. Meta reviews the edit again: an edited APPROVED or
     PAUSED template returns to APPROVED unless it fails review. Meta allows an approved template 1 edit
-    per 24 hours and 10 per 30 days.
+    per 24 hours and 10 per 30 days. A media header takes example.header_handle the same way as on
+    create.
 
     Args:
         template_id (str):

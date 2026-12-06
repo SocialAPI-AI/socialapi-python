@@ -95,7 +95,9 @@ def sync_detailed(
      Submits a new message template to the WhatsApp Business Account (WABA) for review. The request body
     is the raw WhatsApp Cloud API template payload (name, category, language, components). New templates
     start in PENDING status; Meta reviews them and the status transitions to APPROVED or REJECTED
-    asynchronously.
+    asynchronously. For an IMAGE, VIDEO or DOCUMENT header, put a public HTTPS URL or a media_id from
+    POST /v1/media/upload in example.header_handle: JPEG or PNG up to 5 MB, MP4 up to 16 MB, or PDF up
+    to 100 MB.
 
     Args:
         account_id (str):
@@ -132,7 +134,9 @@ def sync(
      Submits a new message template to the WhatsApp Business Account (WABA) for review. The request body
     is the raw WhatsApp Cloud API template payload (name, category, language, components). New templates
     start in PENDING status; Meta reviews them and the status transitions to APPROVED or REJECTED
-    asynchronously.
+    asynchronously. For an IMAGE, VIDEO or DOCUMENT header, put a public HTTPS URL or a media_id from
+    POST /v1/media/upload in example.header_handle: JPEG or PNG up to 5 MB, MP4 up to 16 MB, or PDF up
+    to 100 MB.
 
     Args:
         account_id (str):
@@ -164,7 +168,9 @@ async def asyncio_detailed(
      Submits a new message template to the WhatsApp Business Account (WABA) for review. The request body
     is the raw WhatsApp Cloud API template payload (name, category, language, components). New templates
     start in PENDING status; Meta reviews them and the status transitions to APPROVED or REJECTED
-    asynchronously.
+    asynchronously. For an IMAGE, VIDEO or DOCUMENT header, put a public HTTPS URL or a media_id from
+    POST /v1/media/upload in example.header_handle: JPEG or PNG up to 5 MB, MP4 up to 16 MB, or PDF up
+    to 100 MB.
 
     Args:
         account_id (str):
@@ -199,7 +205,9 @@ async def asyncio(
      Submits a new message template to the WhatsApp Business Account (WABA) for review. The request body
     is the raw WhatsApp Cloud API template payload (name, category, language, components). New templates
     start in PENDING status; Meta reviews them and the status transitions to APPROVED or REJECTED
-    asynchronously.
+    asynchronously. For an IMAGE, VIDEO or DOCUMENT header, put a public HTTPS URL or a media_id from
+    POST /v1/media/upload in example.header_handle: JPEG or PNG up to 5 MB, MP4 up to 16 MB, or PDF up
+    to 100 MB.
 
     Args:
         account_id (str):
