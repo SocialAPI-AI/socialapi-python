@@ -22,6 +22,8 @@ class InviteResponse:
             current permissions for this platform apply when the invite is used, or every permission if it has none.
             Example: ['comments.read', 'comments.write'].
         platform (Platform):
+        select_account (bool): Whether the login the invite link opens asks the person which account to connect, as
+            chosen when the invite was created. Example: True.
         token (str):  Example: a55755cf75f73b56deb3dfe0c993fd36fc4c2bfa7.
         url (str):  Example: https://api.social-api.ai/invite/a55755cf....
     """
@@ -30,6 +32,7 @@ class InviteResponse:
     id: str
     permissions: list[str] | None
     platform: Platform
+    select_account: bool
     token: str
     url: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -48,6 +51,8 @@ class InviteResponse:
 
         platform = self.platform.value
 
+        select_account = self.select_account
+
         token = self.token
 
         url = self.url
@@ -60,6 +65,7 @@ class InviteResponse:
                 "id": id,
                 "permissions": permissions,
                 "platform": platform,
+                "select_account": select_account,
                 "token": token,
                 "url": url,
             }
@@ -91,6 +97,8 @@ class InviteResponse:
 
         platform = Platform(d.pop("platform"))
 
+        select_account = d.pop("select_account")
+
         token = d.pop("token")
 
         url = d.pop("url")
@@ -100,6 +108,7 @@ class InviteResponse:
             id=id,
             permissions=permissions,
             platform=platform,
+            select_account=select_account,
             token=token,
             url=url,
         )

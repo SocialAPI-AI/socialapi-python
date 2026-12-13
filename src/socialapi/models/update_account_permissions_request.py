@@ -6,6 +6,8 @@ from typing import Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
 T = TypeVar("T", bound="UpdateAccountPermissionsRequest")
 
 
@@ -13,32 +15,39 @@ T = TypeVar("T", bound="UpdateAccountPermissionsRequest")
 class UpdateAccountPermissionsRequest:
     """
     Attributes:
-        permissions (list[str] | None): Permissions replaces the account's permissions and is required. Send null to
-            give the account every permission, including ones added later. An empty list is rejected. Removing a permission
-            immediately deletes the comments, messages, analytics and posts not published through SocialAPI that it covers;
-            posts published through SocialAPI are kept. Valid values: posts.read, posts.write, comments.read,
-            comments.write, messages.read, messages.write, reviews.read, reviews.write, analytics.read. Example:
-            ['comments.read', 'comments.write'].
+        permissions (list[str] | None | Unset): Permissions replaces the account's permissions. Required unless
+            post_series_enabled is sent. Send null to give the account every permission, including ones added later. An
+            empty list is rejected. Removing a permission immediately deletes the comments, messages, analytics and posts
+            not published through SocialAPI that it covers; posts published through SocialAPI are kept. Valid values:
+            posts.read, posts.write, comments.read, comments.write, messages.read, messages.write, reviews.read,
+            reviews.write, analytics.read. Example: ['comments.read', 'comments.write'].
+        post_series_enabled (bool | Unset): PostSeriesEnabled turns daily post analytics history on or off for an X
+            account. Off by default. X bills these post reads to your own X app. X accounts only. Example: True.
     """
 
-    permissions: list[str] | None
+    permissions: list[str] | None | Unset = UNSET
+    post_series_enabled: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        permissions: list[str] | None
-        if isinstance(self.permissions, list):
+        permissions: list[str] | None | Unset
+        if isinstance(self.permissions, Unset):
+            permissions = UNSET
+        elif isinstance(self.permissions, list):
             permissions = self.permissions
 
         else:
             permissions = self.permissions
 
+        post_series_enabled = self.post_series_enabled
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "permissions": permissions,
-            }
-        )
+        field_dict.update({})
+        if permissions is not UNSET:
+            field_dict["permissions"] = permissions
+        if post_series_enabled is not UNSET:
+            field_dict["post_series_enabled"] = post_series_enabled
 
         return field_dict
 
@@ -46,8 +55,10 @@ class UpdateAccountPermissionsRequest:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
 
-        def _parse_permissions(data: object) -> list[str] | None:
+        def _parse_permissions(data: object) -> list[str] | None | Unset:
             if data is None:
+                return data
+            if isinstance(data, Unset):
                 return data
             try:
                 if not isinstance(data, list):
@@ -57,12 +68,15 @@ class UpdateAccountPermissionsRequest:
                 return permissions_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[str] | None, data)
+            return cast(list[str] | None | Unset, data)
 
-        permissions = _parse_permissions(d.pop("permissions"))
+        permissions = _parse_permissions(d.pop("permissions", UNSET))
+
+        post_series_enabled = d.pop("post_series_enabled", UNSET)
 
         update_account_permissions_request = cls(
             permissions=permissions,
+            post_series_enabled=post_series_enabled,
         )
 
         update_account_permissions_request.additional_properties = d

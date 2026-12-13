@@ -105,9 +105,10 @@ def sync_detailed(
     your posts did best in, and the daily replies, DMs and moderation SocialAPI performed. Covers every
     account the key can read, or one account, brand, or platform.
     Engagements are likes + comments + shares + saves. Views are reported apart, by the platforms that
-    publish them. Counters are the ones SocialAPI last synced (see metrics_synced_at), so this makes no
-    platform call and costs no credits. Accounts without the analytics.read permission are left out and
-    counted in accounts_excluded.
+    publish them. Counters are as of each post's metrics_synced_at, and this route costs no credits.
+    Accounts without the analytics.read permission are left out and counted in accounts_excluded.
+    coverage says how many accounts in scope published in the range and on how many days, and
+    history_cut_before is set when your plan's history depth moved the start of the range.
 
     Args:
         from_ (str | Unset):
@@ -161,9 +162,10 @@ def sync(
     your posts did best in, and the daily replies, DMs and moderation SocialAPI performed. Covers every
     account the key can read, or one account, brand, or platform.
     Engagements are likes + comments + shares + saves. Views are reported apart, by the platforms that
-    publish them. Counters are the ones SocialAPI last synced (see metrics_synced_at), so this makes no
-    platform call and costs no credits. Accounts without the analytics.read permission are left out and
-    counted in accounts_excluded.
+    publish them. Counters are as of each post's metrics_synced_at, and this route costs no credits.
+    Accounts without the analytics.read permission are left out and counted in accounts_excluded.
+    coverage says how many accounts in scope published in the range and on how many days, and
+    history_cut_before is set when your plan's history depth moved the start of the range.
 
     Args:
         from_ (str | Unset):
@@ -212,9 +214,10 @@ async def asyncio_detailed(
     your posts did best in, and the daily replies, DMs and moderation SocialAPI performed. Covers every
     account the key can read, or one account, brand, or platform.
     Engagements are likes + comments + shares + saves. Views are reported apart, by the platforms that
-    publish them. Counters are the ones SocialAPI last synced (see metrics_synced_at), so this makes no
-    platform call and costs no credits. Accounts without the analytics.read permission are left out and
-    counted in accounts_excluded.
+    publish them. Counters are as of each post's metrics_synced_at, and this route costs no credits.
+    Accounts without the analytics.read permission are left out and counted in accounts_excluded.
+    coverage says how many accounts in scope published in the range and on how many days, and
+    history_cut_before is set when your plan's history depth moved the start of the range.
 
     Args:
         from_ (str | Unset):
@@ -266,9 +269,10 @@ async def asyncio(
     your posts did best in, and the daily replies, DMs and moderation SocialAPI performed. Covers every
     account the key can read, or one account, brand, or platform.
     Engagements are likes + comments + shares + saves. Views are reported apart, by the platforms that
-    publish them. Counters are the ones SocialAPI last synced (see metrics_synced_at), so this makes no
-    platform call and costs no credits. Accounts without the analytics.read permission are left out and
-    counted in accounts_excluded.
+    publish them. Counters are as of each post's metrics_synced_at, and this route costs no credits.
+    Accounts without the analytics.read permission are left out and counted in accounts_excluded.
+    coverage says how many accounts in scope published in the range and on how many days, and
+    history_cut_before is set when your plan's history depth moved the start of the range.
 
     Args:
         from_ (str | Unset):

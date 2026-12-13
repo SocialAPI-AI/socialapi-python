@@ -23,12 +23,17 @@ class CreateInviteRequest:
             person is asked to grant. Omit it to keep the brand's current permissions for this platform, or to give every
             permission if it has none. Valid values: posts.read, posts.write, comments.read, comments.write, messages.read,
             messages.write, reviews.read, reviews.write, analytics.read. Example: ['comments.read', 'comments.write'].
+        select_account (bool | Unset): Set to true to have the platform ask the person which account to connect, instead
+            of continuing with the account already signed in on their browser. Applied on platforms that offer an account
+            choice at login. The other platforms accept the field and show their usual login screen. The invite link applies
+            it to the login it opens. Example: True.
     """
 
     brand_id: str
     expires_in_days: int
     platform: Platform
     permissions: list[str] | Unset = UNSET
+    select_account: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -42,6 +47,8 @@ class CreateInviteRequest:
         if not isinstance(self.permissions, Unset):
             permissions = self.permissions
 
+        select_account = self.select_account
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -53,6 +60,8 @@ class CreateInviteRequest:
         )
         if permissions is not UNSET:
             field_dict["permissions"] = permissions
+        if select_account is not UNSET:
+            field_dict["select_account"] = select_account
 
         return field_dict
 
@@ -67,11 +76,14 @@ class CreateInviteRequest:
 
         permissions = cast(list[str], d.pop("permissions", UNSET))
 
+        select_account = d.pop("select_account", UNSET)
+
         create_invite_request = cls(
             brand_id=brand_id,
             expires_in_days=expires_in_days,
             platform=platform,
             permissions=permissions,
+            select_account=select_account,
         )
 
         create_invite_request.additional_properties = d

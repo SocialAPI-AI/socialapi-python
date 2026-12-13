@@ -17,11 +17,14 @@ T = TypeVar("T", bound="OverviewBestTimes")
 class OverviewBestTimes:
     """
     Attributes:
-        cells (list[OverviewBestTimeCell]):
-        posts_considered (int):  Example: 42.
+        cells (list[OverviewBestTimeCell]): Cells lists the hours in which something was published, by weekday then
+            hour. An hour that is not listed had no post.
+        min_posts (int): MinPosts is how many posts a grid needs. Below it, cells is empty. Example: 10.
+        posts_considered (int): PostsConsidered is how many posts the grid is based on. Example: 42.
     """
 
     cells: list[OverviewBestTimeCell]
+    min_posts: int
     posts_considered: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -31,6 +34,8 @@ class OverviewBestTimes:
             cells_item = cells_item_data.to_dict()
             cells.append(cells_item)
 
+        min_posts = self.min_posts
+
         posts_considered = self.posts_considered
 
         field_dict: dict[str, Any] = {}
@@ -38,6 +43,7 @@ class OverviewBestTimes:
         field_dict.update(
             {
                 "cells": cells,
+                "min_posts": min_posts,
                 "posts_considered": posts_considered,
             }
         )
@@ -56,10 +62,13 @@ class OverviewBestTimes:
 
             cells.append(cells_item)
 
+        min_posts = d.pop("min_posts")
+
         posts_considered = d.pop("posts_considered")
 
         overview_best_times = cls(
             cells=cells,
+            min_posts=min_posts,
             posts_considered=posts_considered,
         )
 

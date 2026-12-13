@@ -6,6 +6,8 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
 if TYPE_CHECKING:
     from ..models.analytics_point import AnalyticsPoint
 
@@ -25,9 +27,12 @@ class MetricSeries:
             tells it from a real discrepancy. Example: America/Los_Angeles.
         kind (str): Kind is gauge (a level, diff it) or flow (a per-day count, sum it). Example: gauge.
         metric (str): Metric is the platform's own name for a platform Metric. Example: page_follows.
-        points (list[AnalyticsPoint]): Points are ordered oldest first.
-        source (str): Source is reported, sampled, owned, or mixed when a rollup combines more
-            than one. Example: reported.
+        points (list[AnalyticsPoint]): Points are ordered oldest first, and on a breakdown grouped by dimension.
+        source (str): Source is reported (the platform's own figure for that day), sampled (the total as it stood that
+            day), owned (counted by SocialAPI), or mixed when the sum combines more than one. Example: reported.
+        partition (bool | Unset): Partition is present on breakdown metrics only. true means the values split one whole
+            without overlap, so they add up and each day carries a total point. false means a value may count the same
+            people as another (or values are shares), so never add them up. Example: True.
     """
 
     day_tz: str
@@ -35,6 +40,7 @@ class MetricSeries:
     metric: str
     points: list[AnalyticsPoint]
     source: str
+    partition: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,6 +57,8 @@ class MetricSeries:
 
         source = self.source
 
+        partition = self.partition
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -62,6 +70,8 @@ class MetricSeries:
                 "source": source,
             }
         )
+        if partition is not UNSET:
+            field_dict["partition"] = partition
 
         return field_dict
 
@@ -85,12 +95,15 @@ class MetricSeries:
 
         source = d.pop("source")
 
+        partition = d.pop("partition", UNSET)
+
         metric_series = cls(
             day_tz=day_tz,
             kind=kind,
             metric=metric,
             points=points,
             source=source,
+            partition=partition,
         )
 
         metric_series.additional_properties = d

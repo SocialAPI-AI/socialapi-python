@@ -37,6 +37,9 @@ class ConnectRequest:
             If you have registered redirect URIs in the dashboard, the value must match one of them.
             If you have none registered, any valid https URI is accepted. If omitted, the default HTML success page is
             shown. Example: https://app.acme.com/oauth/done.
+        select_account (bool | Unset): Set to true to have the platform ask the person which account to connect, instead
+            of continuing with the account already signed in on their browser. Applied on platforms that offer an account
+            choice at login. The other platforms accept the field and show their usual login screen. Example: True.
         state (str | Unset): CustomerState is an opaque value echoed back to the customer's redirect URI. Max 512 chars.
             Example: session_abc123.
     """
@@ -47,6 +50,7 @@ class ConnectRequest:
     onboarding: WhatsAppOnboarding | Unset = UNSET
     permissions: list[str] | Unset = UNSET
     redirect_uri: str | Unset = UNSET
+    select_account: bool | Unset = UNSET
     state: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -69,6 +73,8 @@ class ConnectRequest:
 
         redirect_uri = self.redirect_uri
 
+        select_account = self.select_account
+
         state = self.state
 
         field_dict: dict[str, Any] = {}
@@ -88,6 +94,8 @@ class ConnectRequest:
             field_dict["permissions"] = permissions
         if redirect_uri is not UNSET:
             field_dict["redirect_uri"] = redirect_uri
+        if select_account is not UNSET:
+            field_dict["select_account"] = select_account
         if state is not UNSET:
             field_dict["state"] = state
 
@@ -120,6 +128,8 @@ class ConnectRequest:
 
         redirect_uri = d.pop("redirect_uri", UNSET)
 
+        select_account = d.pop("select_account", UNSET)
+
         state = d.pop("state", UNSET)
 
         connect_request = cls(
@@ -129,6 +139,7 @@ class ConnectRequest:
             onboarding=onboarding,
             permissions=permissions,
             redirect_uri=redirect_uri,
+            select_account=select_account,
             state=state,
         )
 

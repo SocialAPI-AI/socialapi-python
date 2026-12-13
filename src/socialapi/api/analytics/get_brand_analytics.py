@@ -17,6 +17,8 @@ def _get_kwargs(
     from_: str | Unset = UNSET,
     to: str | Unset = UNSET,
     metrics: str | Unset = UNSET,
+    metric: list[str] | Unset = UNSET,
+    dimension: str | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
@@ -25,6 +27,14 @@ def _get_kwargs(
     params["to"] = to
 
     params["metrics"] = metrics
+
+    json_metric: list[str] | Unset = UNSET
+    if not isinstance(metric, Unset):
+        json_metric = metric
+
+    params["metric"] = json_metric
+
+    params["dimension"] = dimension
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -86,24 +96,36 @@ def sync_detailed(
     from_: str | Unset = UNSET,
     to: str | Unset = UNSET,
     metrics: str | Unset = UNSET,
+    metric: list[str] | Unset = UNSET,
+    dimension: str | Unset = UNSET,
 ) -> Response[AnalyticsResponseWrapper | ErrorResponse]:
     """Get brand analytics history
 
-     Returns daily history for every account and page in a brand, summed per metric per day: follower and
-    following counts, and the daily counts of the replies, DMs and moderation SocialAPI performed. Each
-    platform's follower metric keeps its own name (see the account history route), so a brand on several
-    platforms returns one follower series per platform. Reach and view figures are not part of this
-    history: read them from the platform insight routes. A brand total always reflects the accounts the
+     Returns daily history for every account and page in a brand, summed per metric per day: followers,
+    the platforms' daily insights, inbox metrics, and the daily counts of the replies, DMs and
+    moderation SocialAPI performed. The metric names and units are those of GET
+    /v1/accounts/{account_id}/analytics. Each platform keeps its own names, so a brand on several
+    platforms returns one follower series per platform. A brand total always reflects the accounts the
     brand holds right now.
     Read subjects_counted before drawing a chart. A brand whose accounts did not all report on a given
     day produces a lower sum for that day, and without the count that reads as a decline instead of a
     gap.
+    Breakdown metrics, such as an audience by country, carry a dimension on each point; filter one value
+    with dimension. Where a breakdown has partition true its values add up, and each day also has one
+    point without a dimension holding their total; never add up the values of a breakdown with partition
+    false. A breakdown with partition false appears only when a single account or page in the brand
+    holds it: values from several audiences do not add up, so read those per account. The same holds for
+    a median or an average, such as first_response_median_seconds. coverage says how many accounts,
+    pages and days the response covers, and history_cut_before is set when your plan's history depth
+    moved the start of the range.
 
     Args:
         brand_id (str):
         from_ (str | Unset):
         to (str | Unset):
         metrics (str | Unset):
+        metric (list[str] | Unset):
+        dimension (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -118,6 +140,8 @@ def sync_detailed(
         from_=from_,
         to=to,
         metrics=metrics,
+        metric=metric,
+        dimension=dimension,
     )
 
     response = client.get_httpx_client().request(
@@ -134,24 +158,36 @@ def sync(
     from_: str | Unset = UNSET,
     to: str | Unset = UNSET,
     metrics: str | Unset = UNSET,
+    metric: list[str] | Unset = UNSET,
+    dimension: str | Unset = UNSET,
 ) -> AnalyticsResponseWrapper | ErrorResponse | None:
     """Get brand analytics history
 
-     Returns daily history for every account and page in a brand, summed per metric per day: follower and
-    following counts, and the daily counts of the replies, DMs and moderation SocialAPI performed. Each
-    platform's follower metric keeps its own name (see the account history route), so a brand on several
-    platforms returns one follower series per platform. Reach and view figures are not part of this
-    history: read them from the platform insight routes. A brand total always reflects the accounts the
+     Returns daily history for every account and page in a brand, summed per metric per day: followers,
+    the platforms' daily insights, inbox metrics, and the daily counts of the replies, DMs and
+    moderation SocialAPI performed. The metric names and units are those of GET
+    /v1/accounts/{account_id}/analytics. Each platform keeps its own names, so a brand on several
+    platforms returns one follower series per platform. A brand total always reflects the accounts the
     brand holds right now.
     Read subjects_counted before drawing a chart. A brand whose accounts did not all report on a given
     day produces a lower sum for that day, and without the count that reads as a decline instead of a
     gap.
+    Breakdown metrics, such as an audience by country, carry a dimension on each point; filter one value
+    with dimension. Where a breakdown has partition true its values add up, and each day also has one
+    point without a dimension holding their total; never add up the values of a breakdown with partition
+    false. A breakdown with partition false appears only when a single account or page in the brand
+    holds it: values from several audiences do not add up, so read those per account. The same holds for
+    a median or an average, such as first_response_median_seconds. coverage says how many accounts,
+    pages and days the response covers, and history_cut_before is set when your plan's history depth
+    moved the start of the range.
 
     Args:
         brand_id (str):
         from_ (str | Unset):
         to (str | Unset):
         metrics (str | Unset):
+        metric (list[str] | Unset):
+        dimension (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -167,6 +203,8 @@ def sync(
         from_=from_,
         to=to,
         metrics=metrics,
+        metric=metric,
+        dimension=dimension,
     ).parsed
 
 
@@ -177,24 +215,36 @@ async def asyncio_detailed(
     from_: str | Unset = UNSET,
     to: str | Unset = UNSET,
     metrics: str | Unset = UNSET,
+    metric: list[str] | Unset = UNSET,
+    dimension: str | Unset = UNSET,
 ) -> Response[AnalyticsResponseWrapper | ErrorResponse]:
     """Get brand analytics history
 
-     Returns daily history for every account and page in a brand, summed per metric per day: follower and
-    following counts, and the daily counts of the replies, DMs and moderation SocialAPI performed. Each
-    platform's follower metric keeps its own name (see the account history route), so a brand on several
-    platforms returns one follower series per platform. Reach and view figures are not part of this
-    history: read them from the platform insight routes. A brand total always reflects the accounts the
+     Returns daily history for every account and page in a brand, summed per metric per day: followers,
+    the platforms' daily insights, inbox metrics, and the daily counts of the replies, DMs and
+    moderation SocialAPI performed. The metric names and units are those of GET
+    /v1/accounts/{account_id}/analytics. Each platform keeps its own names, so a brand on several
+    platforms returns one follower series per platform. A brand total always reflects the accounts the
     brand holds right now.
     Read subjects_counted before drawing a chart. A brand whose accounts did not all report on a given
     day produces a lower sum for that day, and without the count that reads as a decline instead of a
     gap.
+    Breakdown metrics, such as an audience by country, carry a dimension on each point; filter one value
+    with dimension. Where a breakdown has partition true its values add up, and each day also has one
+    point without a dimension holding their total; never add up the values of a breakdown with partition
+    false. A breakdown with partition false appears only when a single account or page in the brand
+    holds it: values from several audiences do not add up, so read those per account. The same holds for
+    a median or an average, such as first_response_median_seconds. coverage says how many accounts,
+    pages and days the response covers, and history_cut_before is set when your plan's history depth
+    moved the start of the range.
 
     Args:
         brand_id (str):
         from_ (str | Unset):
         to (str | Unset):
         metrics (str | Unset):
+        metric (list[str] | Unset):
+        dimension (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -209,6 +259,8 @@ async def asyncio_detailed(
         from_=from_,
         to=to,
         metrics=metrics,
+        metric=metric,
+        dimension=dimension,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -223,24 +275,36 @@ async def asyncio(
     from_: str | Unset = UNSET,
     to: str | Unset = UNSET,
     metrics: str | Unset = UNSET,
+    metric: list[str] | Unset = UNSET,
+    dimension: str | Unset = UNSET,
 ) -> AnalyticsResponseWrapper | ErrorResponse | None:
     """Get brand analytics history
 
-     Returns daily history for every account and page in a brand, summed per metric per day: follower and
-    following counts, and the daily counts of the replies, DMs and moderation SocialAPI performed. Each
-    platform's follower metric keeps its own name (see the account history route), so a brand on several
-    platforms returns one follower series per platform. Reach and view figures are not part of this
-    history: read them from the platform insight routes. A brand total always reflects the accounts the
+     Returns daily history for every account and page in a brand, summed per metric per day: followers,
+    the platforms' daily insights, inbox metrics, and the daily counts of the replies, DMs and
+    moderation SocialAPI performed. The metric names and units are those of GET
+    /v1/accounts/{account_id}/analytics. Each platform keeps its own names, so a brand on several
+    platforms returns one follower series per platform. A brand total always reflects the accounts the
     brand holds right now.
     Read subjects_counted before drawing a chart. A brand whose accounts did not all report on a given
     day produces a lower sum for that day, and without the count that reads as a decline instead of a
     gap.
+    Breakdown metrics, such as an audience by country, carry a dimension on each point; filter one value
+    with dimension. Where a breakdown has partition true its values add up, and each day also has one
+    point without a dimension holding their total; never add up the values of a breakdown with partition
+    false. A breakdown with partition false appears only when a single account or page in the brand
+    holds it: values from several audiences do not add up, so read those per account. The same holds for
+    a median or an average, such as first_response_median_seconds. coverage says how many accounts,
+    pages and days the response covers, and history_cut_before is set when your plan's history depth
+    moved the start of the range.
 
     Args:
         brand_id (str):
         from_ (str | Unset):
         to (str | Unset):
         metrics (str | Unset):
+        metric (list[str] | Unset):
+        dimension (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -257,5 +321,7 @@ async def asyncio(
             from_=from_,
             to=to,
             metrics=metrics,
+            metric=metric,
+            dimension=dimension,
         )
     ).parsed

@@ -10,6 +10,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.analytics_coverage import AnalyticsCoverage
     from ..models.metric_series import MetricSeries
     from ..models.overview_best_times import OverviewBestTimes
     from ..models.overview_day import OverviewDay
@@ -35,6 +36,7 @@ class AnalyticsOverview:
         by_day (list[OverviewDay]):
         by_format (list[OverviewFormat]):
         by_platform (list[OverviewPlatform]):
+        coverage (AnalyticsCoverage):
         from_ (str):  Example: 2026-10-07.
         previous (OverviewTotals):
         to (str):  Example: 2026-11-05.
@@ -52,6 +54,7 @@ class AnalyticsOverview:
     by_day: list[OverviewDay]
     by_format: list[OverviewFormat]
     by_platform: list[OverviewPlatform]
+    coverage: AnalyticsCoverage
     from_: str
     previous: OverviewTotals
     to: str
@@ -86,6 +89,8 @@ class AnalyticsOverview:
             by_platform_item = by_platform_item_data.to_dict()
             by_platform.append(by_platform_item)
 
+        coverage = self.coverage.to_dict()
+
         from_ = self.from_
 
         previous = self.previous.to_dict()
@@ -115,6 +120,7 @@ class AnalyticsOverview:
                 "by_day": by_day,
                 "by_format": by_format,
                 "by_platform": by_platform,
+                "coverage": coverage,
                 "from": from_,
                 "previous": previous,
                 "to": to,
@@ -130,6 +136,7 @@ class AnalyticsOverview:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.analytics_coverage import AnalyticsCoverage  # noqa: PLC0415
         from ..models.metric_series import MetricSeries  # noqa: PLC0415
         from ..models.overview_best_times import OverviewBestTimes  # noqa: PLC0415
         from ..models.overview_day import OverviewDay  # noqa: PLC0415
@@ -171,6 +178,8 @@ class AnalyticsOverview:
 
             by_platform.append(by_platform_item)
 
+        coverage = AnalyticsCoverage.from_dict(d.pop("coverage"))
+
         from_ = d.pop("from")
 
         previous = OverviewTotals.from_dict(d.pop("previous"))
@@ -202,6 +211,7 @@ class AnalyticsOverview:
             by_day=by_day,
             by_format=by_format,
             by_platform=by_platform,
+            coverage=coverage,
             from_=from_,
             previous=previous,
             to=to,

@@ -40,6 +40,9 @@ class Account:
         metadata (AccountMetadata | Unset): [optional] Platform-specific keys for this account
         page_name (str | Unset): [optional] Name of the single active page bound to this account; set only when exactly
             one page is active (e.g. facebook), so clients can label the tile with the page instead of the login identity
+        post_series_enabled (bool | Unset): PostSeriesEnabled is present on X accounts only: whether the account's posts
+            get daily analytics history. Off by default. X bills these post reads to your own X app, so turn it on with
+            PATCH /v1/accounts/{account_id} only if you accept that cost. Example: False.
         profile_picture_url (str | Unset): [optional] Profile picture URL
         reconnect_reason (str | Unset): [optional] Human-readable reason; only set when Status == "reconnect_required"
     """
@@ -57,6 +60,7 @@ class Account:
     login_id: str | Unset = UNSET
     metadata: AccountMetadata | Unset = UNSET
     page_name: str | Unset = UNSET
+    post_series_enabled: bool | Unset = UNSET
     profile_picture_url: str | Unset = UNSET
     reconnect_reason: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -102,6 +106,8 @@ class Account:
 
         page_name = self.page_name
 
+        post_series_enabled = self.post_series_enabled
+
         profile_picture_url = self.profile_picture_url
 
         reconnect_reason = self.reconnect_reason
@@ -130,6 +136,8 @@ class Account:
             field_dict["metadata"] = metadata
         if page_name is not UNSET:
             field_dict["page_name"] = page_name
+        if post_series_enabled is not UNSET:
+            field_dict["post_series_enabled"] = post_series_enabled
         if profile_picture_url is not UNSET:
             field_dict["profile_picture_url"] = profile_picture_url
         if reconnect_reason is not UNSET:
@@ -204,6 +212,8 @@ class Account:
 
         page_name = d.pop("page_name", UNSET)
 
+        post_series_enabled = d.pop("post_series_enabled", UNSET)
+
         profile_picture_url = d.pop("profile_picture_url", UNSET)
 
         reconnect_reason = d.pop("reconnect_reason", UNSET)
@@ -222,6 +232,7 @@ class Account:
             login_id=login_id,
             metadata=metadata,
             page_name=page_name,
+            post_series_enabled=post_series_enabled,
             profile_picture_url=profile_picture_url,
             reconnect_reason=reconnect_reason,
         )

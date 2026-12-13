@@ -24,6 +24,8 @@ class InviteListItem:
             current permissions for this platform apply when the invite is used, or every permission if it has none.
             Example: ['comments.read', 'comments.write'].
         platform (Platform):
+        select_account (bool): Whether the login the invite link opens asks the person which account to connect, as
+            chosen when the invite was created. Example: True.
         token (str):  Example: a55755cf....
         url (str):  Example: https://api.social-api.ai/invite/a55755cf....
     """
@@ -34,6 +36,7 @@ class InviteListItem:
     is_active: bool
     permissions: list[str] | None
     platform: Platform
+    select_account: bool
     token: str
     url: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -56,6 +59,8 @@ class InviteListItem:
 
         platform = self.platform.value
 
+        select_account = self.select_account
+
         token = self.token
 
         url = self.url
@@ -70,6 +75,7 @@ class InviteListItem:
                 "is_active": is_active,
                 "permissions": permissions,
                 "platform": platform,
+                "select_account": select_account,
                 "token": token,
                 "url": url,
             }
@@ -105,6 +111,8 @@ class InviteListItem:
 
         platform = Platform(d.pop("platform"))
 
+        select_account = d.pop("select_account")
+
         token = d.pop("token")
 
         url = d.pop("url")
@@ -116,6 +124,7 @@ class InviteListItem:
             is_active=is_active,
             permissions=permissions,
             platform=platform,
+            select_account=select_account,
             token=token,
             url=url,
         )

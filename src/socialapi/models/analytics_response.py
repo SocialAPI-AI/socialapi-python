@@ -7,6 +7,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
+    from ..models.analytics_coverage import AnalyticsCoverage
     from ..models.metric_series import MetricSeries
 
 
@@ -17,18 +18,22 @@ T = TypeVar("T", bound="AnalyticsResponse")
 class AnalyticsResponse:
     """
     Attributes:
+        coverage (AnalyticsCoverage):
         from_ (str): From and To are the resolved range, echoed so a caller that named neither
             knows what it got. Example: 2026-08-21.
         series (list[MetricSeries]):
         to (str):  Example: 2026-09-19.
     """
 
+    coverage: AnalyticsCoverage
     from_: str
     series: list[MetricSeries]
     to: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        coverage = self.coverage.to_dict()
+
         from_ = self.from_
 
         series = []
@@ -42,6 +47,7 @@ class AnalyticsResponse:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "coverage": coverage,
                 "from": from_,
                 "series": series,
                 "to": to,
@@ -52,9 +58,12 @@ class AnalyticsResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.analytics_coverage import AnalyticsCoverage  # noqa: PLC0415
         from ..models.metric_series import MetricSeries  # noqa: PLC0415
 
         d = dict(src_dict)
+        coverage = AnalyticsCoverage.from_dict(d.pop("coverage"))
+
         from_ = d.pop("from")
 
         series = []
@@ -67,6 +76,7 @@ class AnalyticsResponse:
         to = d.pop("to")
 
         analytics_response = cls(
+            coverage=coverage,
             from_=from_,
             series=series,
             to=to,

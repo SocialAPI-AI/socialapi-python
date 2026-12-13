@@ -13,8 +13,9 @@ T = TypeVar("T", bound="OverviewBestTimeCell")
 class OverviewBestTimeCell:
     """
     Attributes:
-        avg_engagements (float): AvgEngagements is the mean engagements of the posts published in this
-            hour. It describes your past posts, not when your audience is online. Example: 118.4.
+        avg_engagements (float): AvgEngagements is the slot's score: the mean engagements (likes + comments + shares +
+            saves) of the posts published in this hour. It describes your past posts, not when your audience is online.
+            Example: 118.4.
         hour (int): Hour is 0 to 23. Example: 9.
         posts (int):  Example: 5.
         weekday (int): Weekday is 1 (Monday) to 7 (Sunday). Example: 4.
