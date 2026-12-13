@@ -5,6 +5,8 @@ class WebhookEventType(StrEnum):
     WEBHOOK_EVENT_ACCOUNT_CONNECTED = "account.connected"
     WEBHOOK_EVENT_ACCOUNT_DISCONNECTED = "account.disconnected"
     WEBHOOK_EVENT_ACCOUNT_UPDATED = "account.updated"
+    WEBHOOK_EVENT_ADS_LEAD_CREATED = "ads.lead.created"
+    WEBHOOK_EVENT_ADS_REVIEW_STATUS = "ads.review_status.changed"
     WEBHOOK_EVENT_COMMENT_RECEIVED = "comment.received"
     WEBHOOK_EVENT_DM_DELETED = "dm.deleted"
     WEBHOOK_EVENT_DM_POSTBACK = "dm.postback"

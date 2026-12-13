@@ -12,6 +12,77 @@ from .action import Action
 from .action_outcome import ActionOutcome
 from .action_outcome_status import ActionOutcomeStatus
 from .action_type import ActionType
+from .ad import Ad
+from .ad_account import AdAccount
+from .ad_account_raw import AdAccountRaw
+from .ad_audience import AdAudience
+from .ad_audience_input import AdAudienceInput
+from .ad_audience_input_options import AdAudienceInputOptions
+from .ad_audience_member import AdAudienceMember
+from .ad_audience_members_request import AdAudienceMembersRequest
+from .ad_audience_members_result import AdAudienceMembersResult
+from .ad_audience_members_result_raw import AdAudienceMembersResultRaw
+from .ad_audience_raw import AdAudienceRaw
+from .ad_audience_type import AdAudienceType
+from .ad_audiences_response import AdAudiencesResponse
+from .ad_boost_request import AdBoostRequest
+from .ad_boost_request_options import AdBoostRequestOptions
+from .ad_boost_result import AdBoostResult
+from .ad_boost_result_raw import AdBoostResultRaw
+from .ad_campaign import AdCampaign
+from .ad_campaign_input import AdCampaignInput
+from .ad_campaign_input_options import AdCampaignInputOptions
+from .ad_campaign_raw import AdCampaignRaw
+from .ad_campaigns_response import AdCampaignsResponse
+from .ad_conversion_batch import AdConversionBatch
+from .ad_conversion_custom_data import AdConversionCustomData
+from .ad_conversion_event import AdConversionEvent
+from .ad_conversion_event_options import AdConversionEventOptions
+from .ad_conversion_result import AdConversionResult
+from .ad_conversion_result_raw import AdConversionResultRaw
+from .ad_conversion_user_data import AdConversionUserData
+from .ad_creative import AdCreative
+from .ad_creative_input import AdCreativeInput
+from .ad_creative_input_options import AdCreativeInputOptions
+from .ad_creative_raw import AdCreativeRaw
+from .ad_creatives_response import AdCreativesResponse
+from .ad_input import AdInput
+from .ad_input_options import AdInputOptions
+from .ad_insights_record import AdInsightsRecord
+from .ad_insights_record_breakdowns import AdInsightsRecordBreakdowns
+from .ad_insights_record_metrics import AdInsightsRecordMetrics
+from .ad_insights_record_raw import AdInsightsRecordRaw
+from .ad_insights_response import AdInsightsResponse
+from .ad_lead import AdLead
+from .ad_lead_field import AdLeadField
+from .ad_lead_form import AdLeadForm
+from .ad_lead_form_question import AdLeadFormQuestion
+from .ad_lead_form_raw import AdLeadFormRaw
+from .ad_lead_forms_response import AdLeadFormsResponse
+from .ad_lead_raw import AdLeadRaw
+from .ad_lead_webhook import AdLeadWebhook
+from .ad_leads_response import AdLeadsResponse
+from .ad_media import AdMedia
+from .ad_media_raw import AdMediaRaw
+from .ad_media_type import AdMediaType
+from .ad_object_type import AdObjectType
+from .ad_query_input import AdQueryInput
+from .ad_query_result import AdQueryResult
+from .ad_query_result_rows_item import AdQueryResultRowsItem
+from .ad_raw import AdRaw
+from .ad_review_status import AdReviewStatus
+from .ad_set import AdSet
+from .ad_set_input import AdSetInput
+from .ad_set_input_options import AdSetInputOptions
+from .ad_set_raw import AdSetRaw
+from .ad_sets_response import AdSetsResponse
+from .ad_status import AdStatus
+from .ad_targeting import AdTargeting
+from .ad_targeting_option import AdTargetingOption
+from .ad_targeting_option_raw import AdTargetingOptionRaw
+from .ad_targeting_search_response import AdTargetingSearchResponse
+from .ad_targeting_type import AdTargetingType
+from .ads_response import AdsResponse
 from .analytics_coverage import AnalyticsCoverage
 from .analytics_overview import AnalyticsOverview
 from .analytics_overview_response_wrapper import AnalyticsOverviewResponseWrapper
@@ -147,6 +218,8 @@ from .gbp_special_hour_period import GBPSpecialHourPeriod
 from .gbp_special_hours_update import GBPSpecialHoursUpdate
 from .gbp_structured_service import GBPStructuredService
 from .gbp_time_period import GBPTimePeriod
+from .get_ad_insights_granularity import GetAdInsightsGranularity
+from .get_ad_insights_level import GetAdInsightsLevel
 from .google_attributes_response import GoogleAttributesResponse
 from .google_available_attributes_response import GoogleAvailableAttributesResponse
 from .google_food_menus_response import GoogleFoodMenusResponse
@@ -305,6 +378,7 @@ from .review_reply_detail_policy_violation import ReviewReplyDetailPolicyViolati
 from .review_summary_response import ReviewSummaryResponse
 from .reviews_list_response import ReviewsListResponse
 from .scheduling_constraints import SchedulingConstraints
+from .search_ad_targeting_type import SearchAdTargetingType
 from .segment_request import SegmentRequest
 from .select_profile_request import SelectProfileRequest
 from .send_message_request import SendMessageRequest
@@ -360,6 +434,7 @@ from .update_queue_response import UpdateQueueResponse
 from .update_webhook_request import UpdateWebhookRequest
 from .update_you_tube_video_request import UpdateYouTubeVideoRequest
 from .update_youtube_video_response_200 import UpdateYoutubeVideoResponse200
+from .upload_ad_media_body import UploadAdMediaBody
 from .upload_media_body import UploadMediaBody
 from .usage_limits_response import UsageLimitsResponse
 from .usage_response import UsageResponse
@@ -425,6 +500,77 @@ __all__ = (
     "ActionOutcome",
     "ActionOutcomeStatus",
     "ActionType",
+    "Ad",
+    "AdAccount",
+    "AdAccountRaw",
+    "AdAudience",
+    "AdAudienceInput",
+    "AdAudienceInputOptions",
+    "AdAudienceMember",
+    "AdAudienceMembersRequest",
+    "AdAudienceMembersResult",
+    "AdAudienceMembersResultRaw",
+    "AdAudienceRaw",
+    "AdAudiencesResponse",
+    "AdAudienceType",
+    "AdBoostRequest",
+    "AdBoostRequestOptions",
+    "AdBoostResult",
+    "AdBoostResultRaw",
+    "AdCampaign",
+    "AdCampaignInput",
+    "AdCampaignInputOptions",
+    "AdCampaignRaw",
+    "AdCampaignsResponse",
+    "AdConversionBatch",
+    "AdConversionCustomData",
+    "AdConversionEvent",
+    "AdConversionEventOptions",
+    "AdConversionResult",
+    "AdConversionResultRaw",
+    "AdConversionUserData",
+    "AdCreative",
+    "AdCreativeInput",
+    "AdCreativeInputOptions",
+    "AdCreativeRaw",
+    "AdCreativesResponse",
+    "AdInput",
+    "AdInputOptions",
+    "AdInsightsRecord",
+    "AdInsightsRecordBreakdowns",
+    "AdInsightsRecordMetrics",
+    "AdInsightsRecordRaw",
+    "AdInsightsResponse",
+    "AdLead",
+    "AdLeadField",
+    "AdLeadForm",
+    "AdLeadFormQuestion",
+    "AdLeadFormRaw",
+    "AdLeadFormsResponse",
+    "AdLeadRaw",
+    "AdLeadsResponse",
+    "AdLeadWebhook",
+    "AdMedia",
+    "AdMediaRaw",
+    "AdMediaType",
+    "AdObjectType",
+    "AdQueryInput",
+    "AdQueryResult",
+    "AdQueryResultRowsItem",
+    "AdRaw",
+    "AdReviewStatus",
+    "AdSet",
+    "AdSetInput",
+    "AdSetInputOptions",
+    "AdSetRaw",
+    "AdSetsResponse",
+    "AdsResponse",
+    "AdStatus",
+    "AdTargeting",
+    "AdTargetingOption",
+    "AdTargetingOptionRaw",
+    "AdTargetingSearchResponse",
+    "AdTargetingType",
     "AnalyticsCoverage",
     "AnalyticsOverview",
     "AnalyticsOverviewResponseWrapper",
@@ -560,6 +706,8 @@ __all__ = (
     "GBPSpecialHoursUpdate",
     "GBPStructuredService",
     "GBPTimePeriod",
+    "GetAdInsightsGranularity",
+    "GetAdInsightsLevel",
     "GoogleAttributesResponse",
     "GoogleAvailableAttributesResponse",
     "GoogleFoodMenusResponse",
@@ -718,6 +866,7 @@ __all__ = (
     "ReviewsListResponse",
     "ReviewSummaryResponse",
     "SchedulingConstraints",
+    "SearchAdTargetingType",
     "SegmentRequest",
     "SelectProfileRequest",
     "SenderAction",
@@ -773,6 +922,7 @@ __all__ = (
     "UpdateWebhookRequest",
     "UpdateYouTubeVideoRequest",
     "UpdateYoutubeVideoResponse200",
+    "UploadAdMediaBody",
     "UploadMediaBody",
     "UsageLimitsResponse",
     "UsageResponse",

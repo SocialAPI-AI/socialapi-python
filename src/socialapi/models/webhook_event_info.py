@@ -13,7 +13,7 @@ T = TypeVar("T", bound="WebhookEventInfo")
 class WebhookEventInfo:
     """
     Attributes:
-        category (str): "posts" | "inbox" | "accounts"
+        category (str): "posts" | "inbox" | "accounts" | "ads"
         description (str):
         event (str):
     """
