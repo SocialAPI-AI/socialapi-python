@@ -32,7 +32,8 @@ class Post:
         platform (Platform):
         shares_count (int): [platform: facebook, linkedin] Zero on other platforms
         timestamp (datetime.datetime): [always]
-        view_count (int): [platform: youtube, tiktok] Zero on other platforms
+        view_count (int): [platform: youtube, tiktok, twitter] Zero on other platforms. On X this is the post's
+            impressions
         media_type (str | Unset): [platform: instagram, facebook, threads, tiktok, youtube] Empty on linkedin and google
         media_url (str | Unset): [platform: instagram, tiktok, youtube] Cover image or media URL; empty on facebook,
             threads, linkedin, google
