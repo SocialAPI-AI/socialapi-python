@@ -15,7 +15,8 @@ T = TypeVar("T", bound="TextConstraints")
 class TextConstraints:
     """
     Attributes:
-        counting_mode (str): "chars" (default), "utf16", "bytes"
+        counting_mode (str): "chars" (default), "utf16", "bytes", "weighted" (X: most CJK, emoji and some punctuation
+            such as "…" count 2, a link counts 23)
         max_hashtags (int): 0 = no limit
         max_length (int): maximum allowed length (in units defined by CountingMode)
         max_mentions (int): 0 = no limit
