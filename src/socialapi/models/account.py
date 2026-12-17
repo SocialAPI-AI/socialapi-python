@@ -28,6 +28,10 @@ class Account:
             names as permissions. An empty list when none apply
         id (str): [always] Example: acc_01HZ9X3Q4R5M6N7P8V2K0W1J.
         name (str): [always] Display name of the account or page Example: Acme Corp.
+        partial_permissions (list[str]): The effective permissions that work but give only part of their data, because
+            the person who connected the account did not grant everything on the platform's consent screen. Uses the same
+            names as permissions. An empty list when nothing is missing. To get the rest, reconnect the account and accept
+            everything on that screen. Example: ['analytics.read'].
         permissions (list[str] | None): [always] The permissions requested for this account: one or more of posts.read,
             posts.write, comments.read, comments.write, messages.read, messages.write, reviews.read, reviews.write,
             analytics.read. null means every permission, including ones added later
@@ -53,6 +57,7 @@ class Account:
     effective_permissions: list[str] | None
     id: str
     name: str
+    partial_permissions: list[str]
     permissions: list[str] | None
     platform: Platform
     status: str
@@ -81,6 +86,8 @@ class Account:
         id = self.id
 
         name = self.name
+
+        partial_permissions = self.partial_permissions
 
         permissions: list[str] | None
         if isinstance(self.permissions, list):
@@ -127,6 +134,7 @@ class Account:
                 "effective_permissions": effective_permissions,
                 "id": id,
                 "name": name,
+                "partial_permissions": partial_permissions,
                 "permissions": permissions,
                 "platform": platform,
                 "status": status,
@@ -180,6 +188,8 @@ class Account:
         id = d.pop("id")
 
         name = d.pop("name")
+
+        partial_permissions = cast(list[str], d.pop("partial_permissions"))
 
         def _parse_permissions(data: object) -> list[str] | None:
             if data is None:
@@ -240,6 +250,7 @@ class Account:
             effective_permissions=effective_permissions,
             id=id,
             name=name,
+            partial_permissions=partial_permissions,
             permissions=permissions,
             platform=platform,
             status=status,

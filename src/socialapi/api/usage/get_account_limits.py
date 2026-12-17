@@ -8,17 +8,26 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
 from ...models.usage_limits_response import UsageLimitsResponse
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     account_id: str,
+    *,
+    page_id: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    params: dict[str, Any] = {}
+
+    params["page_id"] = page_id
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/accounts/{account_id}/limits".format(
             account_id=quote(str(account_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -31,6 +40,11 @@ def _parse_response(
         response_200 = UsageLimitsResponse.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = ErrorResponse.from_dict(response.json())
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = ErrorResponse.from_dict(response.json())
@@ -68,15 +82,31 @@ def sync_detailed(
     account_id: str,
     *,
     client: AuthenticatedClient,
+    page_id: str | Unset = UNSET,
 ) -> Response[ErrorResponse | UsageLimitsResponse]:
-    """Get platform usage limits
+    """Get account limits
 
-     Returns platform-specific quota data for a connected account as a key/value map where values are
-    remaining counts. Keys are platform-defined - for example Instagram returns `posts_remaining`. An
-    empty object is returned for platforms without usage limits.
+     Returns a connected account's limits as a map of counts.
+
+    On every platform you can publish to, `posts_remaining` is how many more posts SocialAPI accepts for
+    the account in the rolling 24 hours and `posts_total` is its 24-hour cap. `posts_hourly_remaining`
+    and `posts_hourly_total` are the same for the rolling hour, and are absent on Pinterest, which has
+    no hourly cap. A slot frees when the post that used it is 24 hours (or 1 hour) old. Past a cap, a
+    publish returns `429 publishing.velocity_limit` and a scheduled post waits for a free slot. YouTube
+    uploads also count against a daily upload allowance per SocialAPI account, which these keys do not
+    show.
+
+    On Facebook and Pinterest the posting caps apply to each Page or board: set `page_id` to choose one.
+    Without it, Facebook reports the default Page and Pinterest returns no `posts_*` keys.
+
+    Other keys are platform-specific: `replies_remaining` and `replies_total` on Threads, the quota
+    costs and `daily_replies_remaining` on YouTube, `write_points_per_hour` and `write_points_per_day`
+    on Bluesky, `quality_rating` and `messaging_tier_cap` on WhatsApp, `remain` and `total` on Zalo. An
+    account with no limits returns an empty object.
 
     Args:
         account_id (str):
+        page_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -88,6 +118,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         account_id=account_id,
+        page_id=page_id,
     )
 
     response = client.get_httpx_client().request(
@@ -101,15 +132,31 @@ def sync(
     account_id: str,
     *,
     client: AuthenticatedClient,
+    page_id: str | Unset = UNSET,
 ) -> ErrorResponse | UsageLimitsResponse | None:
-    """Get platform usage limits
+    """Get account limits
 
-     Returns platform-specific quota data for a connected account as a key/value map where values are
-    remaining counts. Keys are platform-defined - for example Instagram returns `posts_remaining`. An
-    empty object is returned for platforms without usage limits.
+     Returns a connected account's limits as a map of counts.
+
+    On every platform you can publish to, `posts_remaining` is how many more posts SocialAPI accepts for
+    the account in the rolling 24 hours and `posts_total` is its 24-hour cap. `posts_hourly_remaining`
+    and `posts_hourly_total` are the same for the rolling hour, and are absent on Pinterest, which has
+    no hourly cap. A slot frees when the post that used it is 24 hours (or 1 hour) old. Past a cap, a
+    publish returns `429 publishing.velocity_limit` and a scheduled post waits for a free slot. YouTube
+    uploads also count against a daily upload allowance per SocialAPI account, which these keys do not
+    show.
+
+    On Facebook and Pinterest the posting caps apply to each Page or board: set `page_id` to choose one.
+    Without it, Facebook reports the default Page and Pinterest returns no `posts_*` keys.
+
+    Other keys are platform-specific: `replies_remaining` and `replies_total` on Threads, the quota
+    costs and `daily_replies_remaining` on YouTube, `write_points_per_hour` and `write_points_per_day`
+    on Bluesky, `quality_rating` and `messaging_tier_cap` on WhatsApp, `remain` and `total` on Zalo. An
+    account with no limits returns an empty object.
 
     Args:
         account_id (str):
+        page_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -122,6 +169,7 @@ def sync(
     return sync_detailed(
         account_id=account_id,
         client=client,
+        page_id=page_id,
     ).parsed
 
 
@@ -129,15 +177,31 @@ async def asyncio_detailed(
     account_id: str,
     *,
     client: AuthenticatedClient,
+    page_id: str | Unset = UNSET,
 ) -> Response[ErrorResponse | UsageLimitsResponse]:
-    """Get platform usage limits
+    """Get account limits
 
-     Returns platform-specific quota data for a connected account as a key/value map where values are
-    remaining counts. Keys are platform-defined - for example Instagram returns `posts_remaining`. An
-    empty object is returned for platforms without usage limits.
+     Returns a connected account's limits as a map of counts.
+
+    On every platform you can publish to, `posts_remaining` is how many more posts SocialAPI accepts for
+    the account in the rolling 24 hours and `posts_total` is its 24-hour cap. `posts_hourly_remaining`
+    and `posts_hourly_total` are the same for the rolling hour, and are absent on Pinterest, which has
+    no hourly cap. A slot frees when the post that used it is 24 hours (or 1 hour) old. Past a cap, a
+    publish returns `429 publishing.velocity_limit` and a scheduled post waits for a free slot. YouTube
+    uploads also count against a daily upload allowance per SocialAPI account, which these keys do not
+    show.
+
+    On Facebook and Pinterest the posting caps apply to each Page or board: set `page_id` to choose one.
+    Without it, Facebook reports the default Page and Pinterest returns no `posts_*` keys.
+
+    Other keys are platform-specific: `replies_remaining` and `replies_total` on Threads, the quota
+    costs and `daily_replies_remaining` on YouTube, `write_points_per_hour` and `write_points_per_day`
+    on Bluesky, `quality_rating` and `messaging_tier_cap` on WhatsApp, `remain` and `total` on Zalo. An
+    account with no limits returns an empty object.
 
     Args:
         account_id (str):
+        page_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -149,6 +213,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         account_id=account_id,
+        page_id=page_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -160,15 +225,31 @@ async def asyncio(
     account_id: str,
     *,
     client: AuthenticatedClient,
+    page_id: str | Unset = UNSET,
 ) -> ErrorResponse | UsageLimitsResponse | None:
-    """Get platform usage limits
+    """Get account limits
 
-     Returns platform-specific quota data for a connected account as a key/value map where values are
-    remaining counts. Keys are platform-defined - for example Instagram returns `posts_remaining`. An
-    empty object is returned for platforms without usage limits.
+     Returns a connected account's limits as a map of counts.
+
+    On every platform you can publish to, `posts_remaining` is how many more posts SocialAPI accepts for
+    the account in the rolling 24 hours and `posts_total` is its 24-hour cap. `posts_hourly_remaining`
+    and `posts_hourly_total` are the same for the rolling hour, and are absent on Pinterest, which has
+    no hourly cap. A slot frees when the post that used it is 24 hours (or 1 hour) old. Past a cap, a
+    publish returns `429 publishing.velocity_limit` and a scheduled post waits for a free slot. YouTube
+    uploads also count against a daily upload allowance per SocialAPI account, which these keys do not
+    show.
+
+    On Facebook and Pinterest the posting caps apply to each Page or board: set `page_id` to choose one.
+    Without it, Facebook reports the default Page and Pinterest returns no `posts_*` keys.
+
+    Other keys are platform-specific: `replies_remaining` and `replies_total` on Threads, the quota
+    costs and `daily_replies_remaining` on YouTube, `write_points_per_hour` and `write_points_per_day`
+    on Bluesky, `quality_rating` and `messaging_tier_cap` on WhatsApp, `remain` and `total` on Zalo. An
+    account with no limits returns an empty object.
 
     Args:
         account_id (str):
+        page_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -182,5 +263,6 @@ async def asyncio(
         await asyncio_detailed(
             account_id=account_id,
             client=client,
+            page_id=page_id,
         )
     ).parsed
