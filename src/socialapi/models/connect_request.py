@@ -24,6 +24,10 @@ class ConnectRequest:
         platform (Platform):
         brand_id (str | Unset): BrandID optionally specifies which brand to attach the account to. If omitted, a new
             brand is auto-created. Example: b_01HZ9X3Q4R5M6N7P8V2K0W1J.
+        manager_email (str | Unset): Email address of a person to invite as a manager of the Google Business Profile
+            once it is connected. Platform google only. The Google login that connects must be an owner of the profile. A
+            refused invitation does not fail the connection: read the result in manager_invite. Example:
+            jane@agency.example.
         metadata (ConnectRequestMetadata | Unset): Metadata contains platform-specific connection data. For tiktok,
             connection_type "creator" connects through TikTok's Content Posting API instead of the default Business API
             ("business"). For linkedin, connection_type "profile" or "organization" limits the connect to the member profile
@@ -46,6 +50,7 @@ class ConnectRequest:
 
     platform: Platform
     brand_id: str | Unset = UNSET
+    manager_email: str | Unset = UNSET
     metadata: ConnectRequestMetadata | Unset = UNSET
     onboarding: WhatsAppOnboarding | Unset = UNSET
     permissions: list[str] | Unset = UNSET
@@ -58,6 +63,8 @@ class ConnectRequest:
         platform = self.platform.value
 
         brand_id = self.brand_id
+
+        manager_email = self.manager_email
 
         metadata: dict[str, Any] | Unset = UNSET
         if not isinstance(self.metadata, Unset):
@@ -86,6 +93,8 @@ class ConnectRequest:
         )
         if brand_id is not UNSET:
             field_dict["brand_id"] = brand_id
+        if manager_email is not UNSET:
+            field_dict["manager_email"] = manager_email
         if metadata is not UNSET:
             field_dict["metadata"] = metadata
         if onboarding is not UNSET:
@@ -109,6 +118,8 @@ class ConnectRequest:
         platform = Platform(d.pop("platform"))
 
         brand_id = d.pop("brand_id", UNSET)
+
+        manager_email = d.pop("manager_email", UNSET)
 
         _metadata = d.pop("metadata", UNSET)
         metadata: ConnectRequestMetadata | Unset
@@ -135,6 +146,7 @@ class ConnectRequest:
         connect_request = cls(
             platform=platform,
             brand_id=brand_id,
+            manager_email=manager_email,
             metadata=metadata,
             onboarding=onboarding,
             permissions=permissions,

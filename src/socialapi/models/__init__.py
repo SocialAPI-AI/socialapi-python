@@ -82,6 +82,7 @@ from .ad_targeting_option import AdTargetingOption
 from .ad_targeting_option_raw import AdTargetingOptionRaw
 from .ad_targeting_search_response import AdTargetingSearchResponse
 from .ad_targeting_type import AdTargetingType
+from .add_google_manager_request import AddGoogleManagerRequest
 from .ads_response import AdsResponse
 from .analytics_coverage import AnalyticsCoverage
 from .analytics_overview import AnalyticsOverview
@@ -226,6 +227,9 @@ from .google_food_menus_response import GoogleFoodMenusResponse
 from .google_insights_response import GoogleInsightsResponse
 from .google_location import GoogleLocation
 from .google_login_locations_response import GoogleLoginLocationsResponse
+from .google_manager import GoogleManager
+from .google_manager_role import GoogleManagerRole
+from .google_managers_response import GoogleManagersResponse
 from .google_media_attribution import GoogleMediaAttribution
 from .google_media_category import GoogleMediaCategory
 from .google_media_item import GoogleMediaItem
@@ -272,6 +276,8 @@ from .list_conversations_status import ListConversationsStatus
 from .list_reviews_order import ListReviewsOrder
 from .list_webhook_events_response import ListWebhookEventsResponse
 from .lost_page_access import LostPageAccess
+from .manager_invite import ManagerInvite
+from .manager_invite_status import ManagerInviteStatus
 from .media import Media
 from .media_constraints import MediaConstraints
 from .media_file_type import MediaFileType
@@ -534,6 +540,7 @@ __all__ = (
     "AdCreativeInputOptions",
     "AdCreativeRaw",
     "AdCreativesResponse",
+    "AddGoogleManagerRequest",
     "AdInput",
     "AdInputOptions",
     "AdInsightsRecord",
@@ -714,6 +721,9 @@ __all__ = (
     "GoogleInsightsResponse",
     "GoogleLocation",
     "GoogleLoginLocationsResponse",
+    "GoogleManager",
+    "GoogleManagerRole",
+    "GoogleManagersResponse",
     "GoogleMediaAttribution",
     "GoogleMediaCategory",
     "GoogleMediaItem",
@@ -760,6 +770,8 @@ __all__ = (
     "ListReviewsOrder",
     "ListWebhookEventsResponse",
     "LostPageAccess",
+    "ManagerInvite",
+    "ManagerInviteStatus",
     "Media",
     "MediaConstraints",
     "MediaFileType",

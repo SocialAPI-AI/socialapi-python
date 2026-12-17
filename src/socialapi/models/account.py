@@ -12,6 +12,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.account_metadata import AccountMetadata
+    from ..models.manager_invite import ManagerInvite
 
 
 T = TypeVar("T", bound="Account")
@@ -37,6 +38,7 @@ class Account:
         connection_type (ConnectionType | Unset):
         login_id (str | Unset): [optional] Login id shared by accounts connected in the same authorization (facebook,
             google, linkedin)
+        manager_invite (ManagerInvite | Unset):
         metadata (AccountMetadata | Unset): [optional] Platform-specific keys for this account
         page_name (str | Unset): [optional] Name of the single active page bound to this account; set only when exactly
             one page is active (e.g. facebook), so clients can label the tile with the page instead of the login identity
@@ -58,6 +60,7 @@ class Account:
     bio: str | Unset = UNSET
     connection_type: ConnectionType | Unset = UNSET
     login_id: str | Unset = UNSET
+    manager_invite: ManagerInvite | Unset = UNSET
     metadata: AccountMetadata | Unset = UNSET
     page_name: str | Unset = UNSET
     post_series_enabled: bool | Unset = UNSET
@@ -100,6 +103,10 @@ class Account:
 
         login_id = self.login_id
 
+        manager_invite: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.manager_invite, Unset):
+            manager_invite = self.manager_invite.to_dict()
+
         metadata: dict[str, Any] | Unset = UNSET
         if not isinstance(self.metadata, Unset):
             metadata = self.metadata.to_dict()
@@ -132,6 +139,8 @@ class Account:
             field_dict["connection_type"] = connection_type
         if login_id is not UNSET:
             field_dict["login_id"] = login_id
+        if manager_invite is not UNSET:
+            field_dict["manager_invite"] = manager_invite
         if metadata is not UNSET:
             field_dict["metadata"] = metadata
         if page_name is not UNSET:
@@ -148,6 +157,7 @@ class Account:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.account_metadata import AccountMetadata  # noqa: PLC0415
+        from ..models.manager_invite import ManagerInvite  # noqa: PLC0415
 
         d = dict(src_dict)
         brand_id = d.pop("brand_id")
@@ -203,6 +213,13 @@ class Account:
 
         login_id = d.pop("login_id", UNSET)
 
+        _manager_invite = d.pop("manager_invite", UNSET)
+        manager_invite: ManagerInvite | Unset
+        if isinstance(_manager_invite, Unset):
+            manager_invite = UNSET
+        else:
+            manager_invite = ManagerInvite.from_dict(_manager_invite)
+
         _metadata = d.pop("metadata", UNSET)
         metadata: AccountMetadata | Unset
         if isinstance(_metadata, Unset):
@@ -230,6 +247,7 @@ class Account:
             bio=bio,
             connection_type=connection_type,
             login_id=login_id,
+            manager_invite=manager_invite,
             metadata=metadata,
             page_name=page_name,
             post_series_enabled=post_series_enabled,

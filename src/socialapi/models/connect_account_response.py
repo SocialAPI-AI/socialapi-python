@@ -1,12 +1,17 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.platform import Platform
+from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.manager_invite import ManagerInvite
+
 
 T = TypeVar("T", bound="ConnectAccountResponse")
 
@@ -21,6 +26,7 @@ class ConnectAccountResponse:
         display_name (str):  Example: Acme Corp.
         platform (Platform):
         username (str):  Example: acmecorp.
+        manager_invite (ManagerInvite | Unset):
     """
 
     account_id: str
@@ -28,6 +34,7 @@ class ConnectAccountResponse:
     display_name: str
     platform: Platform
     username: str
+    manager_invite: ManagerInvite | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -41,6 +48,10 @@ class ConnectAccountResponse:
 
         username = self.username
 
+        manager_invite: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.manager_invite, Unset):
+            manager_invite = self.manager_invite.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -52,11 +63,15 @@ class ConnectAccountResponse:
                 "username": username,
             }
         )
+        if manager_invite is not UNSET:
+            field_dict["manager_invite"] = manager_invite
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.manager_invite import ManagerInvite  # noqa: PLC0415
+
         d = dict(src_dict)
         account_id = d.pop("account_id")
 
@@ -68,12 +83,20 @@ class ConnectAccountResponse:
 
         username = d.pop("username")
 
+        _manager_invite = d.pop("manager_invite", UNSET)
+        manager_invite: ManagerInvite | Unset
+        if isinstance(_manager_invite, Unset):
+            manager_invite = UNSET
+        else:
+            manager_invite = ManagerInvite.from_dict(_manager_invite)
+
         connect_account_response = cls(
             account_id=account_id,
             brand_id=brand_id,
             display_name=display_name,
             platform=platform,
             username=username,
+            manager_invite=manager_invite,
         )
 
         connect_account_response.additional_properties = d
