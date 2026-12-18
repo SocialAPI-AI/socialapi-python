@@ -274,6 +274,7 @@ from .linked_in_login_profile import LinkedInLoginProfile
 from .linked_in_login_profiles_response import LinkedInLoginProfilesResponse
 from .list_conversations_status import ListConversationsStatus
 from .list_reviews_order import ListReviewsOrder
+from .list_tiktok_sounds_date_range import ListTiktokSoundsDateRange
 from .list_webhook_events_response import ListWebhookEventsResponse
 from .lost_page_access import LostPageAccess
 from .manager_invite import ManagerInvite
@@ -421,6 +422,11 @@ from .threads_profile_response import ThreadsProfileResponse
 from .threads_public_profile import ThreadsPublicProfile
 from .threads_time_series_point import ThreadsTimeSeriesPoint
 from .tik_tok_account_summary_response import TikTokAccountSummaryResponse
+from .tik_tok_sound import TikTokSound
+from .tik_tok_sound_clip import TikTokSoundClip
+from .tik_tok_sound_genre import TikTokSoundGenre
+from .tik_tok_sound_genres_response import TikTokSoundGenresResponse
+from .tik_tok_sounds_response import TikTokSoundsResponse
 from .unpublish_request import UnpublishRequest
 from .update_account_permissions_request import UpdateAccountPermissionsRequest
 from .update_automation_params import UpdateAutomationParams
@@ -768,6 +774,7 @@ __all__ = (
     "LinkedInLoginProfilesResponse",
     "ListConversationsStatus",
     "ListReviewsOrder",
+    "ListTiktokSoundsDateRange",
     "ListWebhookEventsResponse",
     "LostPageAccess",
     "ManagerInvite",
@@ -915,6 +922,11 @@ __all__ = (
     "ThreadsPublicProfile",
     "ThreadsTimeSeriesPoint",
     "TikTokAccountSummaryResponse",
+    "TikTokSound",
+    "TikTokSoundClip",
+    "TikTokSoundGenre",
+    "TikTokSoundGenresResponse",
+    "TikTokSoundsResponse",
     "UnpublishRequest",
     "UpdateAccountPermissionsRequest",
     "UpdateAutomationParams",
