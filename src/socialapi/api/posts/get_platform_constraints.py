@@ -72,6 +72,9 @@ def sync_detailed(
     """Get platform constraints
 
      Returns media and text constraints for all supported platforms. Cacheable.
+    `video_cover` says whether a video post on the platform takes, through SocialAPI, a cover image
+    (`cover_url`) and a cover frame (`video_cover_timestamp_ms`). TikTok accounts on the Creator path
+    take a frame only, and TikTok drafts take neither.
 
     Args:
         platform (str | Unset):
@@ -103,6 +106,9 @@ def sync(
     """Get platform constraints
 
      Returns media and text constraints for all supported platforms. Cacheable.
+    `video_cover` says whether a video post on the platform takes, through SocialAPI, a cover image
+    (`cover_url`) and a cover frame (`video_cover_timestamp_ms`). TikTok accounts on the Creator path
+    take a frame only, and TikTok drafts take neither.
 
     Args:
         platform (str | Unset):
@@ -129,6 +135,9 @@ async def asyncio_detailed(
     """Get platform constraints
 
      Returns media and text constraints for all supported platforms. Cacheable.
+    `video_cover` says whether a video post on the platform takes, through SocialAPI, a cover image
+    (`cover_url`) and a cover frame (`video_cover_timestamp_ms`). TikTok accounts on the Creator path
+    take a frame only, and TikTok drafts take neither.
 
     Args:
         platform (str | Unset):
@@ -158,6 +167,9 @@ async def asyncio(
     """Get platform constraints
 
      Returns media and text constraints for all supported platforms. Cacheable.
+    `video_cover` says whether a video post on the platform takes, through SocialAPI, a cover image
+    (`cover_url`) and a cover frame (`video_cover_timestamp_ms`). TikTok accounts on the Creator path
+    take a frame only, and TikTok drafts take neither.
 
     Args:
         platform (str | Unset):

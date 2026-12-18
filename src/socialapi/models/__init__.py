@@ -456,6 +456,7 @@ from .validate_post_request import ValidatePostRequest
 from .validate_post_request_platform_data import ValidatePostRequestPlatformData
 from .validate_post_response import ValidatePostResponse
 from .validation_issue import ValidationIssue
+from .video_cover_constraints import VideoCoverConstraints
 from .webhook_detail_response import WebhookDetailResponse
 from .webhook_endpoint_item import WebhookEndpointItem
 from .webhook_event_info import WebhookEventInfo
@@ -956,6 +957,7 @@ __all__ = (
     "ValidatePostRequestPlatformData",
     "ValidatePostResponse",
     "ValidationIssue",
+    "VideoCoverConstraints",
     "WebhookDetailResponse",
     "WebhookEndpointItem",
     "WebhookEventInfo",

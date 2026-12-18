@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     from ..models.media_constraints import MediaConstraints
     from ..models.scheduling_constraints import SchedulingConstraints
     from ..models.text_constraints import TextConstraints
+    from ..models.video_cover_constraints import VideoCoverConstraints
 
 
 T = TypeVar("T", bound="PlatformConstraints")
@@ -29,6 +30,7 @@ class PlatformConstraints:
             Meaningful only when SupportsPlatformAttachmentID is true.
         supports_platform_attachment_id (bool):
         text (TextConstraints):
+        video_cover (VideoCoverConstraints):
     """
 
     carousel: CarouselConstraints
@@ -37,6 +39,7 @@ class PlatformConstraints:
     supports_mixed_media: bool
     supports_platform_attachment_id: bool
     text: TextConstraints
+    video_cover: VideoCoverConstraints
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -52,6 +55,8 @@ class PlatformConstraints:
 
         text = self.text.to_dict()
 
+        video_cover = self.video_cover.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -62,6 +67,7 @@ class PlatformConstraints:
                 "supports_mixed_media": supports_mixed_media,
                 "supports_platform_attachment_id": supports_platform_attachment_id,
                 "text": text,
+                "video_cover": video_cover,
             }
         )
 
@@ -73,6 +79,7 @@ class PlatformConstraints:
         from ..models.media_constraints import MediaConstraints  # noqa: PLC0415
         from ..models.scheduling_constraints import SchedulingConstraints  # noqa: PLC0415
         from ..models.text_constraints import TextConstraints  # noqa: PLC0415
+        from ..models.video_cover_constraints import VideoCoverConstraints  # noqa: PLC0415
 
         d = dict(src_dict)
         carousel = CarouselConstraints.from_dict(d.pop("carousel"))
@@ -87,6 +94,8 @@ class PlatformConstraints:
 
         text = TextConstraints.from_dict(d.pop("text"))
 
+        video_cover = VideoCoverConstraints.from_dict(d.pop("video_cover"))
+
         platform_constraints = cls(
             carousel=carousel,
             media=media,
@@ -94,6 +103,7 @@ class PlatformConstraints:
             supports_mixed_media=supports_mixed_media,
             supports_platform_attachment_id=supports_platform_attachment_id,
             text=text,
+            video_cover=video_cover,
         )
 
         platform_constraints.additional_properties = d

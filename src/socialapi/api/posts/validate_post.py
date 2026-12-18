@@ -73,6 +73,9 @@ def sync_detailed(
     """Validate post content
 
      Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.
+    Video cover keys are checked too: `cover_url` or `video_cover_timestamp_ms` on a target that does
+    not take it returns a warning, and a malformed value or a frame at or past the end of the video
+    returns an error. Send `targets` or `account_ids` to run these checks.
 
     Args:
         body (ValidatePostRequest):
@@ -104,6 +107,9 @@ def sync(
     """Validate post content
 
      Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.
+    Video cover keys are checked too: `cover_url` or `video_cover_timestamp_ms` on a target that does
+    not take it returns a warning, and a malformed value or a frame at or past the end of the video
+    returns an error. Send `targets` or `account_ids` to run these checks.
 
     Args:
         body (ValidatePostRequest):
@@ -130,6 +136,9 @@ async def asyncio_detailed(
     """Validate post content
 
      Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.
+    Video cover keys are checked too: `cover_url` or `video_cover_timestamp_ms` on a target that does
+    not take it returns a warning, and a malformed value or a frame at or past the end of the video
+    returns an error. Send `targets` or `account_ids` to run these checks.
 
     Args:
         body (ValidatePostRequest):
@@ -159,6 +168,9 @@ async def asyncio(
     """Validate post content
 
      Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.
+    Video cover keys are checked too: `cover_url` or `video_cover_timestamp_ms` on a target that does
+    not take it returns a warning, and a malformed value or a frame at or past the end of the video
+    returns an error. Send `targets` or `account_ids` to run these checks.
 
     Args:
         body (ValidatePostRequest):
