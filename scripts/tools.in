@@ -1,0 +1,4 @@
+# Generator and build tools of the release. scripts/tools.txt locks them; its header has the command.
+openapi-python-client==0.30.0
+ruff==0.14.5
+hatchling==1.33.0
