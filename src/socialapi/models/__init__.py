@@ -15,6 +15,10 @@ from .action_type import ActionType
 from .ad import Ad
 from .ad_account import AdAccount
 from .ad_account_raw import AdAccountRaw
+from .ad_asset import AdAsset
+from .ad_asset_raw import AdAssetRaw
+from .ad_asset_type import AdAssetType
+from .ad_assets_response import AdAssetsResponse
 from .ad_audience import AdAudience
 from .ad_audience_input import AdAudienceInput
 from .ad_audience_input_options import AdAudienceInputOptions
@@ -53,6 +57,12 @@ from .ad_insights_record_breakdowns import AdInsightsRecordBreakdowns
 from .ad_insights_record_metrics import AdInsightsRecordMetrics
 from .ad_insights_record_raw import AdInsightsRecordRaw
 from .ad_insights_response import AdInsightsResponse
+from .ad_keyword import AdKeyword
+from .ad_keyword_input import AdKeywordInput
+from .ad_keyword_match_type import AdKeywordMatchType
+from .ad_keyword_raw import AdKeywordRaw
+from .ad_keyword_update import AdKeywordUpdate
+from .ad_keywords_response import AdKeywordsResponse
 from .ad_lead import AdLead
 from .ad_lead_field import AdLeadField
 from .ad_lead_form import AdLeadForm
@@ -272,6 +282,7 @@ from .like_comment_body import LikeCommentBody
 from .linked_in_insights_response import LinkedInInsightsResponse
 from .linked_in_login_profile import LinkedInLoginProfile
 from .linked_in_login_profiles_response import LinkedInLoginProfilesResponse
+from .list_ad_assets_type import ListAdAssetsType
 from .list_conversations_status import ListConversationsStatus
 from .list_reviews_order import ListReviewsOrder
 from .list_tiktok_sounds_date_range import ListTiktokSoundsDateRange
@@ -516,6 +527,10 @@ __all__ = (
     "Ad",
     "AdAccount",
     "AdAccountRaw",
+    "AdAsset",
+    "AdAssetRaw",
+    "AdAssetsResponse",
+    "AdAssetType",
     "AdAudience",
     "AdAudienceInput",
     "AdAudienceInputOptions",
@@ -555,6 +570,12 @@ __all__ = (
     "AdInsightsRecordMetrics",
     "AdInsightsRecordRaw",
     "AdInsightsResponse",
+    "AdKeyword",
+    "AdKeywordInput",
+    "AdKeywordMatchType",
+    "AdKeywordRaw",
+    "AdKeywordsResponse",
+    "AdKeywordUpdate",
     "AdLead",
     "AdLeadField",
     "AdLeadForm",
@@ -773,6 +794,7 @@ __all__ = (
     "LinkedInInsightsResponse",
     "LinkedInLoginProfile",
     "LinkedInLoginProfilesResponse",
+    "ListAdAssetsType",
     "ListConversationsStatus",
     "ListReviewsOrder",
     "ListTiktokSoundsDateRange",
