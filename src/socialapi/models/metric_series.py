@@ -29,7 +29,7 @@ class MetricSeries:
         metric (str): Metric is the platform's own name for a platform Metric. Example: page_follows.
         points (list[AnalyticsPoint]): Points are ordered oldest first, and on a breakdown grouped by dimension.
         source (str): Source is reported (the platform's own figure for that day), sampled (the total as it stood that
-            day), owned (counted by SocialAPI), or mixed when the sum combines more than one. Example: reported.
+            day), owned (counted by SocialAPI.ai), or mixed when the sum combines more than one. Example: reported.
         partition (bool | Unset): Partition is present on breakdown metrics only. true means the values split one whole
             without overlap, so they add up and each day carries a total point. false means a value may count the same
             people as another (or values are shares), so never add them up. Example: True.

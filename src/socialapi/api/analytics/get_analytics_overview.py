@@ -102,8 +102,8 @@ def sync_detailed(
 
      Summarises how the posts published in a range performed: totals against the previous range of equal
     length, engagement per publish day, breakdowns by platform and media type, the top posts, the hours
-    your posts did best in, and the daily replies, DMs and moderation SocialAPI performed. Covers every
-    account the key can read, or one account, brand, or platform.
+    your posts did best in, and the daily replies, DMs and moderation SocialAPI.ai performed. Covers
+    every account the key can read, or one account, brand, or platform.
     Engagements are likes + comments + shares + saves. Views are reported apart, by the platforms that
     publish them. Counters are as of each post's metrics_synced_at, and this route costs no credits.
     Accounts without the analytics.read permission are left out and counted in accounts_excluded.
@@ -159,8 +159,8 @@ def sync(
 
      Summarises how the posts published in a range performed: totals against the previous range of equal
     length, engagement per publish day, breakdowns by platform and media type, the top posts, the hours
-    your posts did best in, and the daily replies, DMs and moderation SocialAPI performed. Covers every
-    account the key can read, or one account, brand, or platform.
+    your posts did best in, and the daily replies, DMs and moderation SocialAPI.ai performed. Covers
+    every account the key can read, or one account, brand, or platform.
     Engagements are likes + comments + shares + saves. Views are reported apart, by the platforms that
     publish them. Counters are as of each post's metrics_synced_at, and this route costs no credits.
     Accounts without the analytics.read permission are left out and counted in accounts_excluded.
@@ -211,8 +211,8 @@ async def asyncio_detailed(
 
      Summarises how the posts published in a range performed: totals against the previous range of equal
     length, engagement per publish day, breakdowns by platform and media type, the top posts, the hours
-    your posts did best in, and the daily replies, DMs and moderation SocialAPI performed. Covers every
-    account the key can read, or one account, brand, or platform.
+    your posts did best in, and the daily replies, DMs and moderation SocialAPI.ai performed. Covers
+    every account the key can read, or one account, brand, or platform.
     Engagements are likes + comments + shares + saves. Views are reported apart, by the platforms that
     publish them. Counters are as of each post's metrics_synced_at, and this route costs no credits.
     Accounts without the analytics.read permission are left out and counted in accounts_excluded.
@@ -266,8 +266,8 @@ async def asyncio(
 
      Summarises how the posts published in a range performed: totals against the previous range of equal
     length, engagement per publish day, breakdowns by platform and media type, the top posts, the hours
-    your posts did best in, and the daily replies, DMs and moderation SocialAPI performed. Covers every
-    account the key can read, or one account, brand, or platform.
+    your posts did best in, and the daily replies, DMs and moderation SocialAPI.ai performed. Covers
+    every account the key can read, or one account, brand, or platform.
     Engagements are likes + comments + shares + saves. Views are reported apart, by the platforms that
     publish them. Counters are as of each post's metrics_synced_at, and this route costs no credits.
     Accounts without the analytics.read permission are left out and counted in accounts_excluded.

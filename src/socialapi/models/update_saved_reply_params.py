@@ -8,59 +8,51 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-T = TypeVar("T", bound="ReplyToCommentBody")
+T = TypeVar("T", bound="UpdateSavedReplyParams")
 
 
 @_attrs_define
-class ReplyToCommentBody:
+class UpdateSavedReplyParams:
     """
     Attributes:
-        account_id (str | Unset):
-        comment_id (str | Unset):
-        text (str | Unset):
+        text (str | Unset): New text, 1 to 4096 characters. Line breaks are kept. Example: We are open Monday to Friday,
+            9:00 to 18:00..
+        title (str | Unset): New title, 1 to 100 characters. Example: Opening hours.
     """
 
-    account_id: str | Unset = UNSET
-    comment_id: str | Unset = UNSET
     text: str | Unset = UNSET
+    title: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        account_id = self.account_id
-
-        comment_id = self.comment_id
-
         text = self.text
+
+        title = self.title
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if account_id is not UNSET:
-            field_dict["account_id"] = account_id
-        if comment_id is not UNSET:
-            field_dict["comment_id"] = comment_id
         if text is not UNSET:
             field_dict["text"] = text
+        if title is not UNSET:
+            field_dict["title"] = title
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        account_id = d.pop("account_id", UNSET)
-
-        comment_id = d.pop("comment_id", UNSET)
-
         text = d.pop("text", UNSET)
 
-        reply_to_comment_body = cls(
-            account_id=account_id,
-            comment_id=comment_id,
+        title = d.pop("title", UNSET)
+
+        update_saved_reply_params = cls(
             text=text,
+            title=title,
         )
 
-        reply_to_comment_body.additional_properties = d
-        return reply_to_comment_body
+        update_saved_reply_params.additional_properties = d
+        return update_saved_reply_params
 
     @property
     def additional_keys(self) -> list[str]:

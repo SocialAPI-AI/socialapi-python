@@ -1,4 +1,4 @@
-"""A client library for accessing SocialAPI.AI"""
+"""A client library for accessing SocialAPI.ai"""
 
 from .client import AuthenticatedClient, Client
 

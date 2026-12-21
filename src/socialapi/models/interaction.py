@@ -28,7 +28,7 @@ class Interaction:
         account_id (str): [always] Example: acc_01HZ9X3Q4R5M6N7P8V2K0W1J.
         author (Author):
         content (Content):
-        id (str): [always] SocialAPI interaction ID (sapi_cmt_/sapi_rev_/sapi_dm_/sapi_mnt_ prefix) Example:
+        id (str): [always] SocialAPI.ai interaction ID (sapi_cmt_/sapi_rev_/sapi_dm_/sapi_mnt_ prefix) Example:
             sapi_cmt_TT974YVQH4RAHNN2HY2DJSNY9111D7LMTP1XXPCVQVL.
         metadata (InteractionMetadataType0 | None): [optional] Platform-specific keys: google sets "star_rating";
             facebook mentions set "permalink_url"; instagram sets "media_id" or "referral"
@@ -36,23 +36,23 @@ class Interaction:
         received_at (datetime.datetime): [always] Example: 2026-02-15T14:30:00Z.
         type_ (str): [always] One of: comment, review, dm, mention (or dm.sent/dm.received/dm.referral for webhook
             events) Example: comment.
-        conversation_id (str | Unset): [optional] SocialAPI conversation ID; set on Facebook, Instagram, WhatsApp and
+        conversation_id (str | Unset): [optional] SocialAPI.ai conversation ID; set on Facebook, Instagram, WhatsApp and
             Telegram DMs that belong to a conversation Example: 550e8400-e29b-41d4-a716-446655440000.
-        page_id (str | Unset): [platform: facebook] SocialAPI page ID identifying which Page received the event. Set for
-            Facebook Page-scoped events; empty for platforms without a multi-page account model (e.g. Instagram), where
+        page_id (str | Unset): [platform: facebook] SocialAPI.ai page ID identifying which Page received the event. Set
+            for Facebook Page-scoped events; empty for platforms without a multi-page account model (e.g. Instagram), where
             account_id already identifies the account. Example: 550e8400-e29b-41d4-a716-446655440000.
         permalink (str | Unset): [optional] Public URL of the post this interaction belongs to; set for instagram
             comments Example: https://www.instagram.com/p/C8xY2AbC/.
         platform_id (str | Unset): [optional] Platform-native message id, byte-identical to the platform_id of the
             matching row from GET /v1/inbox/conversations/{conversation_id}/messages. Set on Instagram, Facebook and
             WhatsApp dm.received and dm.sent, on Telegram dm.received, and on Instagram and Facebook dm.postback, so a
-            delivered event can be joined to a message from that endpoint: id is a SocialAPI interaction id, which the
+            delivered event can be joined to a message from that endpoint: id is a SocialAPI.ai interaction id, which the
             messages endpoint does not return, so without this the two carry no field in common. Empty for dm.referral,
             which has no platform message id. Example: m_AbCdEf123.
         platform_post_id (str | Unset): [optional] Platform-native post ID; empty when not available Example:
             17895695668004550.
-        post_id (str | Unset): [optional] SocialAPI post ID; empty when the interaction is not linked to a post Example:
-            01HZ9X3Q4R5M6N7P8V2K0W1J42.
+        post_id (str | Unset): [optional] SocialAPI.ai post ID; empty when the interaction is not linked to a post
+            Example: 01HZ9X3Q4R5M6N7P8V2K0W1J42.
         recipient (Author | Unset):
         reply_to (MessageRef | Unset):
         story (Story | Unset):

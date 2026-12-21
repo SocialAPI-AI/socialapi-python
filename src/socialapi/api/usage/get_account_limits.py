@@ -88,13 +88,13 @@ def sync_detailed(
 
      Returns a connected account's limits as a map of counts.
 
-    On every platform you can publish to, `posts_remaining` is how many more posts SocialAPI accepts for
-    the account in the rolling 24 hours and `posts_total` is its 24-hour cap. `posts_hourly_remaining`
-    and `posts_hourly_total` are the same for the rolling hour, and are absent on Pinterest, which has
-    no hourly cap. A slot frees when the post that used it is 24 hours (or 1 hour) old. Past a cap, a
-    publish returns `429 publishing.velocity_limit` and a scheduled post waits for a free slot. YouTube
-    uploads also count against a daily upload allowance per SocialAPI account, which these keys do not
-    show.
+    On every platform you can publish to, `posts_remaining` is how many more posts SocialAPI.ai accepts
+    for the account in the rolling 24 hours and `posts_total` is its 24-hour cap.
+    `posts_hourly_remaining` and `posts_hourly_total` are the same for the rolling hour, and are absent
+    on Pinterest, which has no hourly cap. A slot frees when the post that used it is 24 hours (or 1
+    hour) old. Past a cap, a publish returns `429 publishing.velocity_limit` and a scheduled post waits
+    for a free slot. YouTube uploads also count against a daily upload allowance per SocialAPI.ai
+    account, which these keys do not show.
 
     On Facebook and Pinterest the posting caps apply to each Page or board: set `page_id` to choose one.
     Without it, Facebook reports the default Page and Pinterest returns no `posts_*` keys.
@@ -138,13 +138,13 @@ def sync(
 
      Returns a connected account's limits as a map of counts.
 
-    On every platform you can publish to, `posts_remaining` is how many more posts SocialAPI accepts for
-    the account in the rolling 24 hours and `posts_total` is its 24-hour cap. `posts_hourly_remaining`
-    and `posts_hourly_total` are the same for the rolling hour, and are absent on Pinterest, which has
-    no hourly cap. A slot frees when the post that used it is 24 hours (or 1 hour) old. Past a cap, a
-    publish returns `429 publishing.velocity_limit` and a scheduled post waits for a free slot. YouTube
-    uploads also count against a daily upload allowance per SocialAPI account, which these keys do not
-    show.
+    On every platform you can publish to, `posts_remaining` is how many more posts SocialAPI.ai accepts
+    for the account in the rolling 24 hours and `posts_total` is its 24-hour cap.
+    `posts_hourly_remaining` and `posts_hourly_total` are the same for the rolling hour, and are absent
+    on Pinterest, which has no hourly cap. A slot frees when the post that used it is 24 hours (or 1
+    hour) old. Past a cap, a publish returns `429 publishing.velocity_limit` and a scheduled post waits
+    for a free slot. YouTube uploads also count against a daily upload allowance per SocialAPI.ai
+    account, which these keys do not show.
 
     On Facebook and Pinterest the posting caps apply to each Page or board: set `page_id` to choose one.
     Without it, Facebook reports the default Page and Pinterest returns no `posts_*` keys.
@@ -183,13 +183,13 @@ async def asyncio_detailed(
 
      Returns a connected account's limits as a map of counts.
 
-    On every platform you can publish to, `posts_remaining` is how many more posts SocialAPI accepts for
-    the account in the rolling 24 hours and `posts_total` is its 24-hour cap. `posts_hourly_remaining`
-    and `posts_hourly_total` are the same for the rolling hour, and are absent on Pinterest, which has
-    no hourly cap. A slot frees when the post that used it is 24 hours (or 1 hour) old. Past a cap, a
-    publish returns `429 publishing.velocity_limit` and a scheduled post waits for a free slot. YouTube
-    uploads also count against a daily upload allowance per SocialAPI account, which these keys do not
-    show.
+    On every platform you can publish to, `posts_remaining` is how many more posts SocialAPI.ai accepts
+    for the account in the rolling 24 hours and `posts_total` is its 24-hour cap.
+    `posts_hourly_remaining` and `posts_hourly_total` are the same for the rolling hour, and are absent
+    on Pinterest, which has no hourly cap. A slot frees when the post that used it is 24 hours (or 1
+    hour) old. Past a cap, a publish returns `429 publishing.velocity_limit` and a scheduled post waits
+    for a free slot. YouTube uploads also count against a daily upload allowance per SocialAPI.ai
+    account, which these keys do not show.
 
     On Facebook and Pinterest the posting caps apply to each Page or board: set `page_id` to choose one.
     Without it, Facebook reports the default Page and Pinterest returns no `posts_*` keys.
@@ -231,13 +231,13 @@ async def asyncio(
 
      Returns a connected account's limits as a map of counts.
 
-    On every platform you can publish to, `posts_remaining` is how many more posts SocialAPI accepts for
-    the account in the rolling 24 hours and `posts_total` is its 24-hour cap. `posts_hourly_remaining`
-    and `posts_hourly_total` are the same for the rolling hour, and are absent on Pinterest, which has
-    no hourly cap. A slot frees when the post that used it is 24 hours (or 1 hour) old. Past a cap, a
-    publish returns `429 publishing.velocity_limit` and a scheduled post waits for a free slot. YouTube
-    uploads also count against a daily upload allowance per SocialAPI account, which these keys do not
-    show.
+    On every platform you can publish to, `posts_remaining` is how many more posts SocialAPI.ai accepts
+    for the account in the rolling 24 hours and `posts_total` is its 24-hour cap.
+    `posts_hourly_remaining` and `posts_hourly_total` are the same for the rolling hour, and are absent
+    on Pinterest, which has no hourly cap. A slot frees when the post that used it is 24 hours (or 1
+    hour) old. Past a cap, a publish returns `429 publishing.velocity_limit` and a scheduled post waits
+    for a free slot. YouTube uploads also count against a daily upload allowance per SocialAPI.ai
+    account, which these keys do not show.
 
     On Facebook and Pinterest the posting caps apply to each Page or board: set `page_id` to choose one.
     Without it, Facebook reports the default Page and Pinterest returns no `posts_*` keys.

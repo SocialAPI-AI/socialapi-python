@@ -103,7 +103,7 @@ def sync_detailed(
 
      Returns daily history for every account and page in a brand, summed per metric per day: followers,
     the platforms' daily insights, inbox metrics, and the daily counts of the replies, DMs and
-    moderation SocialAPI performed. The metric names and units are those of GET
+    moderation SocialAPI.ai performed. The metric names and units are those of GET
     /v1/accounts/{account_id}/analytics. Each platform keeps its own names, so a brand on several
     platforms returns one follower series per platform. A brand total always reflects the accounts the
     brand holds right now.
@@ -165,7 +165,7 @@ def sync(
 
      Returns daily history for every account and page in a brand, summed per metric per day: followers,
     the platforms' daily insights, inbox metrics, and the daily counts of the replies, DMs and
-    moderation SocialAPI performed. The metric names and units are those of GET
+    moderation SocialAPI.ai performed. The metric names and units are those of GET
     /v1/accounts/{account_id}/analytics. Each platform keeps its own names, so a brand on several
     platforms returns one follower series per platform. A brand total always reflects the accounts the
     brand holds right now.
@@ -222,7 +222,7 @@ async def asyncio_detailed(
 
      Returns daily history for every account and page in a brand, summed per metric per day: followers,
     the platforms' daily insights, inbox metrics, and the daily counts of the replies, DMs and
-    moderation SocialAPI performed. The metric names and units are those of GET
+    moderation SocialAPI.ai performed. The metric names and units are those of GET
     /v1/accounts/{account_id}/analytics. Each platform keeps its own names, so a brand on several
     platforms returns one follower series per platform. A brand total always reflects the accounts the
     brand holds right now.
@@ -282,7 +282,7 @@ async def asyncio(
 
      Returns daily history for every account and page in a brand, summed per metric per day: followers,
     the platforms' daily insights, inbox metrics, and the daily counts of the replies, DMs and
-    moderation SocialAPI performed. The metric names and units are those of GET
+    moderation SocialAPI.ai performed. The metric names and units are those of GET
     /v1/accounts/{account_id}/analytics. Each platform keeps its own names, so a brand on several
     platforms returns one follower series per platform. A brand total always reflects the accounts the
     brand holds right now.

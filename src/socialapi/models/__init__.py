@@ -105,6 +105,7 @@ from .assign_location_request import AssignLocationRequest
 from .assign_location_response import AssignLocationResponse
 from .assign_page_request import AssignPageRequest
 from .assign_page_response import AssignPageResponse
+from .attachment_capability import AttachmentCapability
 from .author import Author
 from .automation import Automation
 from .automation_list_response import AutomationListResponse
@@ -116,6 +117,9 @@ from .brand_response import BrandResponse
 from .brands_list_response import BrandsListResponse
 from .carousel_constraints import CarouselConstraints
 from .collaborator import Collaborator
+from .comment_attachment_input import CommentAttachmentInput
+from .comment_attachment_source_type import CommentAttachmentSourceType
+from .comment_attachment_type import CommentAttachmentType
 from .comment_capabilities import CommentCapabilities
 from .comment_with_capabilities import CommentWithCapabilities
 from .commented_posts_list_response import CommentedPostsListResponse
@@ -127,6 +131,7 @@ from .connect_request import ConnectRequest
 from .connect_request_metadata import ConnectRequestMetadata
 from .connection_type import ConnectionType
 from .content import Content
+from .conversation_capabilities import ConversationCapabilities
 from .conversation_response import ConversationResponse
 from .conversation_status import ConversationStatus
 from .conversations_list_response import ConversationsListResponse
@@ -141,6 +146,7 @@ from .create_key_response import CreateKeyResponse
 from .create_post_request import CreatePostRequest
 from .create_post_request_platform_data import CreatePostRequestPlatformData
 from .create_queue_params import CreateQueueParams
+from .create_saved_reply_params import CreateSavedReplyParams
 from .create_webhook_request import CreateWebhookRequest
 from .create_webhook_response import CreateWebhookResponse
 from .creator_info_response import CreatorInfoResponse
@@ -154,6 +160,7 @@ from .delivery_list_item import DeliveryListItem
 from .delivery_list_response import DeliveryListResponse
 from .delivery_stat_bucket import DeliveryStatBucket
 from .dm_attachment_input import DMAttachmentInput
+from .dm_text_format import DMTextFormat
 from .edit_you_tube_comment_request import EditYouTubeCommentRequest
 from .error_body import ErrorBody
 from .error_body_meta import ErrorBodyMeta
@@ -278,6 +285,7 @@ from .key_scopes_response import KeyScopesResponse
 from .keys_list_response import KeysListResponse
 from .keyword_filter import KeywordFilter
 from .keyword_match import KeywordMatch
+from .last_message_attachment import LastMessageAttachment
 from .like_comment_body import LikeCommentBody
 from .linked_in_insights_response import LinkedInInsightsResponse
 from .linked_in_login_profile import LinkedInLoginProfile
@@ -301,12 +309,15 @@ from .media_source_type import MediaSourceType
 from .media_upload_info_response import MediaUploadInfoResponse
 from .media_upload_response import MediaUploadResponse
 from .mentions_list_response import MentionsListResponse
+from .message_attachment import MessageAttachment
+from .message_attachment_type import MessageAttachmentType
 from .message_button import MessageButton
 from .message_button_type import MessageButtonType
 from .message_card import MessageCard
 from .message_list_item import MessageListItem
 from .message_list_section import MessageListSection
 from .message_quick_reply import MessageQuickReply
+from .message_reaction import MessageReaction
 from .message_ref import MessageRef
 from .message_reply import MessageReply
 from .messages_list_response import MessagesListResponse
@@ -381,8 +392,9 @@ from .queue_list_response import QueueListResponse
 from .queue_preview_response import QueuePreviewResponse
 from .queued_time import QueuedTime
 from .react_to_message_request import ReactToMessageRequest
+from .reaction_actor import ReactionActor
+from .reply_comment_request import ReplyCommentRequest
 from .reply_review_request import ReplyReviewRequest
-from .reply_to_comment_body import ReplyToCommentBody
 from .reply_to_comment_success_response import ReplyToCommentSuccessResponse
 from .reply_to_mention_body import ReplyToMentionBody
 from .reply_to_review_response import ReplyToReviewResponse
@@ -395,10 +407,13 @@ from .review_reply_detail import ReviewReplyDetail
 from .review_reply_detail_policy_violation import ReviewReplyDetailPolicyViolation
 from .review_summary_response import ReviewSummaryResponse
 from .reviews_list_response import ReviewsListResponse
+from .saved_reply import SavedReply
+from .saved_reply_list_response import SavedReplyListResponse
 from .scheduling_constraints import SchedulingConstraints
 from .search_ad_targeting_type import SearchAdTargetingType
 from .segment_request import SegmentRequest
 from .select_profile_request import SelectProfileRequest
+from .send_attachment_type import SendAttachmentType
 from .send_message_request import SendMessageRequest
 from .send_message_response import SendMessageResponse
 from .sender_action import SenderAction
@@ -454,6 +469,7 @@ from .update_post_request_platform_data import UpdatePostRequestPlatformData
 from .update_post_response import UpdatePostResponse
 from .update_queue_params import UpdateQueueParams
 from .update_queue_response import UpdateQueueResponse
+from .update_saved_reply_params import UpdateSavedReplyParams
 from .update_webhook_request import UpdateWebhookRequest
 from .update_you_tube_video_request import UpdateYouTubeVideoRequest
 from .update_youtube_video_response_200 import UpdateYoutubeVideoResponse200
@@ -617,6 +633,7 @@ __all__ = (
     "AssignLocationResponse",
     "AssignPageRequest",
     "AssignPageResponse",
+    "AttachmentCapability",
     "Author",
     "Automation",
     "AutomationListResponse",
@@ -628,6 +645,9 @@ __all__ = (
     "BrandsListResponse",
     "CarouselConstraints",
     "Collaborator",
+    "CommentAttachmentInput",
+    "CommentAttachmentSourceType",
+    "CommentAttachmentType",
     "CommentCapabilities",
     "CommentedPostsListResponse",
     "CommentsWithCapsListResponse",
@@ -639,6 +659,7 @@ __all__ = (
     "ConnectRequest",
     "ConnectRequestMetadata",
     "Content",
+    "ConversationCapabilities",
     "ConversationResponse",
     "ConversationsListResponse",
     "ConversationStatus",
@@ -653,6 +674,7 @@ __all__ = (
     "CreatePostRequest",
     "CreatePostRequestPlatformData",
     "CreateQueueParams",
+    "CreateSavedReplyParams",
     "CreateWebhookRequest",
     "CreateWebhookResponse",
     "CreatorInfoResponse",
@@ -666,6 +688,7 @@ __all__ = (
     "DeliveryListResponse",
     "DeliveryStatBucket",
     "DMAttachmentInput",
+    "DMTextFormat",
     "EditYouTubeCommentRequest",
     "ErrorBody",
     "ErrorBodyMeta",
@@ -790,6 +813,7 @@ __all__ = (
     "KeysListResponse",
     "KeywordFilter",
     "KeywordMatch",
+    "LastMessageAttachment",
     "LikeCommentBody",
     "LinkedInInsightsResponse",
     "LinkedInLoginProfile",
@@ -813,12 +837,15 @@ __all__ = (
     "MediaUploadInfoResponse",
     "MediaUploadResponse",
     "MentionsListResponse",
+    "MessageAttachment",
+    "MessageAttachmentType",
     "MessageButton",
     "MessageButtonType",
     "MessageCard",
     "MessageListItem",
     "MessageListSection",
     "MessageQuickReply",
+    "MessageReaction",
     "MessageRef",
     "MessageReply",
     "MessagesListResponse",
@@ -892,9 +919,10 @@ __all__ = (
     "QueuedTime",
     "QueueListResponse",
     "QueuePreviewResponse",
+    "ReactionActor",
     "ReactToMessageRequest",
+    "ReplyCommentRequest",
     "ReplyReviewRequest",
-    "ReplyToCommentBody",
     "ReplyToCommentSuccessResponse",
     "ReplyToMentionBody",
     "ReplyToReviewResponse",
@@ -907,10 +935,13 @@ __all__ = (
     "ReviewReplyDetailPolicyViolation",
     "ReviewsListResponse",
     "ReviewSummaryResponse",
+    "SavedReply",
+    "SavedReplyListResponse",
     "SchedulingConstraints",
     "SearchAdTargetingType",
     "SegmentRequest",
     "SelectProfileRequest",
+    "SendAttachmentType",
     "SenderAction",
     "SenderActionRequest",
     "SendMessageRequest",
@@ -966,6 +997,7 @@ __all__ = (
     "UpdatePostResponse",
     "UpdateQueueParams",
     "UpdateQueueResponse",
+    "UpdateSavedReplyParams",
     "UpdateWebhookRequest",
     "UpdateYouTubeVideoRequest",
     "UpdateYoutubeVideoResponse200",

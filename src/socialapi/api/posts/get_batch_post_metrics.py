@@ -71,8 +71,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | PostsMetricsResponse]:
     """Get metrics for several posts
 
-     Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI post
-    ID or a platform post ID. Duplicate IDs are returned once.
+     Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI.ai
+    post ID or a platform post ID. Duplicate IDs are returned once.
     Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not
     found, or a platform post ID that matches several posts) gets an `error` on its item instead of
     failing the request.
@@ -106,8 +106,8 @@ def sync(
 ) -> ErrorResponse | PostsMetricsResponse | None:
     """Get metrics for several posts
 
-     Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI post
-    ID or a platform post ID. Duplicate IDs are returned once.
+     Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI.ai
+    post ID or a platform post ID. Duplicate IDs are returned once.
     Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not
     found, or a platform post ID that matches several posts) gets an `error` on its item instead of
     failing the request.
@@ -136,8 +136,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | PostsMetricsResponse]:
     """Get metrics for several posts
 
-     Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI post
-    ID or a platform post ID. Duplicate IDs are returned once.
+     Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI.ai
+    post ID or a platform post ID. Duplicate IDs are returned once.
     Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not
     found, or a platform post ID that matches several posts) gets an `error` on its item instead of
     failing the request.
@@ -169,8 +169,8 @@ async def asyncio(
 ) -> ErrorResponse | PostsMetricsResponse | None:
     """Get metrics for several posts
 
-     Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI post
-    ID or a platform post ID. Duplicate IDs are returned once.
+     Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI.ai
+    post ID or a platform post ID. Duplicate IDs are returned once.
     Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not
     found, or a platform post ID that matches several posts) gets an `error` on its item instead of
     failing the request.

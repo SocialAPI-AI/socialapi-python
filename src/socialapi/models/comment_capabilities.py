@@ -18,6 +18,8 @@ class CommentCapabilities:
         can_like (bool):  Example: True.
         can_private_reply (bool):  Example: True.
         can_reply (bool):  Example: True.
+        can_reply_with_media (bool): CanReplyWithMedia is true when a reply to this comment can carry an image. Example:
+            True.
     """
 
     can_delete: bool
@@ -25,6 +27,7 @@ class CommentCapabilities:
     can_like: bool
     can_private_reply: bool
     can_reply: bool
+    can_reply_with_media: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,6 +41,8 @@ class CommentCapabilities:
 
         can_reply = self.can_reply
 
+        can_reply_with_media = self.can_reply_with_media
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -47,6 +52,7 @@ class CommentCapabilities:
                 "can_like": can_like,
                 "can_private_reply": can_private_reply,
                 "can_reply": can_reply,
+                "can_reply_with_media": can_reply_with_media,
             }
         )
 
@@ -65,12 +71,15 @@ class CommentCapabilities:
 
         can_reply = d.pop("can_reply")
 
+        can_reply_with_media = d.pop("can_reply_with_media")
+
         comment_capabilities = cls(
             can_delete=can_delete,
             can_hide=can_hide,
             can_like=can_like,
             can_private_reply=can_private_reply,
             can_reply=can_reply,
+            can_reply_with_media=can_reply_with_media,
         )
 
         comment_capabilities.additional_properties = d

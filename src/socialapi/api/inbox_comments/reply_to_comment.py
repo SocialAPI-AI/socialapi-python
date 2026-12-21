@@ -7,7 +7,7 @@ import httpx2
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
-from ...models.reply_to_comment_body import ReplyToCommentBody
+from ...models.reply_comment_request import ReplyCommentRequest
 from ...models.reply_to_comment_success_response import ReplyToCommentSuccessResponse
 from ...types import Response
 
@@ -15,7 +15,7 @@ from ...types import Response
 def _get_kwargs(
     post_id: str,
     *,
-    body: ReplyToCommentBody,
+    body: ReplyCommentRequest,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -88,16 +88,18 @@ def sync_detailed(
     post_id: str,
     *,
     client: AuthenticatedClient,
-    body: ReplyToCommentBody,
+    body: ReplyCommentRequest,
 ) -> Response[ErrorResponse | ReplyToCommentSuccessResponse]:
     """Reply to a comment
 
      Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded
     reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
 
+    On Facebook a reply can carry one image in attachment, with or without text.
+
     Args:
         post_id (str):
-        body (ReplyToCommentBody):
+        body (ReplyCommentRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -123,16 +125,18 @@ def sync(
     post_id: str,
     *,
     client: AuthenticatedClient,
-    body: ReplyToCommentBody,
+    body: ReplyCommentRequest,
 ) -> ErrorResponse | ReplyToCommentSuccessResponse | None:
     """Reply to a comment
 
      Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded
     reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
 
+    On Facebook a reply can carry one image in attachment, with or without text.
+
     Args:
         post_id (str):
-        body (ReplyToCommentBody):
+        body (ReplyCommentRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -153,16 +157,18 @@ async def asyncio_detailed(
     post_id: str,
     *,
     client: AuthenticatedClient,
-    body: ReplyToCommentBody,
+    body: ReplyCommentRequest,
 ) -> Response[ErrorResponse | ReplyToCommentSuccessResponse]:
     """Reply to a comment
 
      Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded
     reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
 
+    On Facebook a reply can carry one image in attachment, with or without text.
+
     Args:
         post_id (str):
-        body (ReplyToCommentBody):
+        body (ReplyCommentRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -186,16 +192,18 @@ async def asyncio(
     post_id: str,
     *,
     client: AuthenticatedClient,
-    body: ReplyToCommentBody,
+    body: ReplyCommentRequest,
 ) -> ErrorResponse | ReplyToCommentSuccessResponse | None:
     """Reply to a comment
 
      Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded
     reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
 
+    On Facebook a reply can carry one image in attachment, with or without text.
+
     Args:
         post_id (str):
-        body (ReplyToCommentBody):
+        body (ReplyCommentRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

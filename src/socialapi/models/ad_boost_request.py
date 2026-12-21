@@ -28,10 +28,10 @@ class AdBoostRequest:
         name (str | Unset):  Example: Boost: spring post.
         objective (str | Unset):  Example: OUTCOME_ENGAGEMENT.
         options (AdBoostRequestOptions | Unset):
-        platform_post_id (str | Unset): The platform's own post id, for a post not published through SocialAPI. Example:
-            1234567890_9876543210.
-        post_id (str | Unset): SocialAPI post id of a published post on a platform this ad account can promote (Facebook
-            or Instagram for meta_ads, TikTok for tiktok_ads). Example: 9b2f6c1e-4a3d-4c1b-8f0e-2d5a7b9c1e3f.
+        platform_post_id (str | Unset): The platform's own post id, for a post not published through SocialAPI.ai.
+            Example: 1234567890_9876543210.
+        post_id (str | Unset): SocialAPI.ai post id of a published post on a platform this ad account can promote
+            (Facebook or Instagram for meta_ads, TikTok for tiktok_ads). Example: 9b2f6c1e-4a3d-4c1b-8f0e-2d5a7b9c1e3f.
         source_platform (str | Unset): Where platform_post_id lives: facebook, instagram or tiktok. Example: facebook.
         start_time (datetime.datetime | Unset):
         status (AdStatus | Unset):

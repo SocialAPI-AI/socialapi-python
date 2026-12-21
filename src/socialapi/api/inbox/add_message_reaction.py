@@ -101,7 +101,8 @@ def sync_detailed(
     """React to a message
 
      Adds or replaces the account's emoji reaction on a message. Send the emoji character itself.
-    Supported on Instagram and Facebook Messenger.
+    Available when the conversation's capabilities.reactions is true. When capabilities.reaction_emojis
+    is a list, use one of its emojis.
 
     Args:
         conversation_id (str):
@@ -139,7 +140,8 @@ def sync(
     """React to a message
 
      Adds or replaces the account's emoji reaction on a message. Send the emoji character itself.
-    Supported on Instagram and Facebook Messenger.
+    Available when the conversation's capabilities.reactions is true. When capabilities.reaction_emojis
+    is a list, use one of its emojis.
 
     Args:
         conversation_id (str):
@@ -172,7 +174,8 @@ async def asyncio_detailed(
     """React to a message
 
      Adds or replaces the account's emoji reaction on a message. Send the emoji character itself.
-    Supported on Instagram and Facebook Messenger.
+    Available when the conversation's capabilities.reactions is true. When capabilities.reaction_emojis
+    is a list, use one of its emojis.
 
     Args:
         conversation_id (str):
@@ -208,7 +211,8 @@ async def asyncio(
     """React to a message
 
      Adds or replaces the account's emoji reaction on a message. Send the emoji character itself.
-    Supported on Instagram and Facebook Messenger.
+    Available when the conversation's capabilities.reactions is true. When capabilities.reaction_emojis
+    is a list, use one of its emojis.
 
     Args:
         conversation_id (str):

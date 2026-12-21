@@ -24,10 +24,13 @@ class DMAttachmentInput:
             Supported on WhatsApp (not on audio) and Telegram; ignored on platforms whose
             Send API has no caption, where an attachment is always a bare bubble. Example: The damaged panel.
         type_ (MediaFileType | Unset):
-        voice (bool | Unset): Voice sends an audio attachment as a native voice note (waveform and
-            playback-speed controls) instead of a file bubble. WhatsApp only, and only
-            for audio whose file is Ogg encoded with the OPUS codec; WhatsApp rejects
-            any other container or codec. Ignored on other platforms. Example: True.
+        voice (bool | Unset): Voice sends an audio attachment as a voice note. With a media_id source, a
+            recording of up to 5 minutes and 25 MB in WebM, MKV, Ogg, MP4, M4A, MOV, 3GP,
+            3G2, MP3, AAC, WAV, AMR or FLAC is converted for the platform: it arrives as a
+            native voice note on WhatsApp and Telegram, and as audio on Instagram and
+            Facebook. Any other recording answers 400 validation.voice_note_invalid. With
+            a url source the file is sent as it is, so on WhatsApp and Telegram it must be
+            Ogg encoded with the OPUS codec. Ignored on other platforms. Example: True.
     """
 
     source: str

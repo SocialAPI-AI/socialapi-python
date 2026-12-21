@@ -18,7 +18,7 @@ class SchedulingConstraints:
         supported (bool): whether scheduled_at is accepted for this platform
         mode (str | Unset): Mode reflects the platform's native scheduling support: "native" when the
             platform can schedule the post itself, "server_side" when the platform has
-            no native scheduling and SocialAPI holds the post and publishes it at the
+            no native scheduling and SocialAPI.ai holds the post and publishes it at the
             scheduled time. Regardless of mode, scheduled_at is accepted whenever
             Supported is true. Empty when Supported is false.
     """

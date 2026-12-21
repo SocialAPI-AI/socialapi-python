@@ -89,10 +89,11 @@ def sync_detailed(
 
      Replaces the permissions of a connected account, sets its post_series_enabled switch, or both. Send
     null for every permission, including ones added later. Removing a permission takes effect at once
-    and immediately deletes the comments, messages, analytics and posts not published through SocialAPI
-    that it covers, and adding the permission back does not restore them. Posts published through
-    SocialAPI are kept. Adding a permission takes effect at once when the platform already granted it,
-    otherwise reconnect the account to ask for it. Check effective_permissions in the response.
+    and immediately deletes the comments, messages, analytics and posts not published through
+    SocialAPI.ai that it covers, and adding the permission back does not restore them. Posts published
+    through SocialAPI.ai are kept. Adding a permission takes effect at once when the platform already
+    granted it, otherwise reconnect the account to ask for it. Check effective_permissions in the
+    response.
     post_series_enabled applies to X accounts only and is off by default. When on, GET
     /v1/posts/{post_id}/analytics returns daily history for the account's X posts. X bills these post
     reads to your own X app. Setting it true on another platform returns
@@ -132,10 +133,11 @@ def sync(
 
      Replaces the permissions of a connected account, sets its post_series_enabled switch, or both. Send
     null for every permission, including ones added later. Removing a permission takes effect at once
-    and immediately deletes the comments, messages, analytics and posts not published through SocialAPI
-    that it covers, and adding the permission back does not restore them. Posts published through
-    SocialAPI are kept. Adding a permission takes effect at once when the platform already granted it,
-    otherwise reconnect the account to ask for it. Check effective_permissions in the response.
+    and immediately deletes the comments, messages, analytics and posts not published through
+    SocialAPI.ai that it covers, and adding the permission back does not restore them. Posts published
+    through SocialAPI.ai are kept. Adding a permission takes effect at once when the platform already
+    granted it, otherwise reconnect the account to ask for it. Check effective_permissions in the
+    response.
     post_series_enabled applies to X accounts only and is off by default. When on, GET
     /v1/posts/{post_id}/analytics returns daily history for the account's X posts. X bills these post
     reads to your own X app. Setting it true on another platform returns
@@ -170,10 +172,11 @@ async def asyncio_detailed(
 
      Replaces the permissions of a connected account, sets its post_series_enabled switch, or both. Send
     null for every permission, including ones added later. Removing a permission takes effect at once
-    and immediately deletes the comments, messages, analytics and posts not published through SocialAPI
-    that it covers, and adding the permission back does not restore them. Posts published through
-    SocialAPI are kept. Adding a permission takes effect at once when the platform already granted it,
-    otherwise reconnect the account to ask for it. Check effective_permissions in the response.
+    and immediately deletes the comments, messages, analytics and posts not published through
+    SocialAPI.ai that it covers, and adding the permission back does not restore them. Posts published
+    through SocialAPI.ai are kept. Adding a permission takes effect at once when the platform already
+    granted it, otherwise reconnect the account to ask for it. Check effective_permissions in the
+    response.
     post_series_enabled applies to X accounts only and is off by default. When on, GET
     /v1/posts/{post_id}/analytics returns daily history for the account's X posts. X bills these post
     reads to your own X app. Setting it true on another platform returns
@@ -211,10 +214,11 @@ async def asyncio(
 
      Replaces the permissions of a connected account, sets its post_series_enabled switch, or both. Send
     null for every permission, including ones added later. Removing a permission takes effect at once
-    and immediately deletes the comments, messages, analytics and posts not published through SocialAPI
-    that it covers, and adding the permission back does not restore them. Posts published through
-    SocialAPI are kept. Adding a permission takes effect at once when the platform already granted it,
-    otherwise reconnect the account to ask for it. Check effective_permissions in the response.
+    and immediately deletes the comments, messages, analytics and posts not published through
+    SocialAPI.ai that it covers, and adding the permission back does not restore them. Posts published
+    through SocialAPI.ai are kept. Adding a permission takes effect at once when the platform already
+    granted it, otherwise reconnect the account to ask for it. Check effective_permissions in the
+    response.
     post_series_enabled applies to X accounts only and is off by default. When on, GET
     /v1/posts/{post_id}/analytics returns daily history for the account's X posts. X bills these post
     reads to your own X app. Setting it true on another platform returns

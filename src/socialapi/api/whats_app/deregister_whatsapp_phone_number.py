@@ -68,8 +68,8 @@ def sync_detailed(
     """Deregister a phone number from WhatsApp Business
 
      Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution
-    Provider (BSP). This does not delete the connected account on SocialAPI; the account remains until
-    it is disconnected explicitly.
+    Provider (BSP). This does not delete the connected account on SocialAPI.ai; the account remains
+    until it is disconnected explicitly.
 
     Args:
         account_id (str):
@@ -101,8 +101,8 @@ def sync(
     """Deregister a phone number from WhatsApp Business
 
      Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution
-    Provider (BSP). This does not delete the connected account on SocialAPI; the account remains until
-    it is disconnected explicitly.
+    Provider (BSP). This does not delete the connected account on SocialAPI.ai; the account remains
+    until it is disconnected explicitly.
 
     Args:
         account_id (str):
@@ -129,8 +129,8 @@ async def asyncio_detailed(
     """Deregister a phone number from WhatsApp Business
 
      Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution
-    Provider (BSP). This does not delete the connected account on SocialAPI; the account remains until
-    it is disconnected explicitly.
+    Provider (BSP). This does not delete the connected account on SocialAPI.ai; the account remains
+    until it is disconnected explicitly.
 
     Args:
         account_id (str):
@@ -160,8 +160,8 @@ async def asyncio(
     """Deregister a phone number from WhatsApp Business
 
      Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution
-    Provider (BSP). This does not delete the connected account on SocialAPI; the account remains until
-    it is disconnected explicitly.
+    Provider (BSP). This does not delete the connected account on SocialAPI.ai; the account remains
+    until it is disconnected explicitly.
 
     Args:
         account_id (str):

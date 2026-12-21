@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.dm_text_format import DMTextFormat
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -49,9 +50,11 @@ class SendMessageRequest:
             sent without the tag. Example: HUMAN_AGENT.
         quick_replies (list[MessageQuickReply] | Unset): QuickReplies renders up to 13 tappable chips above the
             keyboard; requires text.
-        reply_to_message_id (str | Unset): ReplyToMessageID makes the first sent bubble a reply to a specific prior
-            message (Meta reply_to.mid). Instagram/Facebook only. Example: m_1234567890.
+        reply_to_message_id (str | Unset): ReplyToMessageID makes the first sent message a reply to an earlier one. Set
+            it to that message's platform_id. Available when the conversation's capabilities.reply_to is true. Example:
+            m_1234567890.
         text (str | Unset):  Example: Thanks for your message!.
+        text_format (DMTextFormat | Unset):
     """
 
     account_id: str
@@ -65,6 +68,7 @@ class SendMessageRequest:
     quick_replies: list[MessageQuickReply] | Unset = UNSET
     reply_to_message_id: str | Unset = UNSET
     text: str | Unset = UNSET
+    text_format: DMTextFormat | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -115,6 +119,10 @@ class SendMessageRequest:
 
         text = self.text
 
+        text_format: str | Unset = UNSET
+        if not isinstance(self.text_format, Unset):
+            text_format = self.text_format.value
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -142,6 +150,8 @@ class SendMessageRequest:
             field_dict["reply_to_message_id"] = reply_to_message_id
         if text is not UNSET:
             field_dict["text"] = text
+        if text_format is not UNSET:
+            field_dict["text_format"] = text_format
 
         return field_dict
 
@@ -211,6 +221,13 @@ class SendMessageRequest:
 
         text = d.pop("text", UNSET)
 
+        _text_format = d.pop("text_format", UNSET)
+        text_format: DMTextFormat | Unset
+        if isinstance(_text_format, Unset):
+            text_format = UNSET
+        else:
+            text_format = DMTextFormat(_text_format)
+
         send_message_request = cls(
             account_id=account_id,
             attachment_url=attachment_url,
@@ -223,6 +240,7 @@ class SendMessageRequest:
             quick_replies=quick_replies,
             reply_to_message_id=reply_to_message_id,
             text=text,
+            text_format=text_format,
         )
 
         send_message_request.additional_properties = d

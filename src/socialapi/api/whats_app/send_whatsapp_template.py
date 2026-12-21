@@ -102,7 +102,7 @@ def sync_detailed(
     and the language code must match an approved variant. Component parameter order must match the
     template's placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component
     with one parameter of that type, carrying a link or a media_id. The response includes message_id,
-    the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for
+    the SocialAPI.ai message ID for the send, which matches the id field on the dm.status.* webhooks for
     this message.
 
     Args:
@@ -142,7 +142,7 @@ def sync(
     and the language code must match an approved variant. Component parameter order must match the
     template's placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component
     with one parameter of that type, carrying a link or a media_id. The response includes message_id,
-    the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for
+    the SocialAPI.ai message ID for the send, which matches the id field on the dm.status.* webhooks for
     this message.
 
     Args:
@@ -177,7 +177,7 @@ async def asyncio_detailed(
     and the language code must match an approved variant. Component parameter order must match the
     template's placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component
     with one parameter of that type, carrying a link or a media_id. The response includes message_id,
-    the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for
+    the SocialAPI.ai message ID for the send, which matches the id field on the dm.status.* webhooks for
     this message.
 
     Args:
@@ -215,7 +215,7 @@ async def asyncio(
     and the language code must match an approved variant. Component parameter order must match the
     template's placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component
     with one parameter of that type, carrying a link or a media_id. The response includes message_id,
-    the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for
+    the SocialAPI.ai message ID for the send, which matches the id field on the dm.status.* webhooks for
     this message.
 
     Args:

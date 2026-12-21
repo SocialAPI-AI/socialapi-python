@@ -18,7 +18,7 @@ class UpdateAccountPermissionsRequest:
         permissions (list[str] | None | Unset): Permissions replaces the account's permissions. Required unless
             post_series_enabled is sent. Send null to give the account every permission, including ones added later. An
             empty list is rejected. Removing a permission immediately deletes the comments, messages, analytics and posts
-            not published through SocialAPI that it covers; posts published through SocialAPI are kept. Valid values:
+            not published through SocialAPI.ai that it covers; posts published through SocialAPI.ai are kept. Valid values:
             posts.read, posts.write, comments.read, comments.write, messages.read, messages.write, reviews.read,
             reviews.write, analytics.read. Example: ['comments.read', 'comments.write'].
         post_series_enabled (bool | Unset): PostSeriesEnabled turns daily post analytics history on or off for an X

@@ -22,7 +22,7 @@ T = TypeVar("T", bound="Account")
 class Account:
     """
     Attributes:
-        brand_id (str): [always] SocialAPI brand ID this account belongs to
+        brand_id (str): [always] SocialAPI.ai brand ID this account belongs to
         effective_permissions (list[str] | None): [always] The permissions this account can use right now: the requested
             permissions the platform supports, minus any the platform did not grant or has since refused. Uses the same
             names as permissions. An empty list when none apply

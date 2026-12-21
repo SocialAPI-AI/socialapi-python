@@ -112,7 +112,7 @@ def sync_detailed(
 
      Returns daily history for a connected account: followers, the platform's own insights, audience
     demographics, inbox metrics, and the daily counts of the replies, private replies, DMs, review and
-    mention replies, and comment moderation SocialAPI performed. An account with none of these in the
+    mention replies, and comment moderation SocialAPI.ai performed. An account with none of these in the
     range returns an empty series.
     Follower history covers Instagram, Facebook Pages, Threads, TikTok, YouTube, LinkedIn, Bluesky and
     Zalo, one point per day, under followers_count (TikTok, Bluesky, Zalo), instagram_followers_count,
@@ -191,7 +191,7 @@ def sync(
 
      Returns daily history for a connected account: followers, the platform's own insights, audience
     demographics, inbox metrics, and the daily counts of the replies, private replies, DMs, review and
-    mention replies, and comment moderation SocialAPI performed. An account with none of these in the
+    mention replies, and comment moderation SocialAPI.ai performed. An account with none of these in the
     range returns an empty series.
     Follower history covers Instagram, Facebook Pages, Threads, TikTok, YouTube, LinkedIn, Bluesky and
     Zalo, one point per day, under followers_count (TikTok, Bluesky, Zalo), instagram_followers_count,
@@ -265,7 +265,7 @@ async def asyncio_detailed(
 
      Returns daily history for a connected account: followers, the platform's own insights, audience
     demographics, inbox metrics, and the daily counts of the replies, private replies, DMs, review and
-    mention replies, and comment moderation SocialAPI performed. An account with none of these in the
+    mention replies, and comment moderation SocialAPI.ai performed. An account with none of these in the
     range returns an empty series.
     Follower history covers Instagram, Facebook Pages, Threads, TikTok, YouTube, LinkedIn, Bluesky and
     Zalo, one point per day, under followers_count (TikTok, Bluesky, Zalo), instagram_followers_count,
@@ -342,7 +342,7 @@ async def asyncio(
 
      Returns daily history for a connected account: followers, the platform's own insights, audience
     demographics, inbox metrics, and the daily counts of the replies, private replies, DMs, review and
-    mention replies, and comment moderation SocialAPI performed. An account with none of these in the
+    mention replies, and comment moderation SocialAPI.ai performed. An account with none of these in the
     range returns an empty series.
     Follower history covers Instagram, Facebook Pages, Threads, TikTok, YouTube, LinkedIn, Bluesky and
     Zalo, one point per day, under followers_count (TikTok, Bluesky, Zalo), instagram_followers_count,

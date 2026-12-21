@@ -23,7 +23,7 @@ class MigrationAssessment:
         pages_per_brand (int): Most Pages any one Brand needs on a single platform.
         profiles (list[MigrationProfile]): One entry per profile at your provider.
         recommended_plan (MigrationPlan):
-        servable_accounts (int): Accounts SocialAPI can serve.
+        servable_accounts (int): Accounts SocialAPI.ai can serve.
         stays_with_provider (list[MigrationUnsupported]): Accounts that stay with your provider, by platform.
     """
 

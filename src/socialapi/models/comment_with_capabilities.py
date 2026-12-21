@@ -28,7 +28,7 @@ class CommentWithCapabilities:
         capabilities (CommentCapabilities):
         created_at (datetime.datetime):
         has_replies (bool):
-        id (str): ID is the canonical SocialAPI interaction id (sapi_cmt_…). Prefer it over
+        id (str): ID is the canonical SocialAPI.ai interaction id (sapi_cmt_…). Prefer it over
             platform_id, which is retained for backward compatibility. Example:
             sapi_cmt_TT974YVQH4RAHNN2HY2DJSNY9111D7LMTP1XXPCVQVL.
         is_hidden (bool):
@@ -36,7 +36,7 @@ class CommentWithCapabilities:
         like_count (int):
         liked_by_viewer (bool): LikedByViewer is true when the connected account has liked this comment.
             LinkedIn reports it directly. Instagram and Facebook do not report it on
-            the comment read, so there it means "liked through SocialAPI": a like made
+            the comment read, so there it means "liked through SocialAPI.ai": a like made
             in the platform's own app is not reflected.
         parent_id (None | str):
         platform (Platform):

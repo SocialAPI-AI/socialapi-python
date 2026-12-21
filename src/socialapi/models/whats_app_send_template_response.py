@@ -23,7 +23,7 @@ class WhatsAppSendTemplateResponse:
         contacts (list[WhatsAppContact]): Contacts maps the input phone number to its canonical WhatsApp ID.
         messages (list[WhatsAppMessageRef]): Messages contains one entry per delivered message, with its platform ID.
         messaging_product (str): MessagingProduct is always "whatsapp". Example: whatsapp.
-        message_id (str | Unset): MessageID is the SocialAPI message ID for the send, matching the "id"
+        message_id (str | Unset): MessageID is the SocialAPI.ai message ID for the send, matching the "id"
             field on the dm.status.* webhooks for this message. Empty when WhatsApp
             returned no wamid or no canonical wa_id, since an ID built from half the
             pair would collide across conversations. Example: sapi_dm_TT974YVQH4RAHNN2HY2DJSNY9111D7LMTP1XXPCVQVL.

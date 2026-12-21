@@ -71,8 +71,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | PostResponse]:
     """Get a single post
 
-     Fetch a post with all platform delivery details. Accepts the SocialAPI post ID or a platform post ID
-    (the platform's native ID for a published target).
+     Fetch a post with all platform delivery details. Accepts the SocialAPI.ai post ID or a platform post
+    ID (the platform's native ID for a published target).
 
     Args:
         post_id (str):
@@ -103,8 +103,8 @@ def sync(
 ) -> ErrorResponse | PostResponse | None:
     """Get a single post
 
-     Fetch a post with all platform delivery details. Accepts the SocialAPI post ID or a platform post ID
-    (the platform's native ID for a published target).
+     Fetch a post with all platform delivery details. Accepts the SocialAPI.ai post ID or a platform post
+    ID (the platform's native ID for a published target).
 
     Args:
         post_id (str):
@@ -130,8 +130,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | PostResponse]:
     """Get a single post
 
-     Fetch a post with all platform delivery details. Accepts the SocialAPI post ID or a platform post ID
-    (the platform's native ID for a published target).
+     Fetch a post with all platform delivery details. Accepts the SocialAPI.ai post ID or a platform post
+    ID (the platform's native ID for a published target).
 
     Args:
         post_id (str):
@@ -160,8 +160,8 @@ async def asyncio(
 ) -> ErrorResponse | PostResponse | None:
     """Get a single post
 
-     Fetch a post with all platform delivery details. Accepts the SocialAPI post ID or a platform post ID
-    (the platform's native ID for a published target).
+     Fetch a post with all platform delivery details. Accepts the SocialAPI.ai post ID or a platform post
+    ID (the platform's native ID for a published target).
 
     Args:
         post_id (str):

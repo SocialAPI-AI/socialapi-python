@@ -71,8 +71,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | MetricsResponseWrapper]:
     """Get post metrics
 
-     Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI post ID or
-    a platform post ID.
+     Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID
+    or a platform post ID.
     Instagram targets add views, reach and interactions, plus follows, profile visits and profile
     actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the
     platform does not report for a post is omitted. If an Instagram target returns none of them,
@@ -107,8 +107,8 @@ def sync(
 ) -> ErrorResponse | MetricsResponseWrapper | None:
     """Get post metrics
 
-     Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI post ID or
-    a platform post ID.
+     Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID
+    or a platform post ID.
     Instagram targets add views, reach and interactions, plus follows, profile visits and profile
     actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the
     platform does not report for a post is omitted. If an Instagram target returns none of them,
@@ -138,8 +138,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | MetricsResponseWrapper]:
     """Get post metrics
 
-     Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI post ID or
-    a platform post ID.
+     Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID
+    or a platform post ID.
     Instagram targets add views, reach and interactions, plus follows, profile visits and profile
     actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the
     platform does not report for a post is omitted. If an Instagram target returns none of them,
@@ -172,8 +172,8 @@ async def asyncio(
 ) -> ErrorResponse | MetricsResponseWrapper | None:
     """Get post metrics
 
-     Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI post ID or
-    a platform post ID.
+     Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID
+    or a platform post ID.
     Instagram targets add views, reach and interactions, plus follows, profile visits and profile
     actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the
     platform does not report for a post is omitted. If an Instagram target returns none of them,

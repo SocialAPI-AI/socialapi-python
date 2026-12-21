@@ -83,7 +83,7 @@ def sync_detailed(
 
      Returns the follower count plus per-post performance for a connected LinkedIn account. For a company
     Page, `posts` covers the Page's recent posts. For a personal profile, `posts` covers the 5 most
-    recent posts published to it through SocialAPI, and `clicks` and `engagement_rate` are always 0.
+    recent posts published to it through SocialAPI.ai, and `clicks` and `engagement_rate` are always 0.
     `kind` is `organization` for a Page and `member` for a profile.
 
     Args:
@@ -117,7 +117,7 @@ def sync(
 
      Returns the follower count plus per-post performance for a connected LinkedIn account. For a company
     Page, `posts` covers the Page's recent posts. For a personal profile, `posts` covers the 5 most
-    recent posts published to it through SocialAPI, and `clicks` and `engagement_rate` are always 0.
+    recent posts published to it through SocialAPI.ai, and `clicks` and `engagement_rate` are always 0.
     `kind` is `organization` for a Page and `member` for a profile.
 
     Args:
@@ -146,7 +146,7 @@ async def asyncio_detailed(
 
      Returns the follower count plus per-post performance for a connected LinkedIn account. For a company
     Page, `posts` covers the Page's recent posts. For a personal profile, `posts` covers the 5 most
-    recent posts published to it through SocialAPI, and `clicks` and `engagement_rate` are always 0.
+    recent posts published to it through SocialAPI.ai, and `clicks` and `engagement_rate` are always 0.
     `kind` is `organization` for a Page and `member` for a profile.
 
     Args:
@@ -178,7 +178,7 @@ async def asyncio(
 
      Returns the follower count plus per-post performance for a connected LinkedIn account. For a company
     Page, `posts` covers the Page's recent posts. For a personal profile, `posts` covers the 5 most
-    recent posts published to it through SocialAPI, and `clicks` and `engagement_rate` are always 0.
+    recent posts published to it through SocialAPI.ai, and `clicks` and `engagement_rate` are always 0.
     `kind` is `organization` for a Page and `member` for a profile.
 
     Args:

@@ -62,11 +62,6 @@ def _parse_response(
 
         return response_429
 
-    if response.status_code == 501:
-        response_501 = ErrorResponse.from_dict(response.json())
-
-        return response_501
-
     if response.status_code == 503:
         response_503 = ErrorResponse.from_dict(response.json())
 
@@ -100,11 +95,14 @@ def sync_detailed(
      Shows the other participant a typing indicator, or marks their messages as seen, without sending a
     message. Free: no interaction credit is used.
 
-    Supported on Instagram, Facebook Messenger and WhatsApp. On Instagram and Messenger the typing
-    indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the
-    contact's latest message as read, clears after 25 seconds or when you reply, and needs at least one
-    message from the contact. WhatsApp has no typing_off and returns 400. Marking a message seen on
-    WhatsApp also marks every earlier message in the chat as read.
+    Available when the conversation's capabilities.typing or capabilities.mark_seen is true. On
+    Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On
+    WhatsApp, typing_on also marks the contact's latest message as read, clears after 25 seconds or when
+    you reply, and needs at least one message from the contact. On WhatsApp, mark_seen also marks every
+    earlier message in the chat as read. On Telegram, typing_on clears after about 5 seconds and
+    mark_seen is not supported. On WhatsApp and Telegram, typing_off is accepted and does nothing.
+    Bluesky supports mark_seen, not typing. An action the platform does not offer returns 400
+    validation.sender_action_unsupported.
 
     Args:
         conversation_id (str):
@@ -141,11 +139,14 @@ def sync(
      Shows the other participant a typing indicator, or marks their messages as seen, without sending a
     message. Free: no interaction credit is used.
 
-    Supported on Instagram, Facebook Messenger and WhatsApp. On Instagram and Messenger the typing
-    indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the
-    contact's latest message as read, clears after 25 seconds or when you reply, and needs at least one
-    message from the contact. WhatsApp has no typing_off and returns 400. Marking a message seen on
-    WhatsApp also marks every earlier message in the chat as read.
+    Available when the conversation's capabilities.typing or capabilities.mark_seen is true. On
+    Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On
+    WhatsApp, typing_on also marks the contact's latest message as read, clears after 25 seconds or when
+    you reply, and needs at least one message from the contact. On WhatsApp, mark_seen also marks every
+    earlier message in the chat as read. On Telegram, typing_on clears after about 5 seconds and
+    mark_seen is not supported. On WhatsApp and Telegram, typing_off is accepted and does nothing.
+    Bluesky supports mark_seen, not typing. An action the platform does not offer returns 400
+    validation.sender_action_unsupported.
 
     Args:
         conversation_id (str):
@@ -177,11 +178,14 @@ async def asyncio_detailed(
      Shows the other participant a typing indicator, or marks their messages as seen, without sending a
     message. Free: no interaction credit is used.
 
-    Supported on Instagram, Facebook Messenger and WhatsApp. On Instagram and Messenger the typing
-    indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the
-    contact's latest message as read, clears after 25 seconds or when you reply, and needs at least one
-    message from the contact. WhatsApp has no typing_off and returns 400. Marking a message seen on
-    WhatsApp also marks every earlier message in the chat as read.
+    Available when the conversation's capabilities.typing or capabilities.mark_seen is true. On
+    Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On
+    WhatsApp, typing_on also marks the contact's latest message as read, clears after 25 seconds or when
+    you reply, and needs at least one message from the contact. On WhatsApp, mark_seen also marks every
+    earlier message in the chat as read. On Telegram, typing_on clears after about 5 seconds and
+    mark_seen is not supported. On WhatsApp and Telegram, typing_off is accepted and does nothing.
+    Bluesky supports mark_seen, not typing. An action the platform does not offer returns 400
+    validation.sender_action_unsupported.
 
     Args:
         conversation_id (str):
@@ -216,11 +220,14 @@ async def asyncio(
      Shows the other participant a typing indicator, or marks their messages as seen, without sending a
     message. Free: no interaction credit is used.
 
-    Supported on Instagram, Facebook Messenger and WhatsApp. On Instagram and Messenger the typing
-    indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the
-    contact's latest message as read, clears after 25 seconds or when you reply, and needs at least one
-    message from the contact. WhatsApp has no typing_off and returns 400. Marking a message seen on
-    WhatsApp also marks every earlier message in the chat as read.
+    Available when the conversation's capabilities.typing or capabilities.mark_seen is true. On
+    Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On
+    WhatsApp, typing_on also marks the contact's latest message as read, clears after 25 seconds or when
+    you reply, and needs at least one message from the contact. On WhatsApp, mark_seen also marks every
+    earlier message in the chat as read. On Telegram, typing_on clears after about 5 seconds and
+    mark_seen is not supported. On WhatsApp and Telegram, typing_off is accepted and does nothing.
+    Bluesky supports mark_seen, not typing. An action the platform does not offer returns 400
+    validation.sender_action_unsupported.
 
     Args:
         conversation_id (str):

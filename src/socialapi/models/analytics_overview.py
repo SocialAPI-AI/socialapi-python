@@ -29,7 +29,7 @@ class AnalyticsOverview:
     Attributes:
         accounts_excluded (int): AccountsExcluded is how many accounts in scope were left out because
             they lack the analytics.read permission. Example: 0.
-        activity (list[MetricSeries]): Activity is the daily count of replies, DMs and moderation SocialAPI
+        activity (list[MetricSeries]): Activity is the daily count of replies, DMs and moderation SocialAPI.ai
             performed for the accounts in scope, the same series shape as the
             history routes.
         best_times (OverviewBestTimes):

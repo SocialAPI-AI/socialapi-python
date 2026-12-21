@@ -21,7 +21,7 @@ class MigrationResponse:
     Attributes:
         assessed_at (datetime.datetime | None): When the accounts were last read, RFC 3339. Null until the first read
             succeeds.
-        assessment (MigrationAssessment | None): Your accounts and how they map to SocialAPI. Null until started, or
+        assessment (MigrationAssessment | None): Your accounts and how they map to SocialAPI.ai. Null until started, or
             when your provider could not be read.
         assessment_error (None | str): Why `assessment` is null on a started migration: `migration.key_invalid`,
             `migration.key_restricted` or `migration.source_unavailable`.
@@ -31,7 +31,7 @@ class MigrationResponse:
         base_url (None | str): Base URL to set in your existing client. Null until started. Example: https://z.social-
             api.ai/api.
         created_at (datetime.datetime | None): When the migration started, RFC 3339. Null until started.
-        cut_over (int): Accounts already reconnected to SocialAPI.
+        cut_over (int): Accounts already reconnected to SocialAPI.ai.
         forwarded_calls (int): Requests sent through the base URL since the migration started.
         key_hint (None | str): Start and end of the key in use. Null until started.
         started (bool): True once a migration has started.
