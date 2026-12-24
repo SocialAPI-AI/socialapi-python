@@ -3,7 +3,13 @@
 # package directory, so hand-written modules live in extras/ and are copied in.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-uvx --from openapi-python-client==0.30.0 --with ruff==0.14.5 openapi-python-client generate \
+PATH="$PATH:$HOME/.local/bin" # where uv's installer puts it, for shells without a profile
+# `uv pip sync` checks the hashes of the lock; `uvx` and `uv run --with-requirements` do not.
+export VIRTUAL_ENV=build/tools-venv
+trap 'rm -rf "$VIRTUAL_ENV"' EXIT # or the sdist picks up files from it
+uv venv --quiet --clear --python 3.11 "$VIRTUAL_ENV"
+uv pip sync --quiet --require-hashes scripts/tools.txt
+uv run --no-project --active openapi-python-client generate \
   --path openapi.json --config openapi-python-client.yaml --custom-template-path templates --meta none \
   --output-path src/socialapi --overwrite
 cp extras/*.py src/socialapi/
