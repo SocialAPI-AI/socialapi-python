@@ -72,9 +72,9 @@ def sync_detailed(
 ) -> Response[CreateWebhookResponse | ErrorResponse]:
     """Create webhook endpoint
 
-     Registers a new webhook endpoint and performs a live reachability ping. If the endpoint is
-    unreachable or returns an unexpected response, the request fails with 400
-    (webhook_verification_failed). The generated secret is returned once - store it securely.
+     Registers a new webhook endpoint. The URL must use https and point to a public address: localhost
+    and IP addresses that are not public are refused with 400 (validation.field_invalid). The generated
+    secret is returned only once, so store it securely.
 
     Args:
         body (CreateWebhookRequest):
@@ -105,9 +105,9 @@ def sync(
 ) -> CreateWebhookResponse | ErrorResponse | None:
     """Create webhook endpoint
 
-     Registers a new webhook endpoint and performs a live reachability ping. If the endpoint is
-    unreachable or returns an unexpected response, the request fails with 400
-    (webhook_verification_failed). The generated secret is returned once - store it securely.
+     Registers a new webhook endpoint. The URL must use https and point to a public address: localhost
+    and IP addresses that are not public are refused with 400 (validation.field_invalid). The generated
+    secret is returned only once, so store it securely.
 
     Args:
         body (CreateWebhookRequest):
@@ -133,9 +133,9 @@ async def asyncio_detailed(
 ) -> Response[CreateWebhookResponse | ErrorResponse]:
     """Create webhook endpoint
 
-     Registers a new webhook endpoint and performs a live reachability ping. If the endpoint is
-    unreachable or returns an unexpected response, the request fails with 400
-    (webhook_verification_failed). The generated secret is returned once - store it securely.
+     Registers a new webhook endpoint. The URL must use https and point to a public address: localhost
+    and IP addresses that are not public are refused with 400 (validation.field_invalid). The generated
+    secret is returned only once, so store it securely.
 
     Args:
         body (CreateWebhookRequest):
@@ -164,9 +164,9 @@ async def asyncio(
 ) -> CreateWebhookResponse | ErrorResponse | None:
     """Create webhook endpoint
 
-     Registers a new webhook endpoint and performs a live reachability ping. If the endpoint is
-    unreachable or returns an unexpected response, the request fails with 400
-    (webhook_verification_failed). The generated secret is returned once - store it securely.
+     Registers a new webhook endpoint. The URL must use https and point to a public address: localhost
+    and IP addresses that are not public are refused with 400 (validation.field_invalid). The generated
+    secret is returned only once, so store it securely.
 
     Args:
         body (CreateWebhookRequest):
