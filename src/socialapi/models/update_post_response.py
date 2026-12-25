@@ -13,6 +13,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.media_input import MediaInput
     from ..models.post_target_response import PostTargetResponse
+    from ..models.segment_response import SegmentResponse
 
 
 T = TypeVar("T", bound="UpdatePostResponse")
@@ -34,10 +35,12 @@ class UpdatePostResponse:
         media (list[MediaInput] | Unset):
         media_ids (list[str] | Unset): Deprecated: use media.
         not_updated_account_ids (list[str] | Unset): Accounts whose live post kept its published text because the
-            platform does not allow editing it, for example Instagram captions or Facebook Reels. Absent when every live
-            target was edited. Example: ['acc_01HZ9X3Q4R5M6N7P8V2K0W1J'].
+            platform does not allow editing it, for example Instagram captions, Facebook Reels, or an X post published more
+            than 30 minutes ago. Absent when every live target was edited. Example: ['acc_01HZ9X3Q4R5M6N7P8V2K0W1J'].
         published_at (datetime.datetime | Unset):  Example: 2026-04-01T10:00:05Z.
         scheduled_at (datetime.datetime | Unset):  Example: 2026-04-01T10:00:00Z.
+        segments (list[SegmentResponse] | Unset): The posts that follow this one in its thread, in order. Absent when
+            the post has no thread. Send the list back in segments to keep the thread as it is.
         targets (list[PostTargetResponse] | Unset):
         title (str | Unset):  Example: Exciting News.
         visibility (str | Unset): Who can see the post, as set when it was created or last updated: public, private,
@@ -57,6 +60,7 @@ class UpdatePostResponse:
     not_updated_account_ids: list[str] | Unset = UNSET
     published_at: datetime.datetime | Unset = UNSET
     scheduled_at: datetime.datetime | Unset = UNSET
+    segments: list[SegmentResponse] | Unset = UNSET
     targets: list[PostTargetResponse] | Unset = UNSET
     title: str | Unset = UNSET
     visibility: str | Unset = UNSET
@@ -104,6 +108,13 @@ class UpdatePostResponse:
         if not isinstance(self.scheduled_at, Unset):
             scheduled_at = self.scheduled_at.isoformat()
 
+        segments: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.segments, Unset):
+            segments = []
+            for segments_item_data in self.segments:
+                segments_item = segments_item_data.to_dict()
+                segments.append(segments_item)
+
         targets: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.targets, Unset):
             targets = []
@@ -139,6 +150,8 @@ class UpdatePostResponse:
             field_dict["published_at"] = published_at
         if scheduled_at is not UNSET:
             field_dict["scheduled_at"] = scheduled_at
+        if segments is not UNSET:
+            field_dict["segments"] = segments
         if targets is not UNSET:
             field_dict["targets"] = targets
         if title is not UNSET:
@@ -152,6 +165,7 @@ class UpdatePostResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.media_input import MediaInput  # noqa: PLC0415
         from ..models.post_target_response import PostTargetResponse  # noqa: PLC0415
+        from ..models.segment_response import SegmentResponse  # noqa: PLC0415
 
         d = dict(src_dict)
         created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
@@ -207,6 +221,15 @@ class UpdatePostResponse:
         else:
             scheduled_at = datetime.datetime.fromisoformat(_scheduled_at)
 
+        _segments = d.pop("segments", UNSET)
+        segments: list[SegmentResponse] | Unset = UNSET
+        if _segments is not UNSET:
+            segments = []
+            for segments_item_data in _segments:
+                segments_item = SegmentResponse.from_dict(segments_item_data)
+
+                segments.append(segments_item)
+
         _targets = d.pop("targets", UNSET)
         targets: list[PostTargetResponse] | Unset = UNSET
         if _targets is not UNSET:
@@ -234,6 +257,7 @@ class UpdatePostResponse:
             not_updated_account_ids=not_updated_account_ids,
             published_at=published_at,
             scheduled_at=scheduled_at,
+            segments=segments,
             targets=targets,
             title=title,
             visibility=visibility,

@@ -24,7 +24,8 @@ class ConversationCapabilities:
         mark_seen (bool): MarkSeen is true when the mark_seen sender action is available.
         max_attachments (int): MaxAttachments is how many attachments one send can carry. Each is delivered as its own
             message. Example: 10.
-        max_text_length (int):  Example: 1000.
+        max_text_length (int): MaxTextLength is 0 when the platform encrypts the conversation, so it cannot be answered
+            here. Example: 1000.
         reaction_emojis (list[str] | None): ReactionEmojis lists the only emojis the platform accepts as a reaction.
             Null when any single emoji works.
         reactions (bool):

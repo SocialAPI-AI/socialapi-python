@@ -15,12 +15,15 @@ def _get_kwargs(
     account_id: str,
     *,
     since: str | Unset = UNSET,
+    since_id: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
     params["since"] = since
+
+    params["since_id"] = since_id
 
     params["limit"] = limit
 
@@ -94,6 +97,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     since: str | Unset = UNSET,
+    since_id: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
 ) -> Response[ErrorResponse | MentionsListResponse]:
@@ -109,6 +113,7 @@ def sync_detailed(
     Args:
         account_id (str):
         since (str | Unset):
+        since_id (str | Unset):
         limit (int | Unset):
         cursor (str | Unset):
 
@@ -123,6 +128,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         account_id=account_id,
         since=since,
+        since_id=since_id,
         limit=limit,
         cursor=cursor,
     )
@@ -139,6 +145,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     since: str | Unset = UNSET,
+    since_id: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
 ) -> ErrorResponse | MentionsListResponse | None:
@@ -154,6 +161,7 @@ def sync(
     Args:
         account_id (str):
         since (str | Unset):
+        since_id (str | Unset):
         limit (int | Unset):
         cursor (str | Unset):
 
@@ -169,6 +177,7 @@ def sync(
         account_id=account_id,
         client=client,
         since=since,
+        since_id=since_id,
         limit=limit,
         cursor=cursor,
     ).parsed
@@ -179,6 +188,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     since: str | Unset = UNSET,
+    since_id: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
 ) -> Response[ErrorResponse | MentionsListResponse]:
@@ -194,6 +204,7 @@ async def asyncio_detailed(
     Args:
         account_id (str):
         since (str | Unset):
+        since_id (str | Unset):
         limit (int | Unset):
         cursor (str | Unset):
 
@@ -208,6 +219,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         account_id=account_id,
         since=since,
+        since_id=since_id,
         limit=limit,
         cursor=cursor,
     )
@@ -222,6 +234,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     since: str | Unset = UNSET,
+    since_id: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
 ) -> ErrorResponse | MentionsListResponse | None:
@@ -237,6 +250,7 @@ async def asyncio(
     Args:
         account_id (str):
         since (str | Unset):
+        since_id (str | Unset):
         limit (int | Unset):
         cursor (str | Unset):
 
@@ -253,6 +267,7 @@ async def asyncio(
             account_id=account_id,
             client=client,
             since=since,
+            since_id=since_id,
             limit=limit,
             cursor=cursor,
         )

@@ -104,6 +104,11 @@ def sync_detailed(
      Returns comments for a specific inbox post, including per-platform capability flags (can_reply,
     can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
 
+    On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app
+    reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days
+    come from X's full archive, which your X developer app needs access to. Without that access you get
+    only the comments of the last 7 days.
+
     Args:
         post_id (str):
         account_id (str):
@@ -154,6 +159,11 @@ def sync(
      Returns comments for a specific inbox post, including per-platform capability flags (can_reply,
     can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
 
+    On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app
+    reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days
+    come from X's full archive, which your X developer app needs access to. Without that access you get
+    only the comments of the last 7 days.
+
     Args:
         post_id (str):
         account_id (str):
@@ -198,6 +208,11 @@ async def asyncio_detailed(
 
      Returns comments for a specific inbox post, including per-platform capability flags (can_reply,
     can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
+
+    On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app
+    reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days
+    come from X's full archive, which your X developer app needs access to. Without that access you get
+    only the comments of the last 7 days.
 
     Args:
         post_id (str):
@@ -246,6 +261,11 @@ async def asyncio(
 
      Returns comments for a specific inbox post, including per-platform capability flags (can_reply,
     can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
+
+    On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app
+    reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days
+    come from X's full archive, which your X developer app needs access to. Without that access you get
+    only the comments of the last 7 days.
 
     Args:
         post_id (str):

@@ -52,6 +52,11 @@ def _parse_response(
 
         return response_401
 
+    if response.status_code == 402:
+        response_402 = ErrorResponse.from_dict(response.json())
+
+        return response_402
+
     if response.status_code == 403:
         response_403 = ErrorResponse.from_dict(response.json())
 
@@ -61,6 +66,16 @@ def _parse_response(
         response_404 = ErrorResponse.from_dict(response.json())
 
         return response_404
+
+    if response.status_code == 409:
+        response_409 = ErrorResponse.from_dict(response.json())
+
+        return response_409
+
+    if response.status_code == 503:
+        response_503 = ErrorResponse.from_dict(response.json())
+
+        return response_503
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -87,17 +102,29 @@ def sync_detailed(
 ) -> Response[Account | ErrorResponse]:
     """Update an account's permissions or settings
 
-     Replaces the permissions of a connected account, sets its post_series_enabled switch, or both. Send
-    null for every permission, including ones added later. Removing a permission takes effect at once
-    and immediately deletes the comments, messages, analytics and posts not published through
-    SocialAPI.ai that it covers, and adding the permission back does not restore them. Posts published
-    through SocialAPI.ai are kept. Adding a permission takes effect at once when the platform already
-    granted it, otherwise reconnect the account to ask for it. Check effective_permissions in the
-    response.
+     Replaces the permissions of a connected account, sets its post_series_enabled or
+    realtime_events_enabled switch, or several of these at once. Send null for every permission,
+    including ones added later. Removing a permission takes effect at once and immediately deletes the
+    comments, messages, analytics and posts not published through SocialAPI.ai that it covers, and
+    adding the permission back does not restore them. Posts published through SocialAPI.ai are kept.
+    Adding a permission takes effect at once when the platform already granted it, otherwise reconnect
+    the account to ask for it. Check effective_permissions in the response.
     post_series_enabled applies to X accounts only and is off by default. When on, GET
     /v1/posts/{post_id}/analytics returns daily history for the account's X posts. X bills these post
     reads to your own X app. Setting it true on another platform returns
     validation.post_series_unsupported.
+    realtime_events_enabled applies to X accounts only and is off by default. When on, replies to the
+    account reach your webhooks as comment.received, mentions and quotes as mention.received, reposts as
+    repost.received, and direct messages as dm.received and dm.sent. X bills your own X app for them:
+    $0.005 per reply, mention, quote or repost, and $0.010 per direct message received. You get the
+    events the account's permissions cover: comments.read for replies, mentions, quotes and reposts,
+    messages.read for direct messages.
+    To turn it on, first save the Bearer Token of your X app in your X credentials, otherwise you get
+    byok.bearer_token_missing. X allows 1,500 event subscriptions per X app, and each account uses up to
+    6. Above that you get platform.twitter.subscription_limit. Setting it true on another platform
+    returns validation.realtime_events_unsupported.
+    repost.received carries ids only: the repost and the post that was reposted (platform_post_id). To
+    see who reposted a post, call GET /v1/platforms/twitter/accounts/{id}/posts/{post_id}/reposted-by.
 
     Args:
         account_id (str):
@@ -131,17 +158,29 @@ def sync(
 ) -> Account | ErrorResponse | None:
     """Update an account's permissions or settings
 
-     Replaces the permissions of a connected account, sets its post_series_enabled switch, or both. Send
-    null for every permission, including ones added later. Removing a permission takes effect at once
-    and immediately deletes the comments, messages, analytics and posts not published through
-    SocialAPI.ai that it covers, and adding the permission back does not restore them. Posts published
-    through SocialAPI.ai are kept. Adding a permission takes effect at once when the platform already
-    granted it, otherwise reconnect the account to ask for it. Check effective_permissions in the
-    response.
+     Replaces the permissions of a connected account, sets its post_series_enabled or
+    realtime_events_enabled switch, or several of these at once. Send null for every permission,
+    including ones added later. Removing a permission takes effect at once and immediately deletes the
+    comments, messages, analytics and posts not published through SocialAPI.ai that it covers, and
+    adding the permission back does not restore them. Posts published through SocialAPI.ai are kept.
+    Adding a permission takes effect at once when the platform already granted it, otherwise reconnect
+    the account to ask for it. Check effective_permissions in the response.
     post_series_enabled applies to X accounts only and is off by default. When on, GET
     /v1/posts/{post_id}/analytics returns daily history for the account's X posts. X bills these post
     reads to your own X app. Setting it true on another platform returns
     validation.post_series_unsupported.
+    realtime_events_enabled applies to X accounts only and is off by default. When on, replies to the
+    account reach your webhooks as comment.received, mentions and quotes as mention.received, reposts as
+    repost.received, and direct messages as dm.received and dm.sent. X bills your own X app for them:
+    $0.005 per reply, mention, quote or repost, and $0.010 per direct message received. You get the
+    events the account's permissions cover: comments.read for replies, mentions, quotes and reposts,
+    messages.read for direct messages.
+    To turn it on, first save the Bearer Token of your X app in your X credentials, otherwise you get
+    byok.bearer_token_missing. X allows 1,500 event subscriptions per X app, and each account uses up to
+    6. Above that you get platform.twitter.subscription_limit. Setting it true on another platform
+    returns validation.realtime_events_unsupported.
+    repost.received carries ids only: the repost and the post that was reposted (platform_post_id). To
+    see who reposted a post, call GET /v1/platforms/twitter/accounts/{id}/posts/{post_id}/reposted-by.
 
     Args:
         account_id (str):
@@ -170,17 +209,29 @@ async def asyncio_detailed(
 ) -> Response[Account | ErrorResponse]:
     """Update an account's permissions or settings
 
-     Replaces the permissions of a connected account, sets its post_series_enabled switch, or both. Send
-    null for every permission, including ones added later. Removing a permission takes effect at once
-    and immediately deletes the comments, messages, analytics and posts not published through
-    SocialAPI.ai that it covers, and adding the permission back does not restore them. Posts published
-    through SocialAPI.ai are kept. Adding a permission takes effect at once when the platform already
-    granted it, otherwise reconnect the account to ask for it. Check effective_permissions in the
-    response.
+     Replaces the permissions of a connected account, sets its post_series_enabled or
+    realtime_events_enabled switch, or several of these at once. Send null for every permission,
+    including ones added later. Removing a permission takes effect at once and immediately deletes the
+    comments, messages, analytics and posts not published through SocialAPI.ai that it covers, and
+    adding the permission back does not restore them. Posts published through SocialAPI.ai are kept.
+    Adding a permission takes effect at once when the platform already granted it, otherwise reconnect
+    the account to ask for it. Check effective_permissions in the response.
     post_series_enabled applies to X accounts only and is off by default. When on, GET
     /v1/posts/{post_id}/analytics returns daily history for the account's X posts. X bills these post
     reads to your own X app. Setting it true on another platform returns
     validation.post_series_unsupported.
+    realtime_events_enabled applies to X accounts only and is off by default. When on, replies to the
+    account reach your webhooks as comment.received, mentions and quotes as mention.received, reposts as
+    repost.received, and direct messages as dm.received and dm.sent. X bills your own X app for them:
+    $0.005 per reply, mention, quote or repost, and $0.010 per direct message received. You get the
+    events the account's permissions cover: comments.read for replies, mentions, quotes and reposts,
+    messages.read for direct messages.
+    To turn it on, first save the Bearer Token of your X app in your X credentials, otherwise you get
+    byok.bearer_token_missing. X allows 1,500 event subscriptions per X app, and each account uses up to
+    6. Above that you get platform.twitter.subscription_limit. Setting it true on another platform
+    returns validation.realtime_events_unsupported.
+    repost.received carries ids only: the repost and the post that was reposted (platform_post_id). To
+    see who reposted a post, call GET /v1/platforms/twitter/accounts/{id}/posts/{post_id}/reposted-by.
 
     Args:
         account_id (str):
@@ -212,17 +263,29 @@ async def asyncio(
 ) -> Account | ErrorResponse | None:
     """Update an account's permissions or settings
 
-     Replaces the permissions of a connected account, sets its post_series_enabled switch, or both. Send
-    null for every permission, including ones added later. Removing a permission takes effect at once
-    and immediately deletes the comments, messages, analytics and posts not published through
-    SocialAPI.ai that it covers, and adding the permission back does not restore them. Posts published
-    through SocialAPI.ai are kept. Adding a permission takes effect at once when the platform already
-    granted it, otherwise reconnect the account to ask for it. Check effective_permissions in the
-    response.
+     Replaces the permissions of a connected account, sets its post_series_enabled or
+    realtime_events_enabled switch, or several of these at once. Send null for every permission,
+    including ones added later. Removing a permission takes effect at once and immediately deletes the
+    comments, messages, analytics and posts not published through SocialAPI.ai that it covers, and
+    adding the permission back does not restore them. Posts published through SocialAPI.ai are kept.
+    Adding a permission takes effect at once when the platform already granted it, otherwise reconnect
+    the account to ask for it. Check effective_permissions in the response.
     post_series_enabled applies to X accounts only and is off by default. When on, GET
     /v1/posts/{post_id}/analytics returns daily history for the account's X posts. X bills these post
     reads to your own X app. Setting it true on another platform returns
     validation.post_series_unsupported.
+    realtime_events_enabled applies to X accounts only and is off by default. When on, replies to the
+    account reach your webhooks as comment.received, mentions and quotes as mention.received, reposts as
+    repost.received, and direct messages as dm.received and dm.sent. X bills your own X app for them:
+    $0.005 per reply, mention, quote or repost, and $0.010 per direct message received. You get the
+    events the account's permissions cover: comments.read for replies, mentions, quotes and reposts,
+    messages.read for direct messages.
+    To turn it on, first save the Bearer Token of your X app in your X credentials, otherwise you get
+    byok.bearer_token_missing. X allows 1,500 event subscriptions per X app, and each account uses up to
+    6. Above that you get platform.twitter.subscription_limit. Setting it true on another platform
+    returns validation.realtime_events_unsupported.
+    repost.received carries ids only: the repost and the post that was reposted (platform_post_id). To
+    see who reposted a post, call GET /v1/platforms/twitter/accounts/{id}/posts/{post_id}/reposted-by.
 
     Args:
         account_id (str):

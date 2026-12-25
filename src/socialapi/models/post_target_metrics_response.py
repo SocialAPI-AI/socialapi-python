@@ -33,6 +33,7 @@ class PostTargetMetricsResponse:
         follows (int | Unset): Accounts that followed after seeing the post. Example: 12.
         interactions (int | Unset): Likes, comments, saves and shares combined, as the platform counts them. Example:
             204.
+        link_clicks (int | Unset): Clicks on links in the post. Example: 21.
         profile_actions (int | Unset): Actions taken on the account's profile after visiting it from the post.
             website_clicks, calls, directions, emails and texts break it down. Example: 15.
         profile_visits (int | Unset): Visits to the account's profile from the post. Example: 48.
@@ -42,6 +43,8 @@ class PostTargetMetricsResponse:
         texts (int | Unset): Taps on the profile's text message button. Example: 1.
         total_watch_time_ms (int | Unset): Total time all viewers spent watching the video, in milliseconds. Example:
             37888000.
+        video_views (int | Unset): Views of the video in the post. X counts the views of every post that contains the
+            video. Example: 1500.
         views (int | Unset): Times the post was shown or played. Example: 5120.
         website_clicks (int | Unset): Clicks on the profile's website link. Example: 9.
     """
@@ -58,6 +61,7 @@ class PostTargetMetricsResponse:
     extra: PostTargetMetricsResponseExtra | Unset = UNSET
     follows: int | Unset = UNSET
     interactions: int | Unset = UNSET
+    link_clicks: int | Unset = UNSET
     profile_actions: int | Unset = UNSET
     profile_visits: int | Unset = UNSET
     reach: int | Unset = UNSET
@@ -65,6 +69,7 @@ class PostTargetMetricsResponse:
     skip_rate: float | Unset = UNSET
     texts: int | Unset = UNSET
     total_watch_time_ms: int | Unset = UNSET
+    video_views: int | Unset = UNSET
     views: int | Unset = UNSET
     website_clicks: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -96,6 +101,8 @@ class PostTargetMetricsResponse:
 
         interactions = self.interactions
 
+        link_clicks = self.link_clicks
+
         profile_actions = self.profile_actions
 
         profile_visits = self.profile_visits
@@ -109,6 +116,8 @@ class PostTargetMetricsResponse:
         texts = self.texts
 
         total_watch_time_ms = self.total_watch_time_ms
+
+        video_views = self.video_views
 
         views = self.views
 
@@ -140,6 +149,8 @@ class PostTargetMetricsResponse:
             field_dict["follows"] = follows
         if interactions is not UNSET:
             field_dict["interactions"] = interactions
+        if link_clicks is not UNSET:
+            field_dict["link_clicks"] = link_clicks
         if profile_actions is not UNSET:
             field_dict["profile_actions"] = profile_actions
         if profile_visits is not UNSET:
@@ -154,6 +165,8 @@ class PostTargetMetricsResponse:
             field_dict["texts"] = texts
         if total_watch_time_ms is not UNSET:
             field_dict["total_watch_time_ms"] = total_watch_time_ms
+        if video_views is not UNSET:
+            field_dict["video_views"] = video_views
         if views is not UNSET:
             field_dict["views"] = views
         if website_clicks is not UNSET:
@@ -195,6 +208,8 @@ class PostTargetMetricsResponse:
 
         interactions = d.pop("interactions", UNSET)
 
+        link_clicks = d.pop("link_clicks", UNSET)
+
         profile_actions = d.pop("profile_actions", UNSET)
 
         profile_visits = d.pop("profile_visits", UNSET)
@@ -208,6 +223,8 @@ class PostTargetMetricsResponse:
         texts = d.pop("texts", UNSET)
 
         total_watch_time_ms = d.pop("total_watch_time_ms", UNSET)
+
+        video_views = d.pop("video_views", UNSET)
 
         views = d.pop("views", UNSET)
 
@@ -226,6 +243,7 @@ class PostTargetMetricsResponse:
             extra=extra,
             follows=follows,
             interactions=interactions,
+            link_clicks=link_clicks,
             profile_actions=profile_actions,
             profile_visits=profile_visits,
             reach=reach,
@@ -233,6 +251,7 @@ class PostTargetMetricsResponse:
             skip_rate=skip_rate,
             texts=texts,
             total_watch_time_ms=total_watch_time_ms,
+            video_views=video_views,
             views=views,
             website_clicks=website_clicks,
         )

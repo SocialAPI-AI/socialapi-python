@@ -24,6 +24,10 @@ class ConnectRequest:
         platform (Platform):
         brand_id (str | Unset): BrandID optionally specifies which brand to attach the account to. If omitted, a new
             brand is auto-created. Example: b_01HZ9X3Q4R5M6N7P8V2K0W1J.
+        extra_permissions (list[str] | Unset): ExtraPermissions are X permissions to request on top of permissions.
+            Platform twitter only. They are requested only when you name them here, and a reconnect keeps the ones the
+            account already holds. Valid values: bookmarks, lists, mutes, followers, likes, spaces. Example: ['bookmarks',
+            'lists'].
         manager_email (str | Unset): Email address of a person to invite as a manager of the Google Business Profile
             once it is connected. Platform google only. The Google login that connects must be an owner of the profile. A
             refused invitation does not fail the connection: read the result in manager_invite. Example:
@@ -50,6 +54,7 @@ class ConnectRequest:
 
     platform: Platform
     brand_id: str | Unset = UNSET
+    extra_permissions: list[str] | Unset = UNSET
     manager_email: str | Unset = UNSET
     metadata: ConnectRequestMetadata | Unset = UNSET
     onboarding: WhatsAppOnboarding | Unset = UNSET
@@ -63,6 +68,10 @@ class ConnectRequest:
         platform = self.platform.value
 
         brand_id = self.brand_id
+
+        extra_permissions: list[str] | Unset = UNSET
+        if not isinstance(self.extra_permissions, Unset):
+            extra_permissions = self.extra_permissions
 
         manager_email = self.manager_email
 
@@ -93,6 +102,8 @@ class ConnectRequest:
         )
         if brand_id is not UNSET:
             field_dict["brand_id"] = brand_id
+        if extra_permissions is not UNSET:
+            field_dict["extra_permissions"] = extra_permissions
         if manager_email is not UNSET:
             field_dict["manager_email"] = manager_email
         if metadata is not UNSET:
@@ -118,6 +129,8 @@ class ConnectRequest:
         platform = Platform(d.pop("platform"))
 
         brand_id = d.pop("brand_id", UNSET)
+
+        extra_permissions = cast(list[str], d.pop("extra_permissions", UNSET))
 
         manager_email = d.pop("manager_email", UNSET)
 
@@ -146,6 +159,7 @@ class ConnectRequest:
         connect_request = cls(
             platform=platform,
             brand_id=brand_id,
+            extra_permissions=extra_permissions,
             manager_email=manager_email,
             metadata=metadata,
             onboarding=onboarding,

@@ -76,6 +76,9 @@ def sync_detailed(
     Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not
     found, or a platform post ID that matches several posts) gets an `error` on its item instead of
     failing the request.
+    For X targets, X bills your X developer app $0.005 per post read, or $0.001 when the connected X
+    account also owns that app, and can also bill $0.010 for the author
+    (https://docs.x.com/x-api/getting-started/pricing). One call can read more than one post.
 
     Args:
         post_ids (str):
@@ -111,6 +114,9 @@ def sync(
     Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not
     found, or a platform post ID that matches several posts) gets an `error` on its item instead of
     failing the request.
+    For X targets, X bills your X developer app $0.005 per post read, or $0.001 when the connected X
+    account also owns that app, and can also bill $0.010 for the author
+    (https://docs.x.com/x-api/getting-started/pricing). One call can read more than one post.
 
     Args:
         post_ids (str):
@@ -141,6 +147,9 @@ async def asyncio_detailed(
     Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not
     found, or a platform post ID that matches several posts) gets an `error` on its item instead of
     failing the request.
+    For X targets, X bills your X developer app $0.005 per post read, or $0.001 when the connected X
+    account also owns that app, and can also bill $0.010 for the author
+    (https://docs.x.com/x-api/getting-started/pricing). One call can read more than one post.
 
     Args:
         post_ids (str):
@@ -174,6 +183,9 @@ async def asyncio(
     Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not
     found, or a platform post ID that matches several posts) gets an `error` on its item instead of
     failing the request.
+    For X targets, X bills your X developer app $0.005 per post read, or $0.001 when the connected X
+    account also owns that app, and can also bill $0.010 for the author
+    (https://docs.x.com/x-api/getting-started/pricing). One call can read more than one post.
 
     Args:
         post_ids (str):

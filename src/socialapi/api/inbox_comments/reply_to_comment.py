@@ -52,6 +52,11 @@ def _parse_response(
 
         return response_401
 
+    if response.status_code == 403:
+        response_403 = ErrorResponse.from_dict(response.json())
+
+        return response_403
+
     if response.status_code == 404:
         response_404 = ErrorResponse.from_dict(response.json())
 
@@ -95,7 +100,8 @@ def sync_detailed(
      Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded
     reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
 
-    On Facebook a reply can carry one image in attachment, with or without text.
+    On Facebook and X a reply can carry one image in attachment, with or without text. X takes a JPEG,
+    PNG, GIF or WebP image of at most 5 MB.
 
     Args:
         post_id (str):
@@ -132,7 +138,8 @@ def sync(
      Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded
     reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
 
-    On Facebook a reply can carry one image in attachment, with or without text.
+    On Facebook and X a reply can carry one image in attachment, with or without text. X takes a JPEG,
+    PNG, GIF or WebP image of at most 5 MB.
 
     Args:
         post_id (str):
@@ -164,7 +171,8 @@ async def asyncio_detailed(
      Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded
     reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
 
-    On Facebook a reply can carry one image in attachment, with or without text.
+    On Facebook and X a reply can carry one image in attachment, with or without text. X takes a JPEG,
+    PNG, GIF or WebP image of at most 5 MB.
 
     Args:
         post_id (str):
@@ -199,7 +207,8 @@ async def asyncio(
      Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded
     reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
 
-    On Facebook a reply can carry one image in attachment, with or without text.
+    On Facebook and X a reply can carry one image in attachment, with or without text. X takes a JPEG,
+    PNG, GIF or WebP image of at most 5 MB.
 
     Args:
         post_id (str):

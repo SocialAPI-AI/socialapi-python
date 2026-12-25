@@ -23,7 +23,7 @@ class SegmentRequest:
             thread..
         media (list[MediaInput] | Unset): Media is the ordered, agnostic media list. Each item is a url, a media_id,
             or a platform_attachment_id; order and mixing are preserved. Supersedes media_ids.
-            Currently ignored: X drops segment media, and Threads chaining is temporarily unavailable.
+            Each post of an X thread takes the same media as a single X post: up to 20 photos, or one GIF or video.
         media_ids (list[str] | Unset): MediaIDs attach media to this segment.
 
             Deprecated: use Media with source_type "media_id". Ignored when media is set.

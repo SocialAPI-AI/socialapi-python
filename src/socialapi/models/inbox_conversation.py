@@ -25,6 +25,8 @@ class InboxConversation:
         account_id (str):
         capabilities (ConversationCapabilities):
         created_at (datetime.datetime):
+        encrypted (bool): Encrypted is true for an X conversation that X encrypts: read and answer it in X. It is false
+            for every other conversation.
         id (str):
         last_message (str):
         last_message_at (datetime.datetime | None):
@@ -45,6 +47,7 @@ class InboxConversation:
     account_id: str
     capabilities: ConversationCapabilities
     created_at: datetime.datetime
+    encrypted: bool
     id: str
     last_message: str
     last_message_at: datetime.datetime | None
@@ -69,6 +72,8 @@ class InboxConversation:
         capabilities = self.capabilities.to_dict()
 
         created_at = self.created_at.isoformat()
+
+        encrypted = self.encrypted
 
         id = self.id
 
@@ -113,6 +118,7 @@ class InboxConversation:
                 "account_id": account_id,
                 "capabilities": capabilities,
                 "created_at": created_at,
+                "encrypted": encrypted,
                 "id": id,
                 "last_message": last_message,
                 "last_message_at": last_message_at,
@@ -144,6 +150,8 @@ class InboxConversation:
         capabilities = ConversationCapabilities.from_dict(d.pop("capabilities"))
 
         created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+
+        encrypted = d.pop("encrypted")
 
         id = d.pop("id")
 
@@ -203,6 +211,7 @@ class InboxConversation:
             account_id=account_id,
             capabilities=capabilities,
             created_at=created_at,
+            encrypted=encrypted,
             id=id,
             last_message=last_message,
             last_message_at=last_message_at,

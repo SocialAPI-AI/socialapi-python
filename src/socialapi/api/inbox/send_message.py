@@ -77,6 +77,11 @@ def _parse_response(
 
         return response_501
 
+    if response.status_code == 503:
+        response_503 = ErrorResponse.from_dict(response.json())
+
+        return response_503
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -103,6 +108,13 @@ def sync_detailed(
     """Send a message in a conversation
 
      Sends an outgoing DM via the connected platform account and records it in the conversation.
+
+    On X, a message carries text, or one image, GIF or video with an optional caption. To write in a
+    group chat, use its conversation ID.
+
+    X encrypts one-to-one chats between accounts that have both set up X Chat, and more chats change
+    over from 1 January 2027. New messages in them are not available through SocialAPI.ai, and sending
+    to one fails with platform.twitter.chat_encrypted. Other X DMs keep working.
 
     Args:
         conversation_id (str):
@@ -138,6 +150,13 @@ def sync(
 
      Sends an outgoing DM via the connected platform account and records it in the conversation.
 
+    On X, a message carries text, or one image, GIF or video with an optional caption. To write in a
+    group chat, use its conversation ID.
+
+    X encrypts one-to-one chats between accounts that have both set up X Chat, and more chats change
+    over from 1 January 2027. New messages in them are not available through SocialAPI.ai, and sending
+    to one fails with platform.twitter.chat_encrypted. Other X DMs keep working.
+
     Args:
         conversation_id (str):
         body (SendMessageRequest):
@@ -166,6 +185,13 @@ async def asyncio_detailed(
     """Send a message in a conversation
 
      Sends an outgoing DM via the connected platform account and records it in the conversation.
+
+    On X, a message carries text, or one image, GIF or video with an optional caption. To write in a
+    group chat, use its conversation ID.
+
+    X encrypts one-to-one chats between accounts that have both set up X Chat, and more chats change
+    over from 1 January 2027. New messages in them are not available through SocialAPI.ai, and sending
+    to one fails with platform.twitter.chat_encrypted. Other X DMs keep working.
 
     Args:
         conversation_id (str):
@@ -198,6 +224,13 @@ async def asyncio(
     """Send a message in a conversation
 
      Sends an outgoing DM via the connected platform account and records it in the conversation.
+
+    On X, a message carries text, or one image, GIF or video with an optional caption. To write in a
+    group chat, use its conversation ID.
+
+    X encrypts one-to-one chats between accounts that have both set up X Chat, and more chats change
+    over from 1 January 2027. New messages in them are not available through SocialAPI.ai, and sending
+    to one fails with platform.twitter.chat_encrypted. Other X DMs keep working.
 
     Args:
         conversation_id (str):

@@ -52,6 +52,11 @@ def _parse_response(
 
         return response_401
 
+    if response.status_code == 403:
+        response_403 = ErrorResponse.from_dict(response.json())
+
+        return response_403
+
     if response.status_code == 404:
         response_404 = ErrorResponse.from_dict(response.json())
 
@@ -66,6 +71,11 @@ def _parse_response(
         response_422 = ErrorResponse.from_dict(response.json())
 
         return response_422
+
+    if response.status_code == 503:
+        response_503 = ErrorResponse.from_dict(response.json())
+
+        return response_503
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -102,6 +112,18 @@ def sync_detailed(
     publishing, and Facebook videos, Reels and stories cannot be edited either: those targets keep their
     published text, and their accounts are listed in `not_updated_account_ids`. A post live only on such
     targets returns `409 post.state_invalid`.
+    On X, an edit creates a new version of the post with its own ID. `platform_post_id` and `permalink`
+    change, the SocialAPI.ai post ID stays the same, and the earlier X IDs still find the post. X allows
+    5 edits in the 30 minutes after publishing, and only on accounts with a paid X subscription. A post
+    with a poll, a post in a Community and a reply to someone else's post cannot be edited. X bills each
+    edit to your X app as a new post.
+    X also bills one profile read ($0.010) when the account is not yet known to have a paid X
+    subscription. A post live only on X, on an account without one, returns `403
+    platform.twitter.subscription_required`.
+    The media of an X post is attached again to the new version, so the files must still be available.
+    `platform.twitter.edit_not_sent` means this took too long and the post is unchanged: send the edit
+    again. After `platform.twitter.edit_unconfirmed`, check the post on X first, because the edit may be
+    live.
     When only some live targets accept the edit, the response is the error from the first one that
     refused, and `error.meta` lists `updated_account_ids` and `not_updated_account_ids`. Send the same
     request again to finish the edit.
@@ -152,6 +174,18 @@ def sync(
     publishing, and Facebook videos, Reels and stories cannot be edited either: those targets keep their
     published text, and their accounts are listed in `not_updated_account_ids`. A post live only on such
     targets returns `409 post.state_invalid`.
+    On X, an edit creates a new version of the post with its own ID. `platform_post_id` and `permalink`
+    change, the SocialAPI.ai post ID stays the same, and the earlier X IDs still find the post. X allows
+    5 edits in the 30 minutes after publishing, and only on accounts with a paid X subscription. A post
+    with a poll, a post in a Community and a reply to someone else's post cannot be edited. X bills each
+    edit to your X app as a new post.
+    X also bills one profile read ($0.010) when the account is not yet known to have a paid X
+    subscription. A post live only on X, on an account without one, returns `403
+    platform.twitter.subscription_required`.
+    The media of an X post is attached again to the new version, so the files must still be available.
+    `platform.twitter.edit_not_sent` means this took too long and the post is unchanged: send the edit
+    again. After `platform.twitter.edit_unconfirmed`, check the post on X first, because the edit may be
+    live.
     When only some live targets accept the edit, the response is the error from the first one that
     refused, and `error.meta` lists `updated_account_ids` and `not_updated_account_ids`. Send the same
     request again to finish the edit.
@@ -197,6 +231,18 @@ async def asyncio_detailed(
     publishing, and Facebook videos, Reels and stories cannot be edited either: those targets keep their
     published text, and their accounts are listed in `not_updated_account_ids`. A post live only on such
     targets returns `409 post.state_invalid`.
+    On X, an edit creates a new version of the post with its own ID. `platform_post_id` and `permalink`
+    change, the SocialAPI.ai post ID stays the same, and the earlier X IDs still find the post. X allows
+    5 edits in the 30 minutes after publishing, and only on accounts with a paid X subscription. A post
+    with a poll, a post in a Community and a reply to someone else's post cannot be edited. X bills each
+    edit to your X app as a new post.
+    X also bills one profile read ($0.010) when the account is not yet known to have a paid X
+    subscription. A post live only on X, on an account without one, returns `403
+    platform.twitter.subscription_required`.
+    The media of an X post is attached again to the new version, so the files must still be available.
+    `platform.twitter.edit_not_sent` means this took too long and the post is unchanged: send the edit
+    again. After `platform.twitter.edit_unconfirmed`, check the post on X first, because the edit may be
+    live.
     When only some live targets accept the edit, the response is the error from the first one that
     refused, and `error.meta` lists `updated_account_ids` and `not_updated_account_ids`. Send the same
     request again to finish the edit.
@@ -245,6 +291,18 @@ async def asyncio(
     publishing, and Facebook videos, Reels and stories cannot be edited either: those targets keep their
     published text, and their accounts are listed in `not_updated_account_ids`. A post live only on such
     targets returns `409 post.state_invalid`.
+    On X, an edit creates a new version of the post with its own ID. `platform_post_id` and `permalink`
+    change, the SocialAPI.ai post ID stays the same, and the earlier X IDs still find the post. X allows
+    5 edits in the 30 minutes after publishing, and only on accounts with a paid X subscription. A post
+    with a poll, a post in a Community and a reply to someone else's post cannot be edited. X bills each
+    edit to your X app as a new post.
+    X also bills one profile read ($0.010) when the account is not yet known to have a paid X
+    subscription. A post live only on X, on an account without one, returns `403
+    platform.twitter.subscription_required`.
+    The media of an X post is attached again to the new version, so the files must still be available.
+    `platform.twitter.edit_not_sent` means this took too long and the post is unchanged: send the edit
+    again. After `platform.twitter.edit_unconfirmed`, check the post on X first, because the edit may be
+    live.
     When only some live targets accept the edit, the response is the error from the first one that
     refused, and `error.meta` lists `updated_account_ids` and `not_updated_account_ids`. Send the same
     request again to finish the edit.

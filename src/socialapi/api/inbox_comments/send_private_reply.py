@@ -100,7 +100,7 @@ def sync_detailed(
 ) -> Response[ErrorResponse | SuccessResponse]:
     """Send a private reply to a commenter
 
-     Sends a direct message to the author of a comment. Only supported on Instagram and Facebook. Meta
+     Sends a direct message to the author of a comment. Supported on Instagram, Facebook and X. Meta
     allows one private reply per comment, within 7 days of the comment; a second attempt or an expired
     window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or
     platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the
@@ -113,6 +113,11 @@ def sync_detailed(
     carries either text (with optional buttons) or one attachment, never both. You cannot message the
     commenter again until they respond; once they do, the conversation continues within the standard
     24-hour messaging window. Check the can_private_reply capability flag.
+
+    On X the message is text only, with no buttons or attachment. X bills your developer app $0.005 for
+    reading the comment, on top of the direct message. If the person does not accept messages from the
+    account, the call returns HTTP 403 and the error code says why, for example
+    platform.twitter.dm_recipient_not_accepting.
 
     Args:
         post_id (str):
@@ -149,7 +154,7 @@ def sync(
 ) -> ErrorResponse | SuccessResponse | None:
     """Send a private reply to a commenter
 
-     Sends a direct message to the author of a comment. Only supported on Instagram and Facebook. Meta
+     Sends a direct message to the author of a comment. Supported on Instagram, Facebook and X. Meta
     allows one private reply per comment, within 7 days of the comment; a second attempt or an expired
     window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or
     platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the
@@ -162,6 +167,11 @@ def sync(
     carries either text (with optional buttons) or one attachment, never both. You cannot message the
     commenter again until they respond; once they do, the conversation continues within the standard
     24-hour messaging window. Check the can_private_reply capability flag.
+
+    On X the message is text only, with no buttons or attachment. X bills your developer app $0.005 for
+    reading the comment, on top of the direct message. If the person does not accept messages from the
+    account, the call returns HTTP 403 and the error code says why, for example
+    platform.twitter.dm_recipient_not_accepting.
 
     Args:
         post_id (str):
@@ -193,7 +203,7 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | SuccessResponse]:
     """Send a private reply to a commenter
 
-     Sends a direct message to the author of a comment. Only supported on Instagram and Facebook. Meta
+     Sends a direct message to the author of a comment. Supported on Instagram, Facebook and X. Meta
     allows one private reply per comment, within 7 days of the comment; a second attempt or an expired
     window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or
     platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the
@@ -206,6 +216,11 @@ async def asyncio_detailed(
     carries either text (with optional buttons) or one attachment, never both. You cannot message the
     commenter again until they respond; once they do, the conversation continues within the standard
     24-hour messaging window. Check the can_private_reply capability flag.
+
+    On X the message is text only, with no buttons or attachment. X bills your developer app $0.005 for
+    reading the comment, on top of the direct message. If the person does not accept messages from the
+    account, the call returns HTTP 403 and the error code says why, for example
+    platform.twitter.dm_recipient_not_accepting.
 
     Args:
         post_id (str):
@@ -240,7 +255,7 @@ async def asyncio(
 ) -> ErrorResponse | SuccessResponse | None:
     """Send a private reply to a commenter
 
-     Sends a direct message to the author of a comment. Only supported on Instagram and Facebook. Meta
+     Sends a direct message to the author of a comment. Supported on Instagram, Facebook and X. Meta
     allows one private reply per comment, within 7 days of the comment; a second attempt or an expired
     window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or
     platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the
@@ -253,6 +268,11 @@ async def asyncio(
     carries either text (with optional buttons) or one attachment, never both. You cannot message the
     commenter again until they respond; once they do, the conversation continues within the standard
     24-hour messaging window. Check the can_private_reply capability flag.
+
+    On X the message is text only, with no buttons or attachment. X bills your developer app $0.005 for
+    reading the comment, on top of the direct message. If the person does not accept messages from the
+    account, the call returns HTTP 403 and the error code says why, for example
+    platform.twitter.dm_recipient_not_accepting.
 
     Args:
         post_id (str):

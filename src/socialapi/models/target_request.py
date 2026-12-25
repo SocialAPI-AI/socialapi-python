@@ -27,7 +27,8 @@ class TargetRequest:
         board_id (str | Unset): BoardID targets a specific board within a Pinterest account. Pinterest
             targets use board_id; page_id is also accepted as an alias, but supplying
             both is an error. Example: 8828.
-        first_comment (str | Unset): FirstComment overrides the post-level first comment for this target.
+        first_comment (str | Unset): FirstComment overrides the post-level first comment for this target. On X it is a
+            reply to the post, and X bills it to your X app as a second post.
         media (list[MediaInput] | Unset): Media is the ordered, agnostic media list. Each item is a url, a media_id,
             or a platform_attachment_id; order and mixing are preserved. Supersedes media_ids.
         media_ids (list[str] | Unset): MediaIDs overrides the post-level media for this target.

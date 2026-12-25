@@ -124,6 +124,34 @@ def sync_detailed(
     returns a warning and is not sent. A malformed value, or a frame at or past the end of the video, is
     an error.
 
+    X posts take these keys in `platform_data` (under `twitter` in the post's own `platform_data`). A
+    post takes up to 20 photos, or one GIF, or one video, and so does each entry of `segments`.
+    - `poll`: `{"options": ["Yes", "No"], "duration_minutes": 1440}`. 2 to 4 options of at most 25
+    characters, open for 5 to 10080 minutes. Not together with media.
+    - `quote_tweet_id`: ID of the post to quote, as a string. X accepts it only from apps on its
+    Enterprise plan.
+    - `clip`: `{"post_id": "1234567890", "start_seconds": 0, "end_seconds": 30}`, 5 to 60 seconds of the
+    video of another post.
+    - `reply_settings`: who can reply, one of `following`, `mentionedUsers`, `subscribers` or
+    `verified`. `community_id`: Community to post in. `made_with_ai` and `paid_partnership`: `true` to
+    label the post.
+    - `tagged_user_ids`: at most 10 X user IDs, on photo posts.
+    - `alt_texts`: list of texts in the order of the media, at most 1000 characters each, on images.
+    Send an empty string to skip one.
+    - `media_countries`: list of two-letter country codes. The media is shown only there.
+    - `sensitive_media`: list out of `adult_content`, `graphic_violence` and `other`, for all media of
+    the post.
+    - `subtitles`: `[{"url": "https://example.com/en.srt", "language": "en", "name": "English"}]`, https
+    URLs of SRT files, one per language, on a post with one video.
+    - `media_title`, `media_description` and `media_call_to_action`, on a post with one video. The last
+    one takes one or more of `{"visit_site": {"url": "https://..."}, "watch_now": {"url":
+    "https://..."}, "app_install": {"app_store_id": "...", "ipad_app_store_id": "...", "play_store_id":
+    "..."}}`.
+    - `card_uri` and `direct_message_deep_link`: strings.
+
+    `first_comment` works on Instagram, Facebook, YouTube and X. On X it is a reply of at most 280
+    characters, and X bills it to your X developer app as a second post.
+
     Args:
         body (CreatePostRequest):
 
@@ -175,6 +203,34 @@ def sync(
     returns a warning and is not sent. A malformed value, or a frame at or past the end of the video, is
     an error.
 
+    X posts take these keys in `platform_data` (under `twitter` in the post's own `platform_data`). A
+    post takes up to 20 photos, or one GIF, or one video, and so does each entry of `segments`.
+    - `poll`: `{"options": ["Yes", "No"], "duration_minutes": 1440}`. 2 to 4 options of at most 25
+    characters, open for 5 to 10080 minutes. Not together with media.
+    - `quote_tweet_id`: ID of the post to quote, as a string. X accepts it only from apps on its
+    Enterprise plan.
+    - `clip`: `{"post_id": "1234567890", "start_seconds": 0, "end_seconds": 30}`, 5 to 60 seconds of the
+    video of another post.
+    - `reply_settings`: who can reply, one of `following`, `mentionedUsers`, `subscribers` or
+    `verified`. `community_id`: Community to post in. `made_with_ai` and `paid_partnership`: `true` to
+    label the post.
+    - `tagged_user_ids`: at most 10 X user IDs, on photo posts.
+    - `alt_texts`: list of texts in the order of the media, at most 1000 characters each, on images.
+    Send an empty string to skip one.
+    - `media_countries`: list of two-letter country codes. The media is shown only there.
+    - `sensitive_media`: list out of `adult_content`, `graphic_violence` and `other`, for all media of
+    the post.
+    - `subtitles`: `[{"url": "https://example.com/en.srt", "language": "en", "name": "English"}]`, https
+    URLs of SRT files, one per language, on a post with one video.
+    - `media_title`, `media_description` and `media_call_to_action`, on a post with one video. The last
+    one takes one or more of `{"visit_site": {"url": "https://..."}, "watch_now": {"url":
+    "https://..."}, "app_install": {"app_store_id": "...", "ipad_app_store_id": "...", "play_store_id":
+    "..."}}`.
+    - `card_uri` and `direct_message_deep_link`: strings.
+
+    `first_comment` works on Instagram, Facebook, YouTube and X. On X it is a reply of at most 280
+    characters, and X bills it to your X developer app as a second post.
+
     Args:
         body (CreatePostRequest):
 
@@ -220,6 +276,34 @@ async def asyncio_detailed(
     When a platform takes both and you send both, it gets the image. A key the target does not take
     returns a warning and is not sent. A malformed value, or a frame at or past the end of the video, is
     an error.
+
+    X posts take these keys in `platform_data` (under `twitter` in the post's own `platform_data`). A
+    post takes up to 20 photos, or one GIF, or one video, and so does each entry of `segments`.
+    - `poll`: `{"options": ["Yes", "No"], "duration_minutes": 1440}`. 2 to 4 options of at most 25
+    characters, open for 5 to 10080 minutes. Not together with media.
+    - `quote_tweet_id`: ID of the post to quote, as a string. X accepts it only from apps on its
+    Enterprise plan.
+    - `clip`: `{"post_id": "1234567890", "start_seconds": 0, "end_seconds": 30}`, 5 to 60 seconds of the
+    video of another post.
+    - `reply_settings`: who can reply, one of `following`, `mentionedUsers`, `subscribers` or
+    `verified`. `community_id`: Community to post in. `made_with_ai` and `paid_partnership`: `true` to
+    label the post.
+    - `tagged_user_ids`: at most 10 X user IDs, on photo posts.
+    - `alt_texts`: list of texts in the order of the media, at most 1000 characters each, on images.
+    Send an empty string to skip one.
+    - `media_countries`: list of two-letter country codes. The media is shown only there.
+    - `sensitive_media`: list out of `adult_content`, `graphic_violence` and `other`, for all media of
+    the post.
+    - `subtitles`: `[{"url": "https://example.com/en.srt", "language": "en", "name": "English"}]`, https
+    URLs of SRT files, one per language, on a post with one video.
+    - `media_title`, `media_description` and `media_call_to_action`, on a post with one video. The last
+    one takes one or more of `{"visit_site": {"url": "https://..."}, "watch_now": {"url":
+    "https://..."}, "app_install": {"app_store_id": "...", "ipad_app_store_id": "...", "play_store_id":
+    "..."}}`.
+    - `card_uri` and `direct_message_deep_link`: strings.
+
+    `first_comment` works on Instagram, Facebook, YouTube and X. On X it is a reply of at most 280
+    characters, and X bills it to your X developer app as a second post.
 
     Args:
         body (CreatePostRequest):
@@ -269,6 +353,34 @@ async def asyncio(
     When a platform takes both and you send both, it gets the image. A key the target does not take
     returns a warning and is not sent. A malformed value, or a frame at or past the end of the video, is
     an error.
+
+    X posts take these keys in `platform_data` (under `twitter` in the post's own `platform_data`). A
+    post takes up to 20 photos, or one GIF, or one video, and so does each entry of `segments`.
+    - `poll`: `{"options": ["Yes", "No"], "duration_minutes": 1440}`. 2 to 4 options of at most 25
+    characters, open for 5 to 10080 minutes. Not together with media.
+    - `quote_tweet_id`: ID of the post to quote, as a string. X accepts it only from apps on its
+    Enterprise plan.
+    - `clip`: `{"post_id": "1234567890", "start_seconds": 0, "end_seconds": 30}`, 5 to 60 seconds of the
+    video of another post.
+    - `reply_settings`: who can reply, one of `following`, `mentionedUsers`, `subscribers` or
+    `verified`. `community_id`: Community to post in. `made_with_ai` and `paid_partnership`: `true` to
+    label the post.
+    - `tagged_user_ids`: at most 10 X user IDs, on photo posts.
+    - `alt_texts`: list of texts in the order of the media, at most 1000 characters each, on images.
+    Send an empty string to skip one.
+    - `media_countries`: list of two-letter country codes. The media is shown only there.
+    - `sensitive_media`: list out of `adult_content`, `graphic_violence` and `other`, for all media of
+    the post.
+    - `subtitles`: `[{"url": "https://example.com/en.srt", "language": "en", "name": "English"}]`, https
+    URLs of SRT files, one per language, on a post with one video.
+    - `media_title`, `media_description` and `media_call_to_action`, on a post with one video. The last
+    one takes one or more of `{"visit_site": {"url": "https://..."}, "watch_now": {"url":
+    "https://..."}, "app_install": {"app_store_id": "...", "ipad_app_store_id": "...", "play_store_id":
+    "..."}}`.
+    - `card_uri` and `direct_message_deep_link`: strings.
+
+    `first_comment` works on Instagram, Facebook, YouTube and X. On X it is a reply of at most 280
+    characters, and X bills it to your X developer app as a second post.
 
     Args:
         body (CreatePostRequest):

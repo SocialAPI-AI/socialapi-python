@@ -26,7 +26,8 @@ class CreatePostRequest:
     """
     Attributes:
         first_comment (str | Unset): FirstComment is auto-posted as the first comment after publishing (Instagram,
-            Facebook, YouTube). Ignored by every other platform, and by Facebook Page Stories. Example: Follow us for more
+            Facebook, YouTube, X). Ignored by every other platform, and by Facebook Page Stories. On X it is a reply to the
+            post, at most 280 characters, and X bills it to your X app as a second post. Example: Follow us for more
             updates!.
         media (list[MediaInput] | Unset): Media is the ordered, agnostic media list. Each item is a url, a media_id,
             or a platform_attachment_id; order and mixing are preserved. Supersedes media_ids.

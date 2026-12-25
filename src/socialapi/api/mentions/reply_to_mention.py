@@ -95,8 +95,8 @@ def sync_detailed(
      Replies, as a public comment, to a mention of the connected account, including on a third-party post
     where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the
     mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention
-    in the post caption). Supported on Instagram, Facebook, Threads and Bluesky. Consumes 1 interaction
-    credit.
+    in the post caption). Supported on Instagram, Facebook, Threads, Bluesky and X. Consumes 1
+    interaction credit.
 
     Args:
         account_id (str):
@@ -133,8 +133,8 @@ def sync(
      Replies, as a public comment, to a mention of the connected account, including on a third-party post
     where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the
     mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention
-    in the post caption). Supported on Instagram, Facebook, Threads and Bluesky. Consumes 1 interaction
-    credit.
+    in the post caption). Supported on Instagram, Facebook, Threads, Bluesky and X. Consumes 1
+    interaction credit.
 
     Args:
         account_id (str):
@@ -166,8 +166,8 @@ async def asyncio_detailed(
      Replies, as a public comment, to a mention of the connected account, including on a third-party post
     where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the
     mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention
-    in the post caption). Supported on Instagram, Facebook, Threads and Bluesky. Consumes 1 interaction
-    credit.
+    in the post caption). Supported on Instagram, Facebook, Threads, Bluesky and X. Consumes 1
+    interaction credit.
 
     Args:
         account_id (str):
@@ -202,8 +202,8 @@ async def asyncio(
      Replies, as a public comment, to a mention of the connected account, including on a third-party post
     where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the
     mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention
-    in the post caption). Supported on Instagram, Facebook, Threads and Bluesky. Consumes 1 interaction
-    credit.
+    in the post caption). Supported on Instagram, Facebook, Threads, Bluesky and X. Consumes 1
+    interaction credit.
 
     Args:
         account_id (str):

@@ -36,16 +36,16 @@ class Interaction:
         received_at (datetime.datetime): [always] Example: 2026-02-15T14:30:00Z.
         type_ (str): [always] One of: comment, review, dm, mention (or dm.sent/dm.received/dm.referral for webhook
             events) Example: comment.
-        conversation_id (str | Unset): [optional] SocialAPI.ai conversation ID; set on Facebook, Instagram, WhatsApp and
-            Telegram DMs that belong to a conversation Example: 550e8400-e29b-41d4-a716-446655440000.
+        conversation_id (str | Unset): [optional] SocialAPI.ai conversation ID; set on Facebook, Instagram, WhatsApp,
+            Telegram and X DMs that belong to a conversation Example: 550e8400-e29b-41d4-a716-446655440000.
         page_id (str | Unset): [platform: facebook] SocialAPI.ai page ID identifying which Page received the event. Set
             for Facebook Page-scoped events; empty for platforms without a multi-page account model (e.g. Instagram), where
             account_id already identifies the account. Example: 550e8400-e29b-41d4-a716-446655440000.
         permalink (str | Unset): [optional] Public URL of the post this interaction belongs to; set for instagram
             comments Example: https://www.instagram.com/p/C8xY2AbC/.
         platform_id (str | Unset): [optional] Platform-native message id, byte-identical to the platform_id of the
-            matching row from GET /v1/inbox/conversations/{conversation_id}/messages. Set on Instagram, Facebook and
-            WhatsApp dm.received and dm.sent, on Telegram dm.received, and on Instagram and Facebook dm.postback, so a
+            matching row from GET /v1/inbox/conversations/{conversation_id}/messages. Set on Instagram, Facebook, WhatsApp
+            and X dm.received and dm.sent, on Telegram dm.received, and on Instagram and Facebook dm.postback, so a
             delivered event can be joined to a message from that endpoint: id is a SocialAPI.ai interaction id, which the
             messages endpoint does not return, so without this the two carry no field in common. Empty for dm.referral,
             which has no platform message id. Example: m_AbCdEf123.

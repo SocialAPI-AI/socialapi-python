@@ -27,6 +27,7 @@ class WebhookEventType(StrEnum):
     WEBHOOK_EVENT_POST_SCHEDULED = "post.scheduled"
     WEBHOOK_EVENT_POST_UNPUBLISHED = "post.unpublished"
     WEBHOOK_EVENT_POST_UPDATED = "post.updated"
+    WEBHOOK_EVENT_REPOST_RECEIVED = "repost.received"
     WEBHOOK_EVENT_REVIEW_RECEIVED = "review.received"
     WEBHOOK_EVENT_REVIEW_UPDATED = "review.updated"
 

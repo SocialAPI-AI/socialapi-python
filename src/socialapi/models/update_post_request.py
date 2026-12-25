@@ -44,8 +44,8 @@ class UpdatePostRequest:
         skip_validation (bool | Unset): SkipValidation bypasses pre-publish validation. The post is scheduled/published
             as-is and may fail at the platform. Example: False.
         targets (list[TargetRequest] | Unset): Targets replaces or updates per-platform target configuration.
-        text (str | Unset): Text replaces the post body. Only for draft/scheduled/failed posts. Example: Updated post
-            content.
+        text (str | Unset): Text replaces the post body. On a published post it changes the live text where the platform
+            allows it: Google Business Profile, Facebook Page posts and X. Example: Updated post content.
         title (str | Unset): Title replaces the post title. Example: Updated Title.
         visibility (PostVisibility | Unset):
     """

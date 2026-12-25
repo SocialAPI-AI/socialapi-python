@@ -104,6 +104,11 @@ def sync_detailed(
     on Bluesky, `quality_rating` and `messaging_tier_cap` on WhatsApp, `remain` and `total` on Zalo. An
     account with no limits returns an empty object.
 
+    X returns the credits and post reads of your own X developer app: `credit_balance_usd_cents`,
+    `credit_prepaid_usd_cents` (can be negative) and `credit_free_usd_cents` in US dollar cents, and
+    `post_reads_remaining`, `post_reads_total` and `post_reads_reset_day` (day of the month) for the
+    monthly post reads. The post reads need a saved Bearer Token. A key X does not return is absent.
+
     Args:
         account_id (str):
         page_id (str | Unset):
@@ -154,6 +159,11 @@ def sync(
     on Bluesky, `quality_rating` and `messaging_tier_cap` on WhatsApp, `remain` and `total` on Zalo. An
     account with no limits returns an empty object.
 
+    X returns the credits and post reads of your own X developer app: `credit_balance_usd_cents`,
+    `credit_prepaid_usd_cents` (can be negative) and `credit_free_usd_cents` in US dollar cents, and
+    `post_reads_remaining`, `post_reads_total` and `post_reads_reset_day` (day of the month) for the
+    monthly post reads. The post reads need a saved Bearer Token. A key X does not return is absent.
+
     Args:
         account_id (str):
         page_id (str | Unset):
@@ -198,6 +208,11 @@ async def asyncio_detailed(
     costs and `daily_replies_remaining` on YouTube, `write_points_per_hour` and `write_points_per_day`
     on Bluesky, `quality_rating` and `messaging_tier_cap` on WhatsApp, `remain` and `total` on Zalo. An
     account with no limits returns an empty object.
+
+    X returns the credits and post reads of your own X developer app: `credit_balance_usd_cents`,
+    `credit_prepaid_usd_cents` (can be negative) and `credit_free_usd_cents` in US dollar cents, and
+    `post_reads_remaining`, `post_reads_total` and `post_reads_reset_day` (day of the month) for the
+    monthly post reads. The post reads need a saved Bearer Token. A key X does not return is absent.
 
     Args:
         account_id (str):
@@ -246,6 +261,11 @@ async def asyncio(
     costs and `daily_replies_remaining` on YouTube, `write_points_per_hour` and `write_points_per_day`
     on Bluesky, `quality_rating` and `messaging_tier_cap` on WhatsApp, `remain` and `total` on Zalo. An
     account with no limits returns an empty object.
+
+    X returns the credits and post reads of your own X developer app: `credit_balance_usd_cents`,
+    `credit_prepaid_usd_cents` (can be negative) and `credit_free_usd_cents` in US dollar cents, and
+    `post_reads_remaining`, `post_reads_total` and `post_reads_reset_day` (day of the month) for the
+    monthly post reads. The post reads need a saved Bearer Token. A key X does not return is absent.
 
     Args:
         account_id (str):

@@ -18,6 +18,8 @@ class MediaConstraints:
         max_document_pages (int | Unset): Most pages the platform accepts in one document. The platform checks it when
             it processes the file.
         max_document_size_bytes (int | Unset): Largest document the platform accepts, in bytes.
+        max_gif_size_bytes (int | Unset): Largest animated GIF the platform accepts, in bytes. Present when it differs
+            from max_image_size_bytes.
         max_image_size_bytes (int | Unset): 0 = not supported
         max_video_duration_sec (int | Unset): 0 = no max
         max_video_fps (int | Unset): 0 = no limit
@@ -31,6 +33,7 @@ class MediaConstraints:
 
     max_document_pages: int | Unset = UNSET
     max_document_size_bytes: int | Unset = UNSET
+    max_gif_size_bytes: int | Unset = UNSET
     max_image_size_bytes: int | Unset = UNSET
     max_video_duration_sec: int | Unset = UNSET
     max_video_fps: int | Unset = UNSET
@@ -45,6 +48,8 @@ class MediaConstraints:
         max_document_pages = self.max_document_pages
 
         max_document_size_bytes = self.max_document_size_bytes
+
+        max_gif_size_bytes = self.max_gif_size_bytes
 
         max_image_size_bytes = self.max_image_size_bytes
 
@@ -75,6 +80,8 @@ class MediaConstraints:
             field_dict["max_document_pages"] = max_document_pages
         if max_document_size_bytes is not UNSET:
             field_dict["max_document_size_bytes"] = max_document_size_bytes
+        if max_gif_size_bytes is not UNSET:
+            field_dict["max_gif_size_bytes"] = max_gif_size_bytes
         if max_image_size_bytes is not UNSET:
             field_dict["max_image_size_bytes"] = max_image_size_bytes
         if max_video_duration_sec is not UNSET:
@@ -101,6 +108,8 @@ class MediaConstraints:
 
         max_document_size_bytes = d.pop("max_document_size_bytes", UNSET)
 
+        max_gif_size_bytes = d.pop("max_gif_size_bytes", UNSET)
+
         max_image_size_bytes = d.pop("max_image_size_bytes", UNSET)
 
         max_video_duration_sec = d.pop("max_video_duration_sec", UNSET)
@@ -120,6 +129,7 @@ class MediaConstraints:
         media_constraints = cls(
             max_document_pages=max_document_pages,
             max_document_size_bytes=max_document_size_bytes,
+            max_gif_size_bytes=max_gif_size_bytes,
             max_image_size_bytes=max_image_size_bytes,
             max_video_duration_sec=max_video_duration_sec,
             max_video_fps=max_video_fps,

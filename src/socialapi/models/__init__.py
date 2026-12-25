@@ -94,6 +94,7 @@ from .ad_targeting_option_raw import AdTargetingOptionRaw
 from .ad_targeting_search_response import AdTargetingSearchResponse
 from .ad_targeting_type import AdTargetingType
 from .add_google_manager_request import AddGoogleManagerRequest
+from .add_twitter_bookmark_request import AddTwitterBookmarkRequest
 from .ads_response import AdsResponse
 from .analytics_coverage import AnalyticsCoverage
 from .analytics_overview import AnalyticsOverview
@@ -139,6 +140,7 @@ from .conversation_capabilities import ConversationCapabilities
 from .conversation_response import ConversationResponse
 from .conversation_status import ConversationStatus
 from .conversations_list_response import ConversationsListResponse
+from .count_twitter_posts_granularity import CountTwitterPostsGranularity
 from .create_automation_params import CreateAutomationParams
 from .create_board_request import CreateBoardRequest
 from .create_brand_request import CreateBrandRequest
@@ -151,6 +153,7 @@ from .create_post_request import CreatePostRequest
 from .create_post_request_platform_data import CreatePostRequestPlatformData
 from .create_queue_params import CreateQueueParams
 from .create_saved_reply_params import CreateSavedReplyParams
+from .create_twitter_list_request import CreateTwitterListRequest
 from .create_webhook_request import CreateWebhookRequest
 from .create_webhook_response import CreateWebhookResponse
 from .creator_info_response import CreatorInfoResponse
@@ -386,6 +389,8 @@ from .post_target_response_metadata import PostTargetResponseMetadata
 from .post_target_response_platform_data import PostTargetResponsePlatformData
 from .post_target_status import PostTargetStatus
 from .post_visibility import PostVisibility
+from .post_with_author import PostWithAuthor
+from .post_with_author_metadata import PostWithAuthorMetadata
 from .posts_list_response import PostsListResponse
 from .posts_metrics_item import PostsMetricsItem
 from .posts_metrics_response import PostsMetricsResponse
@@ -416,6 +421,7 @@ from .saved_reply_list_response import SavedReplyListResponse
 from .scheduling_constraints import SchedulingConstraints
 from .search_ad_targeting_type import SearchAdTargetingType
 from .segment_request import SegmentRequest
+from .segment_response import SegmentResponse
 from .select_profile_request import SelectProfileRequest
 from .send_attachment_type import SendAttachmentType
 from .send_message_request import SendMessageRequest
@@ -457,6 +463,44 @@ from .tik_tok_sound_clip import TikTokSoundClip
 from .tik_tok_sound_genre import TikTokSoundGenre
 from .tik_tok_sound_genres_response import TikTokSoundGenresResponse
 from .tik_tok_sounds_response import TikTokSoundsResponse
+from .twitter_article import TwitterArticle
+from .twitter_article_block import TwitterArticleBlock
+from .twitter_article_block_data import TwitterArticleBlockData
+from .twitter_article_block_type import TwitterArticleBlockType
+from .twitter_article_content import TwitterArticleContent
+from .twitter_article_cover import TwitterArticleCover
+from .twitter_article_draft import TwitterArticleDraft
+from .twitter_article_entity import TwitterArticleEntity
+from .twitter_article_entity_range import TwitterArticleEntityRange
+from .twitter_article_entity_value import TwitterArticleEntityValue
+from .twitter_article_response import TwitterArticleResponse
+from .twitter_article_style import TwitterArticleStyle
+from .twitter_article_style_range import TwitterArticleStyleRange
+from .twitter_bookmark_folder import TwitterBookmarkFolder
+from .twitter_bookmark_folder_list_response import TwitterBookmarkFolderListResponse
+from .twitter_community import TwitterCommunity
+from .twitter_community_list_response import TwitterCommunityListResponse
+from .twitter_community_response import TwitterCommunityResponse
+from .twitter_list import TwitterList
+from .twitter_lists_response import TwitterListsResponse
+from .twitter_news_list_response import TwitterNewsListResponse
+from .twitter_news_story import TwitterNewsStory
+from .twitter_post_count import TwitterPostCount
+from .twitter_post_counts_response import TwitterPostCountsResponse
+from .twitter_post_id import TwitterPostID
+from .twitter_post_id_list_response import TwitterPostIDListResponse
+from .twitter_post_list_response import TwitterPostListResponse
+from .twitter_post_response import TwitterPostResponse
+from .twitter_published_article import TwitterPublishedArticle
+from .twitter_published_article_response import TwitterPublishedArticleResponse
+from .twitter_repost_request import TwitterRepostRequest
+from .twitter_space import TwitterSpace
+from .twitter_space_list_response import TwitterSpaceListResponse
+from .twitter_trend import TwitterTrend
+from .twitter_trend_list_response import TwitterTrendListResponse
+from .twitter_user_id_request import TwitterUserIDRequest
+from .twitter_user_list_response import TwitterUserListResponse
+from .twitter_user_lookup_response import TwitterUserLookupResponse
 from .unpublish_request import UnpublishRequest
 from .update_account_permissions_request import UpdateAccountPermissionsRequest
 from .update_automation_params import UpdateAutomationParams
@@ -474,6 +518,7 @@ from .update_post_response import UpdatePostResponse
 from .update_queue_params import UpdateQueueParams
 from .update_queue_response import UpdateQueueResponse
 from .update_saved_reply_params import UpdateSavedReplyParams
+from .update_twitter_list_request import UpdateTwitterListRequest
 from .update_webhook_request import UpdateWebhookRequest
 from .update_you_tube_video_request import UpdateYouTubeVideoRequest
 from .update_youtube_video_response_200 import UpdateYoutubeVideoResponse200
@@ -584,6 +629,7 @@ __all__ = (
     "AdCreativeRaw",
     "AdCreativesResponse",
     "AddGoogleManagerRequest",
+    "AddTwitterBookmarkRequest",
     "AdInput",
     "AdInputOptions",
     "AdInsightsRecord",
@@ -671,6 +717,7 @@ __all__ = (
     "ConversationResponse",
     "ConversationsListResponse",
     "ConversationStatus",
+    "CountTwitterPostsGranularity",
     "CreateAutomationParams",
     "CreateBoardRequest",
     "CreateBrandRequest",
@@ -683,6 +730,7 @@ __all__ = (
     "CreatePostRequestPlatformData",
     "CreateQueueParams",
     "CreateSavedReplyParams",
+    "CreateTwitterListRequest",
     "CreateWebhookRequest",
     "CreateWebhookResponse",
     "CreatorInfoResponse",
@@ -921,6 +969,8 @@ __all__ = (
     "PostTargetResponsePlatformData",
     "PostTargetStatus",
     "PostVisibility",
+    "PostWithAuthor",
+    "PostWithAuthorMetadata",
     "PrivateReplyAttachmentInput",
     "PrivateReplyRequest",
     "Queue",
@@ -948,6 +998,7 @@ __all__ = (
     "SchedulingConstraints",
     "SearchAdTargetingType",
     "SegmentRequest",
+    "SegmentResponse",
     "SelectProfileRequest",
     "SendAttachmentType",
     "SenderAction",
@@ -989,6 +1040,44 @@ __all__ = (
     "TikTokSoundGenre",
     "TikTokSoundGenresResponse",
     "TikTokSoundsResponse",
+    "TwitterArticle",
+    "TwitterArticleBlock",
+    "TwitterArticleBlockData",
+    "TwitterArticleBlockType",
+    "TwitterArticleContent",
+    "TwitterArticleCover",
+    "TwitterArticleDraft",
+    "TwitterArticleEntity",
+    "TwitterArticleEntityRange",
+    "TwitterArticleEntityValue",
+    "TwitterArticleResponse",
+    "TwitterArticleStyle",
+    "TwitterArticleStyleRange",
+    "TwitterBookmarkFolder",
+    "TwitterBookmarkFolderListResponse",
+    "TwitterCommunity",
+    "TwitterCommunityListResponse",
+    "TwitterCommunityResponse",
+    "TwitterList",
+    "TwitterListsResponse",
+    "TwitterNewsListResponse",
+    "TwitterNewsStory",
+    "TwitterPostCount",
+    "TwitterPostCountsResponse",
+    "TwitterPostID",
+    "TwitterPostIDListResponse",
+    "TwitterPostListResponse",
+    "TwitterPostResponse",
+    "TwitterPublishedArticle",
+    "TwitterPublishedArticleResponse",
+    "TwitterRepostRequest",
+    "TwitterSpace",
+    "TwitterSpaceListResponse",
+    "TwitterTrend",
+    "TwitterTrendListResponse",
+    "TwitterUserIDRequest",
+    "TwitterUserListResponse",
+    "TwitterUserLookupResponse",
     "UnpublishRequest",
     "UpdateAccountPermissionsRequest",
     "UpdateAutomationParams",
@@ -1006,6 +1095,7 @@ __all__ = (
     "UpdateQueueParams",
     "UpdateQueueResponse",
     "UpdateSavedReplyParams",
+    "UpdateTwitterListRequest",
     "UpdateWebhookRequest",
     "UpdateYouTubeVideoRequest",
     "UpdateYoutubeVideoResponse200",

@@ -40,6 +40,9 @@ class Account:
         username (str): [always] May equal Name on platforms without a distinct handle Example: acmecorp.
         bio (str | Unset): [optional] Profile biography or description
         connection_type (ConnectionType | Unset):
+        extra_permissions (list[str] | Unset): ExtraPermissions is present on X accounts only: the extra permissions
+            this account holds, out of bookmarks, followers, likes, lists, mutes and spaces. An empty list when it holds
+            none. To add one, connect the account again and name it in extra_permissions. Example: ['bookmarks'].
         login_id (str | Unset): [optional] Login id shared by accounts connected in the same authorization (facebook,
             google, linkedin)
         manager_invite (ManagerInvite | Unset):
@@ -50,6 +53,10 @@ class Account:
             get daily analytics history. Off by default. X bills these post reads to your own X app, so turn it on with
             PATCH /v1/accounts/{account_id} only if you accept that cost. Example: False.
         profile_picture_url (str | Unset): [optional] Profile picture URL
+        realtime_events_enabled (bool | Unset): RealtimeEventsEnabled is present on X accounts only: whether replies,
+            mentions, quotes, reposts and messages reach you as they happen. Off by default. X bills your own X app $0.005
+            per reply, mention, quote or repost and $0.010 per message received, so turn it on with PATCH
+            /v1/accounts/{account_id} only if you accept that cost. Example: False.
         reconnect_reason (str | Unset): [optional] Human-readable reason; only set when Status == "reconnect_required"
     """
 
@@ -64,12 +71,14 @@ class Account:
     username: str
     bio: str | Unset = UNSET
     connection_type: ConnectionType | Unset = UNSET
+    extra_permissions: list[str] | Unset = UNSET
     login_id: str | Unset = UNSET
     manager_invite: ManagerInvite | Unset = UNSET
     metadata: AccountMetadata | Unset = UNSET
     page_name: str | Unset = UNSET
     post_series_enabled: bool | Unset = UNSET
     profile_picture_url: str | Unset = UNSET
+    realtime_events_enabled: bool | Unset = UNSET
     reconnect_reason: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -108,6 +117,10 @@ class Account:
         if not isinstance(self.connection_type, Unset):
             connection_type = self.connection_type.value
 
+        extra_permissions: list[str] | Unset = UNSET
+        if not isinstance(self.extra_permissions, Unset):
+            extra_permissions = self.extra_permissions
+
         login_id = self.login_id
 
         manager_invite: dict[str, Any] | Unset = UNSET
@@ -123,6 +136,8 @@ class Account:
         post_series_enabled = self.post_series_enabled
 
         profile_picture_url = self.profile_picture_url
+
+        realtime_events_enabled = self.realtime_events_enabled
 
         reconnect_reason = self.reconnect_reason
 
@@ -145,6 +160,8 @@ class Account:
             field_dict["bio"] = bio
         if connection_type is not UNSET:
             field_dict["connection_type"] = connection_type
+        if extra_permissions is not UNSET:
+            field_dict["extra_permissions"] = extra_permissions
         if login_id is not UNSET:
             field_dict["login_id"] = login_id
         if manager_invite is not UNSET:
@@ -157,6 +174,8 @@ class Account:
             field_dict["post_series_enabled"] = post_series_enabled
         if profile_picture_url is not UNSET:
             field_dict["profile_picture_url"] = profile_picture_url
+        if realtime_events_enabled is not UNSET:
+            field_dict["realtime_events_enabled"] = realtime_events_enabled
         if reconnect_reason is not UNSET:
             field_dict["reconnect_reason"] = reconnect_reason
 
@@ -221,6 +240,8 @@ class Account:
         else:
             connection_type = ConnectionType(_connection_type)
 
+        extra_permissions = cast(list[str], d.pop("extra_permissions", UNSET))
+
         login_id = d.pop("login_id", UNSET)
 
         _manager_invite = d.pop("manager_invite", UNSET)
@@ -243,6 +264,8 @@ class Account:
 
         profile_picture_url = d.pop("profile_picture_url", UNSET)
 
+        realtime_events_enabled = d.pop("realtime_events_enabled", UNSET)
+
         reconnect_reason = d.pop("reconnect_reason", UNSET)
 
         account = cls(
@@ -257,12 +280,14 @@ class Account:
             username=username,
             bio=bio,
             connection_type=connection_type,
+            extra_permissions=extra_permissions,
             login_id=login_id,
             manager_invite=manager_invite,
             metadata=metadata,
             page_name=page_name,
             post_series_enabled=post_series_enabled,
             profile_picture_url=profile_picture_url,
+            realtime_events_enabled=realtime_events_enabled,
             reconnect_reason=reconnect_reason,
         )
 

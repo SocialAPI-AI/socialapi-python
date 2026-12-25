@@ -8,17 +8,26 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
 from ...models.metrics_response_wrapper import MetricsResponseWrapper
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     post_id: str,
+    *,
+    private_metrics: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+    params: dict[str, Any] = {}
+
+    params["private_metrics"] = private_metrics
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/posts/{post_id}/metrics".format(
             post_id=quote(str(post_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -68,6 +77,7 @@ def sync_detailed(
     post_id: str,
     *,
     client: AuthenticatedClient,
+    private_metrics: bool | Unset = UNSET,
 ) -> Response[ErrorResponse | MetricsResponseWrapper]:
     """Get post metrics
 
@@ -77,9 +87,17 @@ def sync_detailed(
     actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the
     platform does not report for a post is omitted. If an Instagram target returns none of them,
     reconnect the account to grant the insights permission.
+    X targets add views and reposts, and video_views for a video. With private_metrics=true they also
+    add profile_visits, interactions and link_clicks, plus total_watch_time_ms for a video. X gives
+    these only for the connected account's own posts of the last 29 days and bills one more post read
+    ($0.005) to your X app. If X refuses the read, the target has an error next to its other metrics.
+    For X targets, X bills your X developer app $0.005 per post read, or $0.001 when the connected X
+    account also owns that app, and can also bill $0.010 for the author
+    (https://docs.x.com/x-api/getting-started/pricing). One call can read more than one post.
 
     Args:
         post_id (str):
+        private_metrics (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -91,6 +109,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         post_id=post_id,
+        private_metrics=private_metrics,
     )
 
     response = client.get_httpx_client().request(
@@ -104,6 +123,7 @@ def sync(
     post_id: str,
     *,
     client: AuthenticatedClient,
+    private_metrics: bool | Unset = UNSET,
 ) -> ErrorResponse | MetricsResponseWrapper | None:
     """Get post metrics
 
@@ -113,9 +133,17 @@ def sync(
     actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the
     platform does not report for a post is omitted. If an Instagram target returns none of them,
     reconnect the account to grant the insights permission.
+    X targets add views and reposts, and video_views for a video. With private_metrics=true they also
+    add profile_visits, interactions and link_clicks, plus total_watch_time_ms for a video. X gives
+    these only for the connected account's own posts of the last 29 days and bills one more post read
+    ($0.005) to your X app. If X refuses the read, the target has an error next to its other metrics.
+    For X targets, X bills your X developer app $0.005 per post read, or $0.001 when the connected X
+    account also owns that app, and can also bill $0.010 for the author
+    (https://docs.x.com/x-api/getting-started/pricing). One call can read more than one post.
 
     Args:
         post_id (str):
+        private_metrics (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -128,6 +156,7 @@ def sync(
     return sync_detailed(
         post_id=post_id,
         client=client,
+        private_metrics=private_metrics,
     ).parsed
 
 
@@ -135,6 +164,7 @@ async def asyncio_detailed(
     post_id: str,
     *,
     client: AuthenticatedClient,
+    private_metrics: bool | Unset = UNSET,
 ) -> Response[ErrorResponse | MetricsResponseWrapper]:
     """Get post metrics
 
@@ -144,9 +174,17 @@ async def asyncio_detailed(
     actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the
     platform does not report for a post is omitted. If an Instagram target returns none of them,
     reconnect the account to grant the insights permission.
+    X targets add views and reposts, and video_views for a video. With private_metrics=true they also
+    add profile_visits, interactions and link_clicks, plus total_watch_time_ms for a video. X gives
+    these only for the connected account's own posts of the last 29 days and bills one more post read
+    ($0.005) to your X app. If X refuses the read, the target has an error next to its other metrics.
+    For X targets, X bills your X developer app $0.005 per post read, or $0.001 when the connected X
+    account also owns that app, and can also bill $0.010 for the author
+    (https://docs.x.com/x-api/getting-started/pricing). One call can read more than one post.
 
     Args:
         post_id (str):
+        private_metrics (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -158,6 +196,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         post_id=post_id,
+        private_metrics=private_metrics,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -169,6 +208,7 @@ async def asyncio(
     post_id: str,
     *,
     client: AuthenticatedClient,
+    private_metrics: bool | Unset = UNSET,
 ) -> ErrorResponse | MetricsResponseWrapper | None:
     """Get post metrics
 
@@ -178,9 +218,17 @@ async def asyncio(
     actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the
     platform does not report for a post is omitted. If an Instagram target returns none of them,
     reconnect the account to grant the insights permission.
+    X targets add views and reposts, and video_views for a video. With private_metrics=true they also
+    add profile_visits, interactions and link_clicks, plus total_watch_time_ms for a video. X gives
+    these only for the connected account's own posts of the last 29 days and bills one more post read
+    ($0.005) to your X app. If X refuses the read, the target has an error next to its other metrics.
+    For X targets, X bills your X developer app $0.005 per post read, or $0.001 when the connected X
+    account also owns that app, and can also bill $0.010 for the author
+    (https://docs.x.com/x-api/getting-started/pricing). One call can read more than one post.
 
     Args:
         post_id (str):
+        private_metrics (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -194,5 +242,6 @@ async def asyncio(
         await asyncio_detailed(
             post_id=post_id,
             client=client,
+            private_metrics=private_metrics,
         )
     ).parsed

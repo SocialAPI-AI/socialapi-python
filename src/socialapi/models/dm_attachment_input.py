@@ -21,7 +21,7 @@ class DMAttachmentInput:
             550e8400-e29b-41d4-a716-446655440000.
         source_type (MediaSourceType):
         caption (str | Unset): Caption is text shown with this attachment instead of as a separate message.
-            Supported on WhatsApp (not on audio) and Telegram; ignored on platforms whose
+            Supported on WhatsApp (not on audio), Telegram and X; ignored on platforms whose
             Send API has no caption, where an attachment is always a bare bubble. Example: The damaged panel.
         type_ (MediaFileType | Unset):
         voice (bool | Unset): Voice sends an audio attachment as a voice note. With a media_id source, a

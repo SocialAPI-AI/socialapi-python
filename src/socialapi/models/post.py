@@ -25,18 +25,20 @@ class Post:
     Attributes:
         account_id (str): [always]
         caption (str): [always] Post text body; may be empty for media-only posts
-        comments_count (int): [platform: instagram, facebook, tiktok, linkedin] Zero on other platforms
+        comments_count (int): [platform: instagram, facebook, tiktok, linkedin, twitter] Zero on other platforms
         id (str): [always] Platform-native post/video/media ID
-        like_count (int): [platform: instagram, facebook, tiktok, linkedin] Zero on other platforms
-        permalink (str): [platform: instagram, facebook, threads, tiktok, youtube, google, linkedin]
+        like_count (int): [platform: instagram, facebook, tiktok, linkedin, twitter] Zero on other platforms
+        permalink (str): [platform: instagram, facebook, threads, tiktok, youtube, google, linkedin, twitter]
         platform (Platform):
-        shares_count (int): [platform: facebook, linkedin] Zero on other platforms
+        shares_count (int): [platform: facebook, linkedin, twitter] Zero on other platforms. On X this counts the
+            reposts
         timestamp (datetime.datetime): [always]
         view_count (int): [platform: youtube, tiktok, twitter] Zero on other platforms. On X this is the post's
             impressions
-        media_type (str | Unset): [platform: instagram, facebook, threads, tiktok, youtube] Empty on linkedin and google
-        media_url (str | Unset): [platform: instagram, tiktok, youtube] Cover image or media URL; empty on facebook,
-            threads, linkedin, google
+        media_type (str | Unset): [platform: instagram, facebook, threads, tiktok, youtube, twitter] Empty on linkedin
+            and google
+        media_url (str | Unset): [platform: instagram, tiktok, youtube, twitter] Cover image or media URL; empty on
+            facebook, threads, linkedin, google
         metadata (PostMetadata | Unset): [optional] Platform-specific keys; facebook sets "page_id" and "page_name"
         platform_media (list[PlatformMediaItem] | Unset): [platform: instagram, facebook] Every image and video on the
             post, carousel slides or album photos in order
