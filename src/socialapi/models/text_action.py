@@ -14,7 +14,9 @@ class TextAction:
     """
     Attributes:
         texts (list[str]): 1 to 10 variants, each 1 to 1000 characters, or at most 640 for a private_reply or send_dm
-            whose step has buttons; one is picked at random each time Example: ['Here is the link: https://example.com'].
+            whose step has buttons. A public reply uses the text that has gone unused the longest, a private reply or DM
+            picks one at random. Give each public reply at least 5 different texts, because one text goes out only so often
+            in a short time Example: ['Here is the link: https://example.com'].
     """
 
     texts: list[str]

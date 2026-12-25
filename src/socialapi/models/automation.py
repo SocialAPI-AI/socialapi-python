@@ -12,6 +12,7 @@ from ..models.automation_trigger import AutomationTrigger
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.automation_sending import AutomationSending
     from ..models.step import Step
 
 
@@ -28,12 +29,16 @@ class Automation:
         fired_count (int): Events the Automation ran against
         id (str):  Example: aut_01J9Z8Y7X6W5V4T3S2R1Q0P9N8.
         name (str):  Example: Send the link.
-        once_per_person (bool): Reach each person at most once. A run in which every action failed does not count
+        once_per_person (bool): Reach each person at most once. A run in which nothing was sent and nothing is waiting
+            does not count
+        sending (AutomationSending):
         sent_count (int): Actions carried out successfully
+        skipped_count (int): Actions not sent because of a limit or a change to the automation
         status (AutomationStatus):
         steps (list[Step]): Up to 10 Steps forming a graph. One must have the key "start"
         trigger (AutomationTrigger):
         updated_at (datetime.datetime):
+        waiting_count (int): Actions waiting right now. Each will be sent, fail or be skipped later
         post_ids (list[str] | Unset): Up to 100 platform post ids, each 1 to 100 characters, a comment must be on.
             Omitted means every post. Comment trigger only
     """
@@ -45,11 +50,14 @@ class Automation:
     id: str
     name: str
     once_per_person: bool
+    sending: AutomationSending
     sent_count: int
+    skipped_count: int
     status: AutomationStatus
     steps: list[Step]
     trigger: AutomationTrigger
     updated_at: datetime.datetime
+    waiting_count: int
     post_ids: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -68,7 +76,11 @@ class Automation:
 
         once_per_person = self.once_per_person
 
+        sending = self.sending.to_dict()
+
         sent_count = self.sent_count
+
+        skipped_count = self.skipped_count
 
         status = self.status.value
 
@@ -80,6 +92,8 @@ class Automation:
         trigger = self.trigger.value
 
         updated_at = self.updated_at.isoformat()
+
+        waiting_count = self.waiting_count
 
         post_ids: list[str] | Unset = UNSET
         if not isinstance(self.post_ids, Unset):
@@ -96,11 +110,14 @@ class Automation:
                 "id": id,
                 "name": name,
                 "once_per_person": once_per_person,
+                "sending": sending,
                 "sent_count": sent_count,
+                "skipped_count": skipped_count,
                 "status": status,
                 "steps": steps,
                 "trigger": trigger,
                 "updated_at": updated_at,
+                "waiting_count": waiting_count,
             }
         )
         if post_ids is not UNSET:
@@ -110,6 +127,7 @@ class Automation:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.automation_sending import AutomationSending  # noqa: PLC0415
         from ..models.step import Step  # noqa: PLC0415
 
         d = dict(src_dict)
@@ -127,7 +145,11 @@ class Automation:
 
         once_per_person = d.pop("once_per_person")
 
+        sending = AutomationSending.from_dict(d.pop("sending"))
+
         sent_count = d.pop("sent_count")
+
+        skipped_count = d.pop("skipped_count")
 
         status = AutomationStatus(d.pop("status"))
 
@@ -142,6 +164,8 @@ class Automation:
 
         updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
 
+        waiting_count = d.pop("waiting_count")
+
         post_ids = cast(list[str], d.pop("post_ids", UNSET))
 
         automation = cls(
@@ -152,11 +176,14 @@ class Automation:
             id=id,
             name=name,
             once_per_person=once_per_person,
+            sending=sending,
             sent_count=sent_count,
+            skipped_count=skipped_count,
             status=status,
             steps=steps,
             trigger=trigger,
             updated_at=updated_at,
+            waiting_count=waiting_count,
             post_ids=post_ids,
         )
 

@@ -88,9 +88,10 @@ def sync_detailed(
     """Update an Automation
 
      Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to
-    active to resume it. steps replaces the whole list. Changed steps or post_ids must meet the same
-    rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps,
-    post_ids or once_per_person, also needs each action's own scope.
+    active to resume it. Pausing skips the actions that are waiting, and removing a step or an action
+    skips the ones waiting for it. steps replaces the whole list. Changed steps or post_ids must meet
+    the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing
+    steps, post_ids or once_per_person, also needs each action's own scope.
 
     Args:
         automation_id (str):
@@ -125,9 +126,10 @@ def sync(
     """Update an Automation
 
      Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to
-    active to resume it. steps replaces the whole list. Changed steps or post_ids must meet the same
-    rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps,
-    post_ids or once_per_person, also needs each action's own scope.
+    active to resume it. Pausing skips the actions that are waiting, and removing a step or an action
+    skips the ones waiting for it. steps replaces the whole list. Changed steps or post_ids must meet
+    the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing
+    steps, post_ids or once_per_person, also needs each action's own scope.
 
     Args:
         automation_id (str):
@@ -157,9 +159,10 @@ async def asyncio_detailed(
     """Update an Automation
 
      Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to
-    active to resume it. steps replaces the whole list. Changed steps or post_ids must meet the same
-    rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps,
-    post_ids or once_per_person, also needs each action's own scope.
+    active to resume it. Pausing skips the actions that are waiting, and removing a step or an action
+    skips the ones waiting for it. steps replaces the whole list. Changed steps or post_ids must meet
+    the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing
+    steps, post_ids or once_per_person, also needs each action's own scope.
 
     Args:
         automation_id (str):
@@ -192,9 +195,10 @@ async def asyncio(
     """Update an Automation
 
      Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to
-    active to resume it. steps replaces the whole list. Changed steps or post_ids must meet the same
-    rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps,
-    post_ids or once_per_person, also needs each action's own scope.
+    active to resume it. Pausing skips the actions that are waiting, and removing a step or an action
+    skips the ones waiting for it. steps replaces the whole list. Changed steps or post_ids must meet
+    the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing
+    steps, post_ids or once_per_person, also needs each action's own scope.
 
     Args:
         automation_id (str):

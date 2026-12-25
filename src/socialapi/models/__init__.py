@@ -11,6 +11,7 @@ from .accounts_list_response import AccountsListResponse
 from .action import Action
 from .action_outcome import ActionOutcome
 from .action_outcome_status import ActionOutcomeStatus
+from .action_skip_reason import ActionSkipReason
 from .action_type import ActionType
 from .ad import Ad
 from .ad_account import AdAccount
@@ -109,6 +110,9 @@ from .attachment_capability import AttachmentCapability
 from .author import Author
 from .automation import Automation
 from .automation_list_response import AutomationListResponse
+from .automation_sending import AutomationSending
+from .automation_sending_reason import AutomationSendingReason
+from .automation_sending_status import AutomationSendingStatus
 from .automation_status import AutomationStatus
 from .automation_trigger import AutomationTrigger
 from .best_times_response_wrapper import BestTimesResponseWrapper
@@ -539,6 +543,7 @@ __all__ = (
     "Action",
     "ActionOutcome",
     "ActionOutcomeStatus",
+    "ActionSkipReason",
     "ActionType",
     "Ad",
     "AdAccount",
@@ -637,6 +642,9 @@ __all__ = (
     "Author",
     "Automation",
     "AutomationListResponse",
+    "AutomationSending",
+    "AutomationSendingReason",
+    "AutomationSendingStatus",
     "AutomationStatus",
     "AutomationTrigger",
     "BestTimesResponseWrapper",

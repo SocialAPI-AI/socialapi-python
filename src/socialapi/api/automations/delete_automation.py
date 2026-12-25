@@ -71,7 +71,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | SuccessResponse]:
     """Delete an Automation
 
-     Deletes an Automation and its run history. Buttons it already sent stop doing anything.
+     Deletes an Automation and its run history. Actions that are waiting are not sent, and buttons it
+    already sent stop doing anything.
 
     Args:
         automation_id (str):
@@ -102,7 +103,8 @@ def sync(
 ) -> ErrorResponse | SuccessResponse | None:
     """Delete an Automation
 
-     Deletes an Automation and its run history. Buttons it already sent stop doing anything.
+     Deletes an Automation and its run history. Actions that are waiting are not sent, and buttons it
+    already sent stop doing anything.
 
     Args:
         automation_id (str):
@@ -128,7 +130,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | SuccessResponse]:
     """Delete an Automation
 
-     Deletes an Automation and its run history. Buttons it already sent stop doing anything.
+     Deletes an Automation and its run history. Actions that are waiting are not sent, and buttons it
+    already sent stop doing anything.
 
     Args:
         automation_id (str):
@@ -157,7 +160,8 @@ async def asyncio(
 ) -> ErrorResponse | SuccessResponse | None:
     """Delete an Automation
 
-     Deletes an Automation and its run history. Buttons it already sent stop doing anything.
+     Deletes an Automation and its run history. Actions that are waiting are not sent, and buttons it
+    already sent stop doing anything.
 
     Args:
         automation_id (str):

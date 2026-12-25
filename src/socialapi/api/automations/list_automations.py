@@ -71,7 +71,8 @@ def sync_detailed(
 ) -> Response[AutomationListResponse | ErrorResponse]:
     """List Automations
 
-     Lists your Automations, newest first. Filter to one account with account_id.
+     Lists your Automations, newest first, with their counts and the state of the account each one sends
+    from. Filter to one account with account_id.
 
     Args:
         account_id (str | Unset):
@@ -102,7 +103,8 @@ def sync(
 ) -> AutomationListResponse | ErrorResponse | None:
     """List Automations
 
-     Lists your Automations, newest first. Filter to one account with account_id.
+     Lists your Automations, newest first, with their counts and the state of the account each one sends
+    from. Filter to one account with account_id.
 
     Args:
         account_id (str | Unset):
@@ -128,7 +130,8 @@ async def asyncio_detailed(
 ) -> Response[AutomationListResponse | ErrorResponse]:
     """List Automations
 
-     Lists your Automations, newest first. Filter to one account with account_id.
+     Lists your Automations, newest first, with their counts and the state of the account each one sends
+    from. Filter to one account with account_id.
 
     Args:
         account_id (str | Unset):
@@ -157,7 +160,8 @@ async def asyncio(
 ) -> AutomationListResponse | ErrorResponse | None:
     """List Automations
 
-     Lists your Automations, newest first. Filter to one account with account_id.
+     Lists your Automations, newest first, with their counts and the state of the account each one sends
+    from. Filter to one account with account_id.
 
     Args:
         account_id (str | Unset):

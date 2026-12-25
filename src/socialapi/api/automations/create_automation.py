@@ -93,18 +93,21 @@ def sync_detailed(
     """Create an Automation
 
      Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account
-    matches its filters, its actions are carried out within seconds, with no code on your side. Each
-    action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply
-    and hide_comment are free. The first step's actions depend on the trigger: a comment trigger allows
-    hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run
-    when the person taps one of your postback buttons, and may only send DMs. An account holds at most
-    50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that
-    is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation
-    answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the
-    scope each action's own API call needs: inbox:write for hide_comment, reply_comment and
-    private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the
-    commenter gets a private reply with a button, and a tap sends the link if they follow the account,
-    otherwise a follow-first message with a button to try again. Instagram only.
+    matches its filters, its actions are carried out with no code on your side, usually within seconds.
+    When many comments or messages arrive in a short time, public replies are spread out and those
+    without room are skipped, while private replies and DMs wait until there is room. Give each
+    reply_comment at least 5 different texts, because one text goes out only so often in a short time.
+    Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit,
+    private_reply and hide_comment are free. The first step's actions depend on the trigger: a comment
+    trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps
+    after start run when the person taps one of your postback buttons, and may only send DMs. An account
+    holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on
+    Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A
+    dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped
+    key needs the scope each action's own API call needs: inbox:write for hide_comment, reply_comment
+    and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate:
+    the commenter gets a private reply with a button, and a tap sends the link if they follow the
+    account, otherwise a follow-first message with a button to try again. Instagram only.
 
     Args:
         body (CreateAutomationParams):
@@ -136,18 +139,21 @@ def sync(
     """Create an Automation
 
      Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account
-    matches its filters, its actions are carried out within seconds, with no code on your side. Each
-    action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply
-    and hide_comment are free. The first step's actions depend on the trigger: a comment trigger allows
-    hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run
-    when the person taps one of your postback buttons, and may only send DMs. An account holds at most
-    50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that
-    is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation
-    answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the
-    scope each action's own API call needs: inbox:write for hide_comment, reply_comment and
-    private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the
-    commenter gets a private reply with a button, and a tap sends the link if they follow the account,
-    otherwise a follow-first message with a button to try again. Instagram only.
+    matches its filters, its actions are carried out with no code on your side, usually within seconds.
+    When many comments or messages arrive in a short time, public replies are spread out and those
+    without room are skipped, while private replies and DMs wait until there is room. Give each
+    reply_comment at least 5 different texts, because one text goes out only so often in a short time.
+    Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit,
+    private_reply and hide_comment are free. The first step's actions depend on the trigger: a comment
+    trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps
+    after start run when the person taps one of your postback buttons, and may only send DMs. An account
+    holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on
+    Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A
+    dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped
+    key needs the scope each action's own API call needs: inbox:write for hide_comment, reply_comment
+    and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate:
+    the commenter gets a private reply with a button, and a tap sends the link if they follow the
+    account, otherwise a follow-first message with a button to try again. Instagram only.
 
     Args:
         body (CreateAutomationParams):
@@ -174,18 +180,21 @@ async def asyncio_detailed(
     """Create an Automation
 
      Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account
-    matches its filters, its actions are carried out within seconds, with no code on your side. Each
-    action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply
-    and hide_comment are free. The first step's actions depend on the trigger: a comment trigger allows
-    hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run
-    when the person taps one of your postback buttons, and may only send DMs. An account holds at most
-    50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that
-    is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation
-    answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the
-    scope each action's own API call needs: inbox:write for hide_comment, reply_comment and
-    private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the
-    commenter gets a private reply with a button, and a tap sends the link if they follow the account,
-    otherwise a follow-first message with a button to try again. Instagram only.
+    matches its filters, its actions are carried out with no code on your side, usually within seconds.
+    When many comments or messages arrive in a short time, public replies are spread out and those
+    without room are skipped, while private replies and DMs wait until there is room. Give each
+    reply_comment at least 5 different texts, because one text goes out only so often in a short time.
+    Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit,
+    private_reply and hide_comment are free. The first step's actions depend on the trigger: a comment
+    trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps
+    after start run when the person taps one of your postback buttons, and may only send DMs. An account
+    holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on
+    Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A
+    dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped
+    key needs the scope each action's own API call needs: inbox:write for hide_comment, reply_comment
+    and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate:
+    the commenter gets a private reply with a button, and a tap sends the link if they follow the
+    account, otherwise a follow-first message with a button to try again. Instagram only.
 
     Args:
         body (CreateAutomationParams):
@@ -215,18 +224,21 @@ async def asyncio(
     """Create an Automation
 
      Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account
-    matches its filters, its actions are carried out within seconds, with no code on your side. Each
-    action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply
-    and hide_comment are free. The first step's actions depend on the trigger: a comment trigger allows
-    hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run
-    when the person taps one of your postback buttons, and may only send DMs. An account holds at most
-    50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that
-    is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation
-    answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the
-    scope each action's own API call needs: inbox:write for hide_comment, reply_comment and
-    private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the
-    commenter gets a private reply with a button, and a tap sends the link if they follow the account,
-    otherwise a follow-first message with a button to try again. Instagram only.
+    matches its filters, its actions are carried out with no code on your side, usually within seconds.
+    When many comments or messages arrive in a short time, public replies are spread out and those
+    without room are skipped, while private replies and DMs wait until there is room. Give each
+    reply_comment at least 5 different texts, because one text goes out only so often in a short time.
+    Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit,
+    private_reply and hide_comment are free. The first step's actions depend on the trigger: a comment
+    trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps
+    after start run when the person taps one of your postback buttons, and may only send DMs. An account
+    holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on
+    Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A
+    dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped
+    key needs the scope each action's own API call needs: inbox:write for hide_comment, reply_comment
+    and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate:
+    the commenter gets a private reply with a button, and a tap sends the link if they follow the
+    account, otherwise a follow-first message with a button to try again. Instagram only.
 
     Args:
         body (CreateAutomationParams):

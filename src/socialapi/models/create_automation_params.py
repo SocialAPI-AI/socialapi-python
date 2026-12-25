@@ -25,8 +25,8 @@ class CreateAutomationParams:
         name (str): 1 to 100 characters Example: Send the link.
         trigger (AutomationTrigger):
         follow_gate (FollowGate | Unset):
-        once_per_person (bool | Unset): Reach each person at most once. A run in which every action failed does not
-            count. Defaults to false
+        once_per_person (bool | Unset): Reach each person at most once. A run in which nothing was sent and nothing is
+            waiting does not count. Defaults to false
         post_ids (list[str] | Unset): Up to 100 platform post ids, each 1 to 100 characters, a comment must be on.
             Omitted means every post. Comment trigger only
         steps (list[Step] | Unset):

@@ -4,6 +4,8 @@ from enum import StrEnum
 class ActionOutcomeStatus(StrEnum):
     ACTION_OUTCOME_STATUS_FAILED = "failed"
     ACTION_OUTCOME_STATUS_SENT = "sent"
+    ACTION_OUTCOME_STATUS_SKIPPED = "skipped"
+    ACTION_OUTCOME_STATUS_WAITING = "waiting"
 
     def __str__(self) -> str:
         return str(self.value)

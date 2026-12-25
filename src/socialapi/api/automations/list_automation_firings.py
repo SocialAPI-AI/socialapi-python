@@ -90,8 +90,10 @@ def sync_detailed(
 ) -> Response[ErrorResponse | FiringListResponse]:
     """List an Automation's runs
 
-     Lists the Automation's runs from the last 30 days, newest first, with the outcome of each action. A
-    failed action carries the error code the same API call would have returned.
+     Lists the Automation's runs from the last 30 days, newest first, with the outcome of each action:
+    sent, failed, waiting or skipped. A failed action carries the error code the same API call would
+    have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then
+    changes to sent, failed or skipped.
 
     Args:
         automation_id (str):
@@ -128,8 +130,10 @@ def sync(
 ) -> ErrorResponse | FiringListResponse | None:
     """List an Automation's runs
 
-     Lists the Automation's runs from the last 30 days, newest first, with the outcome of each action. A
-    failed action carries the error code the same API call would have returned.
+     Lists the Automation's runs from the last 30 days, newest first, with the outcome of each action:
+    sent, failed, waiting or skipped. A failed action carries the error code the same API call would
+    have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then
+    changes to sent, failed or skipped.
 
     Args:
         automation_id (str):
@@ -161,8 +165,10 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | FiringListResponse]:
     """List an Automation's runs
 
-     Lists the Automation's runs from the last 30 days, newest first, with the outcome of each action. A
-    failed action carries the error code the same API call would have returned.
+     Lists the Automation's runs from the last 30 days, newest first, with the outcome of each action:
+    sent, failed, waiting or skipped. A failed action carries the error code the same API call would
+    have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then
+    changes to sent, failed or skipped.
 
     Args:
         automation_id (str):
@@ -197,8 +203,10 @@ async def asyncio(
 ) -> ErrorResponse | FiringListResponse | None:
     """List an Automation's runs
 
-     Lists the Automation's runs from the last 30 days, newest first, with the outcome of each action. A
-    failed action carries the error code the same API call would have returned.
+     Lists the Automation's runs from the last 30 days, newest first, with the outcome of each action:
+    sent, failed, waiting or skipped. A failed action carries the error code the same API call would
+    have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then
+    changes to sent, failed or skipped.
 
     Args:
         automation_id (str):

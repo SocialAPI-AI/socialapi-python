@@ -71,7 +71,8 @@ def sync_detailed(
 ) -> Response[Automation | ErrorResponse]:
     """Get an Automation
 
-     Returns one Automation with its fired, sent and failed counts.
+     Returns one Automation with its counts of runs and of actions sent, failed, skipped and waiting.
+    sending says whether its account can send at its normal pace right now.
 
     Args:
         automation_id (str):
@@ -102,7 +103,8 @@ def sync(
 ) -> Automation | ErrorResponse | None:
     """Get an Automation
 
-     Returns one Automation with its fired, sent and failed counts.
+     Returns one Automation with its counts of runs and of actions sent, failed, skipped and waiting.
+    sending says whether its account can send at its normal pace right now.
 
     Args:
         automation_id (str):
@@ -128,7 +130,8 @@ async def asyncio_detailed(
 ) -> Response[Automation | ErrorResponse]:
     """Get an Automation
 
-     Returns one Automation with its fired, sent and failed counts.
+     Returns one Automation with its counts of runs and of actions sent, failed, skipped and waiting.
+    sending says whether its account can send at its normal pace right now.
 
     Args:
         automation_id (str):
@@ -157,7 +160,8 @@ async def asyncio(
 ) -> Automation | ErrorResponse | None:
     """Get an Automation
 
-     Returns one Automation with its fired, sent and failed counts.
+     Returns one Automation with its counts of runs and of actions sent, failed, skipped and waiting.
+    sending says whether its account can send at its normal pace right now.
 
     Args:
         automation_id (str):
